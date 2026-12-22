@@ -1,0 +1,351 @@
+# Segment profiles for the Water and Wastewater Systems Intelligence Atlas (Sector 16).
+# Educational, sector-level descriptions. No statistics are stated here: quantitative figures are
+# served from statistical_observations (data adapters) with provenance and shown next to this text.
+# Regulatory statements are general and were last reviewed on 2026-12-20; several federal water rules
+# changed or were under review in 2024-2026, so rule-specific status lives in regulations.yaml.
+table: segments
+items:
+  - slug: drinking-water
+    name: Drinking Water Intelligence
+    category: Drinking water
+    naics: ["22131"]
+    summary: Drinking water systems collect water from rivers, lakes, reservoirs and aquifers, treat it so that it is safe to drink, and deliver it under pressure to homes, hospitals, businesses and fire hydrants.
+    details:
+      what_it_is: The part of the sector that turns source water into safe tap water and delivers it. It includes source and intake works, treatment plants, pumping stations, storage tanks, the buried pipe network, customer meters, laboratories and the control systems that tie them together. In federal law the regulated unit is the public water system, which can be owned by a city, a special district, a private company, a cooperative or a non-profit association. Statistically, establishments that operate water supply systems are classified in NAICS 22131, although most are government-owned and so appear in government rather than business statistics.
+      why_it_matters: Safe drinking water is one of the foundations of public health - treatment and disinfection are credited with removing waterborne diseases such as cholera and typhoid from everyday life in countries that have them. The same pipes supply fire protection, hospitals, food production, electricity generation and almost every workplace, so a loss of service or a loss of confidence in water quality affects a whole community within hours. That dependence is why drinking water is treated as lifeline critical infrastructure.
+      major_product_families:
+        - "Source water supply: surface water intakes, wells and well fields, raw water reservoirs, purchased (wholesale) water"
+        - "Treatment: coagulation, flocculation, sedimentation, filtration, membranes, adsorption, ion exchange, disinfection, corrosion control, fluoridation"
+        - "Storage: clearwells, ground and elevated tanks, standpipes"
+        - "Pumping and transmission: raw and finished water pump stations, transmission mains, booster stations"
+        - "Distribution: mains, valves, hydrants, service lines, meters, backflow prevention"
+        - "Monitoring and control: SCADA, online analysers, laboratories, sampling programmes"
+        - "Customer services: metering, billing, leak response, water quality reporting, conservation programmes"
+      value_chain:
+        - "Source: a river, lake, reservoir, aquifer or a wholesale supplier"
+        - "Intake and raw water conveyance: screens, wells, pumps and pipelines bring water to the plant"
+        - "Coagulation and flocculation: chemicals make fine particles clump together"
+        - "Sedimentation or clarification: the clumps settle or float out"
+        - "Filtration: sand, anthracite, activated carbon or membranes remove remaining particles and many microbes"
+        - "Disinfection: chlorine, chloramine, ozone, chlorine dioxide or ultraviolet light inactivate pathogens; a residual is kept in the pipes"
+        - "Conditioning: pH adjustment and corrosion control protect pipes and plumbing; fluoride is added where the community has chosen it"
+        - "Storage and pumping: tanks balance demand and hold water for fires and emergencies"
+        - "Distribution: buried mains carry water under pressure to every connection"
+        - "Tap: customer plumbing, where the utility's control ends and the building owner's begins"
+      key_uses: [Household drinking, cooking and sanitation, Fire protection, "Hospitals, schools and other institutions", Commercial and industrial processes, Food and beverage production, Cooling for buildings and data centres, Irrigation of parks and landscapes]
+      trends:
+        - Replacement of ageing mains and lead service lines
+        - Treatment for PFAS and other newly regulated or emerging contaminants
+        - Smart metering, pressure and leak monitoring to cut water loss
+        - Stronger cybersecurity for control systems, driven by federal guidance and publicly reported incidents
+        - Regional partnerships, shared services and consolidation among very small systems
+        - Diversified supplies including reuse, desalination and aquifer storage
+        - Affordability programmes as rates rise to pay for reinvestment
+        - A retiring workforce and competition for licensed operators
+      sustainability: Drinking water service depends on healthy watersheds and aquifers, so source water protection and water-use efficiency are the main sustainability levers. Treatment and pumping consume significant electricity and chemicals; utilities reduce that footprint with efficient pumps, leak reduction, pressure management and on-site renewable energy. Treatment residuals such as filter backwash solids and spent adsorption media must be handled and disposed of responsibly.
+      sections:
+        - "System types :: The Safe Drinking Water Act regulates public water systems, defined as systems that provide water for human consumption through pipes or other constructed conveyances to at least 15 service connections or that regularly serve at least 25 people. Community water systems serve the same people year-round, for example a city or a mobile-home park. Non-transient non-community systems regularly serve the same people but not year-round or not where they live, for example a school or factory with its own well. Transient non-community systems serve different people passing through, for example a campground or highway rest stop. Private household wells fall outside the Act and are the owner's responsibility."
+        - "Sources of supply :: Systems draw on surface water (rivers, lakes and reservoirs), groundwater (wells and springs), or water bought from a wholesale supplier. Large cities often rely on surface water, while the great majority of small systems use groundwater. The source shapes almost everything else: surface water needs filtration and careful disinfection because it is open to contamination, whereas many groundwater supplies need little treatment beyond disinfection unless they contain naturally occurring or man-made contaminants."
+        - "Treatment train :: A conventional surface water plant uses coagulation, flocculation, sedimentation, filtration and disinfection in sequence. Each step is a barrier, and the principle that no single barrier should be relied on alone is called the multiple-barrier approach. Plants add further steps when the source demands them - activated carbon or ion exchange for organic chemicals and PFAS, membranes for salts or very fine particles, ozone or advanced oxidation for taste, odour and some trace chemicals. Operators measure turbidity (cloudiness) and disinfectant residual continuously because those two readings show whether the barriers are working."
+        - "Distribution system :: Once water leaves the plant it travels through transmission mains, storage tanks, pumping stations and a web of smaller mains to service lines and meters. The network is where most of a utility's asset value is buried and where many water quality problems arise: main breaks, loss of pressure, ageing water, corrosion of pipes and cross-connections with non-potable sources. Maintaining positive pressure and a disinfectant residual, flushing, tank maintenance and backflow prevention are the day-to-day defences."
+        - "Who regulates it :: Congress sets the framework in the Safe Drinking Water Act. The U.S. Environmental Protection Agency writes the National Primary Drinking Water Regulations, which set enforceable limits or required treatment techniques for contaminants. Most states, some territories and one tribe hold primacy, meaning they implement and enforce the programme day to day through a state drinking water agency, including plan review, inspections called sanitary surveys and operator certification. Rates charged by investor-owned utilities are set by state public utility commissions; municipal rates are usually set by a local governing body."
+        - "Ownership and governance :: Most people in the United States are served by publicly owned systems run by a city department, a county, or an independent water authority or special district with its own board. Investor-owned utilities serve a smaller share of customers and are economically regulated by state commissions. Many very small systems are run by homeowner associations, cooperatives, mobile-home parks or non-profit rural water associations. Some communities buy treated water from a regional wholesaler and operate only the distribution pipes."
+        - "How it is paid for :: Day-to-day costs and most capital investment are paid by customers through water rates and connection fees. Large projects are usually financed with municipal bonds or low-interest loans from the Drinking Water State Revolving Funds and the federal WIFIA loan programme, with grants directed mainly to small, rural, tribal and disadvantaged communities. Because pipes and plants last for decades, utilities use asset management and long-range capital plans to spread costs fairly between today's and tomorrow's customers."
+        - "Workforce :: Treatment plants and distribution systems are run by operators who are certified by their state at a grade matched to the complexity of the system. They work alongside laboratory analysts, instrumentation and control technicians, engineers, field crews, customer service staff and managers. Small systems may have a single part-time or contract operator who covers every role, which is why technical assistance and training from state agencies and rural water associations matter so much."
+        - "Security and resilience :: Federal law (America's Water Infrastructure Act of 2018, section 2013) requires community water systems serving more than 3,300 people to assess risks to their system from malevolent acts and natural hazards, including to electronic and automated systems, to prepare or update an emergency response plan, and to certify both to EPA on a recurring five-year cycle. Good practice goes further: segmented and monitored control networks, the ability to operate manually, backup power, mutual aid agreements and practised public notification. This Atlas covers those topics defensively in its cybersecurity, safety and resilience modules."
+        - "Key challenges :: Ageing buried infrastructure; legacy lead service lines; PFAS and other emerging contaminants; drought, flood, wildfire and extreme cold; cyber threats to control systems; rising costs set against household affordability; and the difficulty very small systems have in sustaining the technical, managerial and financial capacity that modern requirements demand."
+        - "Reading the statistics :: Counts of systems and the population they serve come from EPA's Safe Drinking Water Information System, in which a small number of large systems serve most people while most systems are very small. Business statistics for NAICS 2213 cover only privately owned establishments and so understate the sector. The Atlas labels each figure with its source, year and coverage so the two views are not confused."
+    sources: [epa-sdwa, epa-npdwr, epa-sdwis, epa-awia, cdc-drinking-water, awwa, cisa-water-sector, census-naics]
+    related: ["CLASSIFIED_AS industry:22131", "REGULATED_BY regulation:safe-drinking-water-act", "REGULATED_BY regulation:npdwr", "REGULATED_BY regulation:awia-2018-section-2013", "REGULATED_BY regulation:state-primacy", "category:community-water-systems", "category:non-community-water-systems", "category:wholesale-and-regional-suppliers", "facility:surface-water-intake", "facility:groundwater-well-field", "facility:conventional-water-treatment-plant", "facility:treated-water-storage", "facility:transmission-and-distribution-network", "safety:multiple-barrier-approach", "safety:disinfection-and-ct", "safety:distribution-system-integrity", "material:surface-water", "material:groundwater", "material:treatment-chemicals", "family:disinfectants", "technology:scada", "segment:water-resources", "segment:wastewater", "course:drinking-water-treatment-basics", "course:distribution-systems", "org:epa-office-of-water", "org:awwa", "sector:water-and-wastewater"]
+    last_verified: 2026-12-20
+
+  - slug: wastewater
+    name: Wastewater Intelligence
+    category: Wastewater
+    naics: ["22132"]
+    summary: Wastewater systems collect used water from homes, businesses and industry, treat it to remove pollutants and pathogens, and return clean water to the environment or pass it on for reuse.
+    details:
+      what_it_is: The part of the sector that carries sewage away from buildings and cleans it. It includes the collection system of sewers and lift stations, the treatment plant, the handling of the solids removed during treatment, the outfall or reuse connection, and the laboratories and control systems that run them. The Clean Water Act calls municipal plants publicly owned treatment works; the profession increasingly calls them water resource recovery facilities because they also recover water, energy and nutrients. Establishments that operate sewer systems and sewage treatment facilities are classified in NAICS 22132, though most are government-owned.
+      why_it_matters: Collecting and treating sewage keeps human waste away from people and out of drinking water sources, which is as important to public health as drinking water treatment itself. It also protects rivers, lakes, estuaries and coasts from oxygen depletion, nutrient pollution and pathogens. A community cannot keep its drinking water running for long if its sewers and treatment plant stop working, so the two services stand or fall together.
+      major_product_families:
+        - "Collection: gravity sewers, manholes, force mains, lift (pump) stations, combined sewers in older cities"
+        - "Preliminary and primary treatment: screens, grit removal, primary clarifiers"
+        - "Secondary (biological) treatment: activated sludge, trickling filters, lagoons, membrane bioreactors"
+        - "Advanced treatment: nutrient removal, filtration, disinfection by chlorine or ultraviolet light"
+        - "Solids handling: thickening, digestion, dewatering, biosolids management"
+        - "Resource recovery: biogas energy, reclaimed water, recovered nutrients"
+        - "Programmes: industrial pretreatment, fats-oils-and-grease control, overflow prevention, laboratory monitoring and permit reporting"
+      value_chain:
+        - "Source: drains and toilets in homes, businesses and industry (plus rainwater in combined systems)"
+        - "Collection: sewers carry flow by gravity, with lift stations where the land does not allow it"
+        - "Preliminary treatment: screens and grit chambers remove rags, debris and sand"
+        - "Primary treatment: settling tanks remove solids that sink and grease that floats"
+        - "Secondary treatment: microorganisms consume dissolved organic matter; clarifiers separate them from the water"
+        - "Advanced treatment: removal of nitrogen and phosphorus and filtration where the receiving water needs it"
+        - "Disinfection: chlorine (followed by dechlorination) or ultraviolet light reduces pathogens"
+        - "Discharge or reuse: treated effluent returns to a river, lake or ocean, or goes to a reuse system"
+        - "Solids: sludge is stabilised and dewatered, then land-applied, landfilled or incinerated; biogas may be used for energy"
+      key_uses: [Sanitation for households and institutions, Protection of drinking water sources downstream, Protection of fisheries and recreation, Treatment of industrial and commercial discharges, Supply of reclaimed water, Public health surveillance through wastewater sampling]
+      trends:
+        - Nutrient removal to address algal blooms in receiving waters
+        - The shift from disposal to resource recovery (energy, water, nutrients)
+        - Reduction of sewer overflows and inflow and infiltration
+        - Attention to PFAS in effluent and biosolids
+        - Energy efficiency and on-site generation from biogas
+        - Wastewater-based epidemiology as a public health tool
+        - Adapting low-lying plants and pump stations to flooding and sea-level rise
+        - Stronger cybersecurity for plant and lift-station controls
+      sustainability: Wastewater treatment is itself an environmental protection service, but it uses a great deal of electricity for aeration and pumping and it emits greenhouse gases including methane and nitrous oxide. Facilities reduce their footprint through efficient aeration, capturing digester gas for heat and power, recovering nutrients and supplying reclaimed water. Responsible management of biosolids and of industrial contaminants entering the sewer are continuing sustainability questions.
+      sections:
+        - "System types :: Most urban areas are served by a central collection system and treatment plant. Separate sanitary sewers carry only sewage; combined sewers, found in many older cities, carry sewage and stormwater in the same pipe and can overflow in heavy rain. Small communities often use lagoons or package plants. Homes beyond the reach of sewers use septic or other onsite systems, which this Atlas covers under decentralised systems. Some agencies provide only collection and send flow to a regional plant owned by another agency."
+        - "Treatment train :: Treatment is usually described in stages. Preliminary treatment removes debris and grit. Primary treatment settles out solids. Secondary treatment uses bacteria and other microorganisms, supplied with air, to consume dissolved and suspended organic matter - this is the heart of most plants. Tertiary or advanced treatment removes nitrogen and phosphorus or polishes the water by filtration. Disinfection comes last. The solids removed along the way are treated in a parallel solids train."
+        - "Collection system :: Sewers are sloped to flow by gravity toward the plant. Where the land rises, lift stations pump sewage through pressurised force mains. Rainwater and groundwater leaking into pipes (inflow and infiltration), blockages from grease and wipes, pipe corrosion from hydrogen sulfide, and power or pump failures at lift stations are the usual causes of sanitary sewer overflows, so inspection, cleaning and rehabilitation of the collection system are core work."
+        - "Who regulates it :: The Clean Water Act prohibits discharging pollutants from a point source to waters of the United States without a permit. Treatment plants hold National Pollutant Discharge Elimination System permits issued by the state, where the state is authorised, or by EPA. Permits set limits that reflect secondary treatment as a minimum and tighter limits where needed to meet water quality standards, and they require regular monitoring and reporting. Plants receiving significant industrial flow run a pretreatment programme that controls what industries may put in the sewer. Federal biosolids rules govern use and disposal of treated solids."
+        - "Ownership and governance :: Wastewater service is overwhelmingly a public function, provided by city departments, counties, and regional sanitary or sewer districts governed by elected or appointed boards. Private ownership exists but is less common than for drinking water; private firms more often operate publicly owned plants under contract. Many communities receive water and sewer service from a single combined utility."
+        - "How it is paid for :: Sewer charges on customer bills, usually based on water use, pay for operations and most investment. Capital projects are financed through municipal bonds, the Clean Water State Revolving Funds and WIFIA loans, with grants and subsidised loans for small and disadvantaged communities. Estimates of future investment need come from EPA's Clean Watersheds Needs Survey."
+        - "Workforce :: Plants and collection systems are run by state-certified wastewater operators, supported by maintenance mechanics, electricians, instrumentation technicians, laboratory staff, pretreatment inspectors and engineers. The work involves real hazards - confined spaces, hydrogen sulfide, biogas, pathogens, rotating equipment and treatment chemicals - so safety training and procedures are central to the job."
+        - "Security and resilience :: Wastewater utilities are part of the Water and Wastewater Systems Sector and use the same voluntary guidance as drinking water systems. The federal risk and resilience assessment requirement in America's Water Infrastructure Act applies to community drinking water systems rather than to wastewater utilities, so wastewater resilience planning is driven mainly by good practice, permit obligations and state or local requirements. Priorities are keeping lift stations and treatment running through power loss and flooding, protecting control systems, and coordinating public notification when overflows occur."
+        - "Key challenges :: Ageing sewers and plants; overflows during wet weather; tighter nutrient limits; PFAS and other contaminants that conventional treatment was not designed to remove; biosolids outlets; energy cost; exposure of low-lying facilities to floods and storms; workforce succession; and affordability for ratepayers."
+        - "Reading the statistics :: Facility counts and needs estimates come from EPA's Clean Watersheds Needs Survey and permit data. As with drinking water, business statistics for NAICS 2213 capture only privately owned establishments. The Atlas shows the source, year and coverage of every figure."
+    sources: [epa-cwa, epa-npdes, epa-cwns, epa-biosolids, wef, nacwa, cisa-water-sector, census-naics]
+    related: ["CLASSIFIED_AS industry:22132", "REGULATED_BY regulation:clean-water-act", "REGULATED_BY regulation:npdes-program", "REGULATED_BY regulation:secondary-treatment-regulation", "REGULATED_BY regulation:pretreatment-program", "REGULATED_BY regulation:biosolids-part-503", "category:wastewater-utilities", "facility:wastewater-collection-system", "facility:lift-station", "facility:wastewater-treatment-plant", "facility:water-resource-recovery-facility", "facility:combined-sewer-system", "safety:sanitary-sewer-overflow-prevention", "safety:hydrogen-sulfide-and-biogas-safety", "safety:confined-space-entry", "safety:wastewater-worker-health", "family:nutrients", "family:wastewater-process-chemicals", "technology:wastewater-based-epidemiology", "technology:resource-recovery-technologies", "segment:biosolids-and-resource-recovery", "segment:water-reuse", "segment:stormwater", "segment:drinking-water", "course:wastewater-treatment-basics", "course:collection-systems", "org:wef", "org:nacwa", "sector:water-and-wastewater"]
+    last_verified: 2026-12-20
+
+  - slug: water-resources
+    name: Water Resources Intelligence
+    category: Water resources
+    naics: []
+    summary: Water resources are the rivers, lakes, reservoirs, snowpack and aquifers that every water system depends on, together with the institutions that measure, allocate, store and protect them.
+    details:
+      what_it_is: The natural and engineered supply side of the water cycle - precipitation, snowpack, streamflow, lakes, reservoirs and groundwater - and the science, law and infrastructure used to manage it. It covers how much water exists, where and when; who has the right to use it; how it is stored and moved; how its quality is protected; and how droughts and floods are anticipated. No single NAICS industry describes this activity, which is carried out largely by government agencies, so no industry code is assigned to this segment.
+      why_it_matters: A utility can only treat and deliver the water that its source provides. Supply reliability, treatment cost and public health risk all begin in the watershed and aquifer. Water resources also connect the Water Sector to agriculture, energy, navigation, ecosystems and flood safety, so decisions about them involve many users with competing needs.
+      major_product_families:
+        - "Surface water: rivers, lakes, reservoirs and the dams, canals and aqueducts that store and move water"
+        - "Groundwater: aquifers, wells, managed aquifer recharge and aquifer storage and recovery"
+        - "Snowpack and seasonal storage"
+        - "Monitoring: streamgages, groundwater-level networks, water quality sampling, snow surveys, satellite observation"
+        - "Assessment and forecasting: water-use estimates, water budgets, drought monitoring, flood and supply forecasts"
+        - "Allocation and planning: water rights, interstate compacts, state water plans, drought contingency plans"
+        - "Protection: source water protection, watershed management, water quality standards and restoration"
+      value_chain:
+        - "Precipitation: rain and snow fall on the watershed"
+        - "Storage: snowpack, soil moisture, lakes, reservoirs and aquifers hold water across seasons and years"
+        - "Flow: streams and groundwater move water toward the points where it is used"
+        - "Measurement and forecasting: agencies monitor quantity and quality and forecast supply"
+        - "Allocation: water rights, permits, compacts and contracts decide who may take how much"
+        - "Withdrawal: utilities, farms, power plants and industry divert or pump water"
+        - "Use: some water is consumed (evaporated, transpired or incorporated in products); the rest becomes return flow"
+        - "Return: treated wastewater, irrigation drainage and cooling water flow back to rivers and aquifers and become supply for users downstream"
+      key_uses: [Public supply, Irrigated agriculture, Thermoelectric power cooling, Industry and mining, Livestock and aquaculture, Hydropower and navigation, Ecosystems and recreation]
+      trends:
+        - Longer and more intense droughts in some regions and heavier rainfall in others
+        - Declining groundwater levels in heavily pumped aquifers
+        - Shifts from snow to rain and earlier snowmelt
+        - Harmful algal blooms and nutrient pollution in source waters
+        - Wildfire effects on watersheds and reservoirs
+        - Wider use of managed aquifer recharge, reuse and conservation to stretch supplies
+        - Better data from satellites, sensors and open national datasets
+        - Negotiation over shared rivers and aquifers as demands change
+      sustainability: Sustainable water resources management means keeping withdrawals within what a river basin or aquifer can supply over the long term, leaving enough flow for ecosystems, and preventing pollution at the source rather than paying to remove it later. Conservation, efficient irrigation, reuse and watershed protection are the main tools, alongside planning for a more variable climate.
+      sections:
+        - "The water cycle in brief :: Water moves continuously between the ocean, atmosphere, land and living things. For water managers the useful part is the renewable flow - precipitation minus what evaporates or is used by plants - and the storage that carries it from wet periods to dry ones. Surface water and groundwater are connected: aquifers feed streams in dry weather, and pumping near a stream can reduce its flow."
+        - "Withdrawal versus consumption :: Statistics on water use distinguish water withdrawn from a source from water consumed, meaning not returned to the local system. Cooling a power plant withdraws large volumes but returns most of it, whereas irrigation consumes much of what it applies. The U.S. Geological Survey has compiled national water-use estimates by category and state for decades; in those compilations thermoelectric power and irrigation have been the largest withdrawal categories and public supply a smaller but vital one. The Atlas presents the figures with their reference year."
+        - "Who manages it :: Responsibility is shared. States allocate water through water-rights and permitting systems and write state water plans. The U.S. Geological Survey measures and studies the resource. The Bureau of Reclamation operates major storage and delivery projects in the western states, and the U.S. Army Corps of Engineers operates multi-purpose reservoirs, navigation and flood risk management projects. EPA and the states protect water quality under the Clean Water Act and source water under the Safe Drinking Water Act. The National Oceanic and Atmospheric Administration provides weather, river and drought forecasts. Tribes hold and manage water rights of their own, and interstate compacts and court decrees divide shared rivers between states."
+        - "Water rights :: Two broad doctrines govern surface water in the United States. Eastern states mostly follow the riparian tradition, under which landowners along a water body share reasonable use, generally through state permits today. Western states mostly follow prior appropriation, summarised as first in time, first in right, under which older rights are satisfied before newer ones in a shortage. Groundwater law varies widely by state. The rules a utility's supply operates under therefore depend heavily on where it is."
+        - "Drought and flood :: Both extremes threaten water service. Drought reduces supply, concentrates contaminants and can force restrictions or emergency sources. Floods damage intakes, wells, plants and pump stations and wash contaminants into sources. Utilities prepare with drought contingency plans, diversified supplies, interconnections with neighbours, flood protection of critical assets and backup power."
+        - "Source water quality :: The quality of the raw water largely determines how difficult and costly treatment will be. Nutrient runoff that fuels algal blooms, sediment after wildfire, road salt, industrial spills and persistent chemicals such as PFAS are examples of pressures that begin outside the utility's fence line. Source water assessment and protection is the first of the multiple barriers that keep drinking water safe."
+        - "Dependencies on other sectors :: Water resources link this sector to the Dams Sector (storage and flood control), the Energy Sector (hydropower and cooling water, and the electricity needed to pump and treat water), the Food and Agriculture Sector (irrigation) and the Transportation Systems Sector (inland navigation). The Atlas keeps these links explicit so that the sector can later be analysed alongside the other fifteen."
+        - "Key challenges :: Balancing growing and competing demands against variable supply; ageing dams, canals and aqueducts; groundwater depletion; climate-driven changes in snowpack and runoff; protecting source water quality; gaps in measurement, especially of groundwater use; and reaching agreement among the many jurisdictions that share a basin."
+        - "Reading the statistics :: Water availability and use are reported by hydrologic unit, county or state and on different cycles by different agencies, and estimates are revised as methods improve. The Atlas reports state-level figures only, cites the dataset and reference year, and marks estimates as estimates."
+    sources: [usgs-water-use, usgs-water-science, usgs-water-resources, noaa-drought, usbr, usace, epa-source-water]
+    related: ["category:source-water-and-watersheds", "category:wholesale-and-regional-suppliers", "category:federal-agencies", "material:surface-water", "material:groundwater", "material:snowpack-and-reservoir-storage", "facility:surface-water-intake", "facility:groundwater-well-field", "facility:raw-water-reservoir-and-dam", "safety:source-water-protection", "guidance:drought-contingency", "guidance:flood-preparedness", "guidance:climate-adaptation", "guidance:alternate-water-supply", "technology:satellite-and-remote-sensing", "technology:hydraulic-modeling", "family:algal-toxins", "REGULATED_BY regulation:clean-water-act", "REGULATED_BY regulation:safe-drinking-water-act", "org:usgs", "org:usbr", "org:usace", "segment:drinking-water", "segment:water-reuse", "segment:desalination", "course:source-water-and-watersheds", "course:climate-and-drought-resilience", "course:water-use-and-conservation", "sector:dams", "sector:energy", "sector:food-and-agriculture", "sector:water-and-wastewater"]
+    last_verified: 2026-12-20
+
+  - slug: stormwater
+    name: Stormwater Intelligence
+    category: Stormwater
+    naics: []
+    summary: Stormwater systems manage the rain and snowmelt that runs off roofs, streets and other hard surfaces, reducing flooding and keeping pollutants out of rivers, lakes and coastal waters.
+    details:
+      what_it_is: The network of gutters, inlets, storm drains, channels, detention basins, pump stations and green infrastructure that collects and conveys runoff in developed areas, plus the programmes that control the pollution runoff carries. In most cities stormwater travels in its own pipes and is discharged without passing through a treatment plant; in older cities with combined sewers it shares pipes with sewage. Stormwater management is mostly a local government function and has no dedicated NAICS industry.
+      why_it_matters: Pavement and buildings stop rain soaking into the ground, so runoff arrives faster and in greater volume than the natural landscape produced. That causes street and property flooding and stream erosion, and the runoff picks up oil, metals, nutrients, sediment, bacteria and litter on the way. Stormwater is a leading source of impairment for urban waters, and in combined systems it is the cause of sewage overflows.
+      major_product_families:
+        - "Grey infrastructure: inlets, storm sewers, culverts, open channels, outfalls, detention and retention basins, pump stations, tunnels and storage tanks"
+        - "Green infrastructure: rain gardens, bioswales, permeable pavement, green roofs, urban trees, constructed wetlands"
+        - "Programmes: municipal stormwater permits, construction and industrial site controls, illicit discharge detection, street sweeping, public education"
+        - "Flood risk management: floodplain mapping, drainage master plans, maintenance of channels and levees"
+      value_chain:
+        - "Rainfall or snowmelt lands on roofs, roads and other surfaces"
+        - "Source control: green infrastructure and site design soak up, slow or filter runoff where it falls"
+        - "Collection: gutters and inlets capture what runs off"
+        - "Conveyance: storm sewers, channels and culverts carry flow downhill"
+        - "Storage and treatment: basins, wetlands and tanks hold peak flows and let pollutants settle"
+        - "Discharge: flow enters a stream, lake or coastal water, or a treatment plant in a combined system"
+      key_uses: [Urban flood reduction, Protection of streams and beaches, Compliance with municipal stormwater permits, Reduction of combined sewer overflows, Groundwater recharge and stormwater capture for supply]
+      trends:
+        - Green infrastructure used alongside pipes and basins
+        - Design standards revisited as heavy rainfall becomes more intense
+        - Dedicated stormwater utilities and fees
+        - Stormwater capture as a local water supply in dry regions
+        - Sensors and real-time control of storage
+      sustainability: Managing rain where it falls restores some of the natural water balance, recharges groundwater, cools neighbourhoods and adds green space while cutting pollution and flood risk. Long-term performance depends on maintenance, which is often the weakest point of both green and grey systems.
+      sections:
+        - "Who regulates it :: Under the Clean Water Act, discharges from municipal separate storm sewer systems in urbanised areas, from many industrial sites and from construction sites that disturb land above a size threshold require National Pollutant Discharge Elimination System permits. Cities with combined sewers follow EPA's Combined Sewer Overflow Control Policy, usually through long-term control plans. Flood risk management involves local governments, state agencies, the Federal Emergency Management Agency and the U.S. Army Corps of Engineers."
+        - "How it is paid for :: Stormwater has traditionally been funded from general tax revenue, which leaves it competing with other local services. A growing number of communities have created stormwater utilities that charge a fee, commonly based on a property's impervious area. Clean Water State Revolving Fund loans can finance stormwater projects."
+        - "Key challenges :: Ageing and undersized drainage; rainfall patterns that exceed historical design assumptions; diffuse pollution that is hard to trace to a source; limited dedicated funding; and the long-term upkeep of many small dispersed assets."
+    sources: [epa-npdes, epa-green-infrastructure, epa-cwa, wef, fema-preparedness]
+    related: ["REGULATED_BY regulation:clean-water-act", "REGULATED_BY regulation:npdes-program", "REGULATED_BY regulation:cso-control-policy", "category:stormwater-utilities", "facility:stormwater-system", "facility:combined-sewer-system", "material:stormwater-runoff", "guidance:flood-preparedness", "guidance:climate-adaptation", "guidance:hurricane-preparedness", "safety:sanitary-sewer-overflow-prevention", "technology:gis", "segment:wastewater", "segment:water-resources", "course:urban-water-cycle", "org:wef", "org:nacwa", "org:usace", "sector:water-and-wastewater"]
+    last_verified: 2026-12-20
+
+  - slug: water-reuse
+    name: Water Reuse Intelligence
+    category: Water reuse
+    naics: []
+    summary: Water reuse, also called water recycling or reclamation, treats wastewater, stormwater or other used water to the quality needed for a new purpose, from irrigation and industry to drinking water.
+    details:
+      what_it_is: The practice of capturing water that has already been used, treating it to a standard matched to its next use (the fit-for-purpose principle) and delivering it. Non-potable reuse supplies irrigation, cooling, industrial processes and toilet flushing through a separate pipe system. Potable reuse supplies drinking water, either indirectly, by first passing the purified water through an aquifer or reservoir, or directly, by sending it to a drinking water plant or distribution system. Reuse facilities are usually operated by water or wastewater utilities and have no separate NAICS industry.
+      why_it_matters: Reclaimed water is a local supply that does not depend on rainfall, which makes it valuable where demand is growing or droughts are frequent. It can also reduce the volume of effluent discharged to sensitive waters. Because potable reuse brings wastewater and drinking water directly together, it depends on rigorous treatment, monitoring and public trust.
+      major_product_families:
+        - "Non-potable reuse: landscape and agricultural irrigation, industrial and cooling water, toilet flushing, environmental restoration"
+        - "Indirect potable reuse: groundwater recharge and reservoir augmentation"
+        - "Direct potable reuse: purified water sent to a drinking water plant or distribution system"
+        - "Onsite reuse: building-scale and district-scale systems"
+        - "Treatment: filtration, membranes, reverse osmosis, advanced oxidation, activated carbon, ultraviolet disinfection"
+        - "Delivery: separate reclaimed water distribution networks, with cross-connection control"
+      value_chain:
+        - "Source: treated municipal wastewater, stormwater, industrial process water or building greywater"
+        - "Advanced treatment: multiple barriers selected for the end use"
+        - "Monitoring: continuous checks that each barrier is performing, plus laboratory verification"
+        - "Environmental buffer (indirect potable reuse) or engineered storage"
+        - "Distribution: dedicated pipes for non-potable uses, or blending into the drinking water supply"
+        - "End use"
+      key_uses: [Landscape and golf course irrigation, Agricultural irrigation, Industrial processes and cooling towers, Groundwater recharge and seawater-intrusion barriers, Drinking water supply augmentation, Wetland and stream flow enhancement]
+      trends:
+        - Growing interest in potable reuse and state rules that allow direct potable reuse
+        - Onsite reuse in large buildings and campuses
+        - Industrial reuse to reduce dependence on municipal supply
+        - Real-time monitoring and automation for treatment assurance
+        - Integration with stormwater capture and aquifer storage in One Water planning
+      sustainability: Reuse reduces withdrawals from rivers and aquifers and can cut pollutant discharges, but advanced treatment uses considerable energy and produces a concentrate stream that needs disposal. Matching treatment to the end use avoids spending energy on purity that the use does not need.
+      sections:
+        - "Who regulates it :: There are no federal regulations written specifically for water reuse. States set their own rules or guidelines, and they differ in the uses allowed and the treatment required. The Clean Water Act and Safe Drinking Water Act still apply wherever reuse involves a discharge or a public drinking water supply. EPA supports states through its Guidelines for Water Reuse and the collaborative National Water Reuse Action Plan. Check the rules of the relevant state, since several were adopting or revising potable reuse regulations when this page was last verified."
+        - "Safety basis :: Potable reuse relies on the same multiple-barrier idea as conventional drinking water treatment, with additional independent barriers, conservative pathogen reduction targets, critical control points that are monitored continuously, and the ability to divert water automatically if a barrier under-performs. Non-potable systems rely on cross-connection control, pipe colour-coding and signage to keep reclaimed water out of drinking water plumbing."
+        - "Key challenges :: Public acceptance; cost and energy; managing reverse osmosis concentrate, especially inland; trace chemicals; regulations that vary between states; the operator skills advanced treatment requires; and the cybersecurity of highly automated treatment trains."
+    sources: [epa-water-reuse, epa-sdwa, epa-cwa, water-research-foundation, who-drinking-water]
+    related: ["facility:water-reuse-facility", "facility:membrane-and-advanced-treatment-plant", "technology:potable-reuse-technologies", "technology:advanced-oxidation-and-membranes", "technology:real-time-water-quality-sensing", "material:reclaimed-water", "material:membranes-and-filter-media", "safety:multiple-barrier-approach", "safety:cross-connection-control", "guidance:alternate-water-supply", "guidance:drought-contingency", "REGULATED_BY regulation:state-primacy", "REGULATED_BY regulation:clean-water-act", "REGULATED_BY regulation:safe-drinking-water-act", "family:emerging-contaminants", "segment:wastewater", "segment:drinking-water", "segment:desalination", "course:water-reuse-and-future-supply", "org:wateruse", "org:water-research-foundation", "sector:water-and-wastewater"]
+    last_verified: 2026-12-20
+
+  - slug: desalination
+    name: Desalination Intelligence
+    category: Desalination
+    naics: []
+    summary: Desalination removes dissolved salts from seawater or brackish groundwater to produce fresh water, giving coastal and arid communities a supply that does not depend on rainfall.
+    details:
+      what_it_is: Treatment that separates salts and minerals from saline water. Most modern plants use reverse osmosis, in which pressure pushes water through membranes that hold back salt; thermal processes that evaporate and condense water are used mainly where heat is cheap. Seawater desalination serves coastal areas, while brackish groundwater desalination is common inland because the lower salt content takes less energy. Plants are usually owned by or contracted to a water utility and are counted with water supply systems in statistics rather than as a separate industry.
+      why_it_matters: The ocean and deep brackish aquifers are very large sources that are largely independent of drought, so desalination can add reliability to a supply portfolio. It is also among the most energy-intensive and expensive ways to produce drinking water, so communities weigh it against conservation, reuse and other options.
+      major_product_families:
+        - "Seawater reverse osmosis"
+        - "Brackish water reverse osmosis and nanofiltration"
+        - "Thermal desalination: multi-stage flash and multi-effect distillation"
+        - "Electrodialysis reversal for lower-salinity sources"
+        - "Supporting systems: intakes, pretreatment, energy recovery devices, post-treatment and concentrate disposal"
+      value_chain:
+        - "Source: seawater through an open-ocean or subsurface intake, or brackish groundwater from wells"
+        - "Pretreatment: screening and filtration protect the membranes from fouling"
+        - "Desalination: high-pressure pumps and reverse osmosis membranes, with energy recovered from the reject stream"
+        - "Post-treatment: minerals and alkalinity are added back and the water is disinfected so it is stable in pipes"
+        - "Delivery: blending with other supplies and distribution"
+        - "Concentrate management: return to the sea, deep-well injection, evaporation or sewer discharge"
+      key_uses: [Municipal drinking water in coastal and arid regions, Treatment of brackish groundwater inland, Industrial process and boiler water, Island and military supply, Emergency and mobile water supply]
+      trends:
+        - Lower energy use through better membranes and energy recovery
+        - Pairing with renewable electricity
+        - Subsurface intakes and improved outfall design to reduce marine impacts
+        - Recovery of minerals from concentrate and higher-recovery processes inland
+        - Use of the same membrane technology in potable reuse
+      sustainability: The main environmental questions are energy use and its emissions, the effect of intakes on marine life, and the disposal of concentrate, which is saltier than the source and contains treatment chemicals. Careful siting, intake and diffuser design, energy recovery and low-carbon power reduce these impacts.
+      sections:
+        - "Who regulates it :: A desalination plant supplying a public water system must meet the same Safe Drinking Water Act regulations as any other drinking water plant. Concentrate discharged to surface water needs a Clean Water Act permit, deep-well injection falls under the Safe Drinking Water Act's Underground Injection Control programme, and seawater intakes and coastal siting involve state coastal and environmental agencies. The Bureau of Reclamation supports desalination research."
+        - "Water quality considerations :: Desalinated water is very low in minerals and can be corrosive to pipes unless it is re-mineralised and its chemistry is matched to the existing distribution system. Introducing a new source into old pipes requires the same corrosion control care as any other source change."
+        - "Key challenges :: High energy demand and cost; concentrate disposal, particularly for inland plants; environmental permitting; membrane fouling; dependence on specialised membranes and parts; and the reliance of highly automated plants on secure control systems and stable power."
+    sources: [usbr, usgs-water-science, epa-sdwa, epa-npdes, who-drinking-water]
+    related: ["facility:desalination-plant", "facility:membrane-and-advanced-treatment-plant", "technology:advanced-oxidation-and-membranes", "material:seawater-and-brackish-water", "material:membranes-and-filter-media", "material:electricity", "family:salts-and-minerals", "chemical:sodium-chloride", "safety:corrosion-control", "guidance:alternate-water-supply", "guidance:drought-contingency", "REGULATED_BY regulation:safe-drinking-water-act", "REGULATED_BY regulation:npdes-program", "segment:drinking-water", "segment:water-reuse", "segment:water-resources", "course:water-reuse-and-future-supply", "org:usbr", "sector:energy", "sector:water-and-wastewater"]
+    last_verified: 2026-12-20
+
+  - slug: biosolids-and-resource-recovery
+    name: Biosolids and Resource Recovery Intelligence
+    category: Biosolids and resource recovery
+    naics: []
+    summary: Wastewater treatment produces solids as well as clean water. Treated to meet federal and state requirements, these biosolids can be recycled to land, and the same facilities can recover energy, nutrients and water.
+    details:
+      what_it_is: The solids side of wastewater treatment and the wider idea of treating wastewater as a source of useful products. Sewage sludge removed in primary and secondary treatment is thickened, stabilised (commonly by anaerobic digestion, aerobic digestion, lime treatment or composting) and dewatered. Sludge treated to meet the federal standards for use is called biosolids. Resource recovery adds the capture of biogas for heat, power or pipeline gas, recovery of phosphorus and nitrogen, and production of reclaimed water. These activities take place mainly at treatment plants classified with sewage treatment; no separate NAICS code is assigned here.
+      why_it_matters: Solids handling is a large share of the cost and effort of running a treatment plant, and every plant needs a dependable outlet for its solids. Recovering energy and nutrients offsets cost and emissions and returns organic matter and nutrients to soil. Public and regulatory concern about contaminants in biosolids, PFAS in particular, makes this a fast-moving part of the sector.
+      major_product_families:
+        - "Solids treatment: thickening, anaerobic and aerobic digestion, lime stabilisation, composting, thermal drying, dewatering"
+        - "Biosolids products: Class A and Class B biosolids, compost, dried pellets"
+        - "Energy: digester biogas used for heat and power or upgraded to renewable natural gas; heat recovery; co-digestion of food waste and fats, oils and grease"
+        - "Nutrients: recovered phosphorus (for example struvite) and nitrogen products"
+        - "Disposal routes: landfill, incineration with or without energy recovery"
+      value_chain:
+        - "Sludge is removed in primary and secondary clarifiers"
+        - "Thickening reduces its volume"
+        - "Stabilisation reduces pathogens, odour and organic content; anaerobic digestion also produces biogas"
+        - "Dewatering produces a cake that can be transported"
+        - "Further processing where required: drying, composting or lime treatment"
+        - "Use or disposal: land application, landfill or incineration"
+        - "Energy and nutrient recovery run alongside these steps"
+      key_uses: [Fertiliser and soil conditioner on farmland, Land reclamation and forestry, Compost and soil products for landscaping, On-site heat and electricity for the treatment plant, Renewable natural gas, Recovered phosphorus fertiliser]
+      trends:
+        - PFAS in biosolids and resulting changes to state rules and land application outlets
+        - Co-digestion of food waste to raise biogas production
+        - Upgrading biogas to renewable natural gas
+        - Thermal processes such as drying, pyrolysis and gasification
+        - Phosphorus recovery to meet effluent limits and reduce pipe scaling
+        - Plants aiming for energy neutrality
+      sustainability: Recycling biosolids returns nutrients and carbon to soil and avoids landfill, and biogas displaces fossil energy. Those benefits depend on keeping harmful substances out of the sewer in the first place through industrial pretreatment and source control, because treatment concentrates persistent contaminants in the solids.
+      sections:
+        - "Who regulates it :: EPA's Standards for the Use or Disposal of Sewage Sludge, at 40 CFR Part 503, set requirements for land application, surface disposal and incineration, including limits for certain metals, pathogen reduction classes (Class A and Class B), vector attraction reduction, management practices, monitoring and record-keeping. States may add stricter requirements. Part 503 does not currently set limits for PFAS; EPA has been assessing the risk from PFOA and PFOS in biosolids and some states have acted on their own, so the current federal and state position should be checked rather than assumed."
+        - "Safety :: Digesters and gas systems contain methane, which is flammable, and hydrogen sulfide, which is toxic, and solids handling areas include confined spaces and heavy rotating equipment. Gas detection, ventilation, hot-work controls, confined-space procedures and lockout-tagout are the standard protections."
+        - "Key challenges :: Securing reliable outlets as land application rules tighten and landfill space shrinks; PFAS and other persistent contaminants; odour and community acceptance; capital cost of digestion and energy recovery; and transport cost."
+    sources: [epa-biosolids, epa-cwa, ecfr, wef, epa-pfas]
+    related: ["REGULATED_BY regulation:biosolids-part-503", "REGULATED_BY regulation:clean-water-act", "REGULATED_BY regulation:pretreatment-program", "facility:biosolids-processing-facility", "facility:water-resource-recovery-facility", "facility:wastewater-treatment-plant", "technology:resource-recovery-technologies", "technology:pfas-treatment-technologies", "safety:hydrogen-sulfide-and-biogas-safety", "safety:confined-space-entry", "safety:lockout-tagout", "family:nutrients", "family:pfas", "chemical:methane", "chemical:hydrogen-sulfide", "chemical:phosphorus", "segment:wastewater", "segment:water-reuse", "course:wastewater-treatment-basics", "org:wef", "org:doe-water", "sector:food-and-agriculture", "sector:energy", "sector:water-and-wastewater"]
+    last_verified: 2026-12-20
+
+  - slug: decentralized-systems
+    name: Decentralized Systems Intelligence
+    category: Decentralized systems
+    naics: ["562991"]
+    summary: Decentralised systems provide water and wastewater service at or near the property rather than through a central utility - private household wells, septic systems and small cluster systems.
+    details:
+      what_it_is: Water supply and wastewater treatment at the scale of a single home, a building or a small group of properties. On the wastewater side this means septic tanks with soil drainfields, advanced onsite treatment units and cluster systems that serve several homes. On the supply side it means private household wells, springs, cisterns and hauled water. Businesses that pump, clean and service septic tanks are classified in NAICS 562991; the systems themselves belong to property owners and are not counted as utilities.
+      why_it_matters: A substantial share of households in the United States, especially in rural areas and at the suburban edge, are not connected to a public sewer, a public water system or both. Properly sited and maintained, these systems protect health and the environment at low cost. Failing ones contaminate wells, streams and coastal waters, and their owners often lack the technical help and financing that utilities can draw on.
+      major_product_families:
+        - "Conventional septic systems: tank plus soil absorption field"
+        - "Advanced onsite treatment: aerobic units, media filters, nitrogen-reducing systems, drip dispersal"
+        - "Cluster and small community systems with shared treatment"
+        - "Private household wells, springs and cisterns"
+        - "Point-of-use and point-of-entry treatment devices"
+        - "Services: installation, inspection, pumping, septage hauling and treatment, well drilling, water testing"
+      value_chain:
+        - "Supply: a private well, spring or cistern provides water to the building"
+        - "Household treatment where needed: filtration, softening, disinfection or contaminant-specific devices"
+        - "Use in the building"
+        - "Septic tank: solids settle and begin to break down"
+        - "Soil treatment: effluent is dispersed to a drainfield where soil filters and treats it"
+        - "Maintenance: periodic inspection and pumping; septage goes to a treatment plant or approved site"
+      key_uses: [Rural and low-density housing, Vacation and seasonal properties, Small businesses and institutions beyond sewer service, "Tribal, colonia and remote communities", Building-scale treatment and reuse]
+      trends:
+        - Nitrogen-reducing systems in sensitive coastal and lake watersheds
+        - Management programmes that treat onsite systems as permanent infrastructure
+        - Remote monitoring of advanced treatment units
+        - Rising groundwater and heavier rain affecting drainfield performance
+        - Funding programmes to repair or replace failing systems and to close sanitation access gaps
+        - Testing of private wells for PFAS, nitrate, arsenic and bacteria
+      sustainability: Onsite systems return water to the local aquifer and need little energy, but they rely on suitable soil, adequate separation from groundwater and wells, and regular maintenance. In dense or environmentally sensitive areas, nutrients from many systems together can degrade lakes, estuaries and groundwater.
+      sections:
+        - "Who regulates it :: Septic systems are regulated by state, tribal and local governments, usually through health or environmental departments that issue permits for siting, design and installation. EPA does not regulate single-family septic systems but provides guidance, voluntary management guidelines and a homeowner education programme. Private household wells are not covered by the Safe Drinking Water Act; owners are responsible for testing and treating their own water, although states and localities often regulate well construction."
+        - "Relationship to the sector :: Decentralised systems sit at the edge of the critical infrastructure definition, which centres on public systems, yet they matter to it. Septage is treated at public plants, failing systems threaten public water sources, and extending service or assistance to unserved households is a public policy goal carried out by many of the same agencies and assistance providers."
+        - "Key challenges :: Owner awareness and maintenance; the cost of repair and replacement for households; limited data on where systems are and how they perform; unsuitable soils and rising water tables; and unequal access to safe water and sanitation in some rural, tribal and low-income communities."
+    sources: [epa-septic, cdc-drinking-water, epa-sdwa, census-naics, nrwa]
+    related: ["CLASSIFIED_AS industry:562991", "facility:decentralized-and-onsite-systems", "category:rural-and-small-systems", "category:tribal-systems", "category:customers-and-communities", "material:groundwater", "family:microbial-contaminants", "chemical:nitrate", "chemical:arsenic", "chemical:e-coli", "safety:source-water-protection", "guidance:small-system-resilience", "REGULATED_BY regulation:state-primacy", "segment:wastewater", "segment:drinking-water", "org:rcap", "org:nrwa", "org:usda-rural-development", "org:indian-health-service", "sector:water-and-wastewater"]
+    last_verified: 2026-12-20

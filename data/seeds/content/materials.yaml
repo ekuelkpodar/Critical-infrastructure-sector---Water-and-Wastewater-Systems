@@ -1,0 +1,243 @@
+# Source waters and critical inputs (the water-sector equivalent of raw materials and feedstocks). Category-level,
+# educational descriptions only; no statistics are stated here - quantitative data belongs in
+# statistical_observations with provenance. URLs of the extra sources below were checked on 2026-12-20.
+table: materials
+sources:
+  - {slug: epa-water-supply-chain, name: "Water and Wastewater Sector Supply Chain Resilience", publisher: "U.S. Environmental Protection Agency", url: "https://www.epa.gov/waterresilience/water-and-wastewater-sector-supply-chain-resilience", license: "U.S. Government work (public domain)", access_method: manual}
+  - {slug: epa-water-workforce, name: "Water Infrastructure Sector Workforce", publisher: "U.S. Environmental Protection Agency", url: "https://www.epa.gov/sustainable-water-infrastructure/water-infrastructure-sector-workforce", license: "U.S. Government work (public domain)", access_method: manual}
+  - {slug: epa-water-energy-efficiency, name: "Energy Efficiency for Water Utilities", publisher: "U.S. Environmental Protection Agency", url: "https://www.epa.gov/sustainable-water-infrastructure/energy-efficiency-water-utilities", license: "U.S. Government work (public domain)", access_method: manual}
+items:
+  - slug: surface-water
+    name: Surface water
+    category: Source waters
+    summary: Water in rivers, lakes and reservoirs. It supplies most large cities, is relatively easy to access in volume, and is the most exposed to weather, runoff and upstream pollution.
+    details:
+      what_it_is: Fresh water flowing or stored on the land surface, fed by rain, snowmelt and groundwater discharge.
+      role_in_chemical_sector: The main raw water for large drinking water systems and the receiving water for most treated wastewater. Because its quality changes with storms, seasons and upstream activity, surface water must be filtered and disinfected under the Surface Water Treatment Rules.
+      typical_sources: [Rivers and streams, Natural lakes, Constructed reservoirs behind dams, Wholesale supply delivered by canal or aqueduct]
+      derived_product_categories: [Treated drinking water, Raw water for irrigation and industry, Reservoir storage for dry seasons, Dilution and habitat downstream of wastewater discharges]
+      resilience_considerations: Vulnerable to drought, floods that raise turbidity, harmful algal blooms, wildfire ash and erosion in the watershed, and upstream spills. Utilities manage this with source water protection, multiple intakes or sources, raw water storage, and monitoring that gives early warning of quality changes.
+    sources: [usgs-water-science, epa-source-water, applied-insight-editorial]
+    related: ["facility:surface-water-intake", "facility:raw-water-reservoir-and-dam", "facility:conventional-water-treatment-plant", "PROTECTED_BY safety:source-water-protection", "REGULATED_BY regulation:surface-water-treatment-rules", "chemical:cryptosporidium", "chemical:microcystin", "guidance:drought-contingency", "guidance:source-and-intake-protection", "incident:elk-river-chemical-spill-2014", "incident:toledo-microcystin-2014", "segment:water-resources", "segment:drinking-water", "DEPENDS_ON_CATEGORY sector:dams", "course:source-water-and-watersheds"]
+    last_verified: 2026-12-20
+  - slug: groundwater
+    name: Groundwater
+    category: Source waters
+    summary: Water held underground in aquifers and pumped from wells. It serves most small community systems and nearly all private household wells.
+    details:
+      what_it_is: Water filling the pores and fractures of soil and rock, recharged slowly by rain and snowmelt soaking into the ground.
+      role_in_chemical_sector: A dependable, usually cleaner source that often needs less treatment than surface water. It is the supply for most small and rural systems and a drought reserve for many larger ones. Its natural chemistry can bring arsenic, radium, uranium, iron, manganese, fluoride or hardness.
+      typical_sources: [Shallow unconfined aquifers, Deep confined aquifers, Springs, Wells under the direct influence of surface water, Managed aquifer recharge and aquifer storage and recovery]
+      derived_product_categories: [Treated drinking water, Private household well supply, Irrigation and industrial supply, Stored water for drought and emergencies]
+      resilience_considerations: Buffered against short droughts but at risk of long-term depletion where pumping exceeds recharge, which can also cause land subsidence and seawater intrusion. Contamination from solvents, nitrate or PFAS is slow to appear and very slow to clean up, so wellhead protection matters. Wells depend on electricity for pumping.
+    sources: [usgs-water-science, usgs-water-use, epa-source-water, applied-insight-editorial]
+    related: ["facility:groundwater-well-field", "REGULATED_BY regulation:ground-water-rule", "PROTECTED_BY safety:source-water-protection", "chemical:arsenic", "chemical:nitrate", "chemical:radium", "chemical:uranium", "chemical:trichloroethylene", "chemical:manganese", "material:electricity", "category:rural-and-small-systems", "segment:decentralized-systems", "segment:water-resources", "org:usgs"]
+    last_verified: 2026-12-20
+  - slug: reclaimed-water
+    name: Reclaimed water
+    category: Source waters
+    summary: Highly treated wastewater that is used again instead of being discharged, for irrigation, industry, replenishing aquifers or, after advanced treatment, drinking water supply.
+    details:
+      what_it_is: Municipal wastewater that has been treated to a quality suited to a specific new use; also called recycled water.
+      role_in_chemical_sector: A locally controlled, drought-resistant supply that turns a wastewater plant into a water source. Non-potable reuse offsets drinking water demand; potable reuse adds advanced treatment such as membranes and advanced oxidation and returns water to the drinking supply indirectly or directly.
+      typical_sources: [Effluent from municipal wastewater treatment plants, Advanced water purification facilities, On-site building-scale reuse systems]
+      derived_product_categories: [Landscape and agricultural irrigation water, Industrial cooling and process water, Groundwater recharge and seawater intrusion barriers, Purified water for potable reuse]
+      resilience_considerations: Supply is steady because it follows indoor water use rather than rainfall, though conservation can reduce the flow available. Rules for reuse are set mainly by states and differ widely. Public confidence, reliable multi-barrier treatment and continuous monitoring are essential, especially for potable reuse.
+    sources: [epa-water-reuse, applied-insight-editorial]
+    related: ["facility:water-reuse-facility", "facility:wastewater-treatment-plant", "technology:potable-reuse-technologies", "technology:advanced-oxidation-and-membranes", "segment:water-reuse", "chemical:1-4-dioxane", "chemical:hydrogen-peroxide", "regulation:state-primacy", "safety:multiple-barrier-approach", "guidance:alternate-water-supply", "org:wateruse", "course:water-reuse-and-future-supply"]
+    last_verified: 2026-12-20
+  - slug: seawater-and-brackish-water
+    name: Seawater and brackish water
+    category: Source waters
+    summary: Salty water from the ocean, estuaries and saline aquifers that can be made drinkable by desalination, usually with reverse osmosis membranes.
+    details:
+      what_it_is: Water with too much dissolved salt to drink or to treat conventionally. Brackish water is less salty than seawater and is found in estuaries and in many inland aquifers.
+      role_in_chemical_sector: A drought-proof source for coastal communities and for inland areas with saline groundwater. Brackish groundwater desalination is the more common form in the United States because it needs less energy than seawater desalination.
+      typical_sources: [Open ocean intakes and beach wells, Estuaries and tidal rivers, Brackish groundwater aquifers]
+      derived_product_categories: [Desalinated drinking water, Blending water to improve other supplies, Concentrate (brine) that must be managed]
+      resilience_considerations: Independent of rainfall, but energy-intensive and dependent on membranes, pre-treatment chemicals and a reliable power supply. Concentrate disposal, intake effects on marine life and cost are the main constraints. Desalinated water must be remineralised so that it does not corrode pipes.
+    sources: [usgs-water-science, usbr, applied-insight-editorial]
+    related: ["facility:desalination-plant", "segment:desalination", "technology:advanced-oxidation-and-membranes", "material:membranes-and-filter-media", "material:electricity", "chemical:sodium-chloride", "chemical:calcium-hydroxide", "chemical:carbon-dioxide", "chemical:sulfuric-acid", "guidance:alternate-water-supply", "guidance:drought-contingency"]
+    last_verified: 2026-12-20
+  - slug: stormwater-runoff
+    name: Stormwater runoff
+    category: Source waters
+    summary: Rain and snowmelt that runs off roofs, roads and fields. It is a flood and pollution challenge and, increasingly, a resource to capture and reuse.
+    details:
+      what_it_is: Water that flows over land instead of soaking in, picking up sediment, nutrients, salt, oil, metals, bacteria and litter on the way to drains and streams.
+      role_in_chemical_sector: Runoff shapes the quality of drinking water sources, drives sewer overflows where storm and sanitary flows share pipes, and is managed by stormwater utilities. Captured stormwater can recharge aquifers or supply irrigation.
+      typical_sources: [Urban streets, car parks and roofs, Agricultural land, Construction sites, Snowmelt carrying road salt]
+      derived_product_categories: [Captured water for recharge and irrigation, Flows to streams, lakes and reservoirs, Combined sewer flows requiring treatment, Green infrastructure benefits such as reduced flooding]
+      resilience_considerations: More intense rainfall increases flooding, erosion and overflow events and can overwhelm systems sized for past conditions. Green infrastructure, detention storage and separation of sewers reduce peak flows; source control reduces pollutant loads.
+    sources: [epa-green-infrastructure, epa-npdes, applied-insight-editorial]
+    related: ["facility:stormwater-system", "facility:combined-sewer-system", "segment:stormwater", "REGULATED_BY regulation:npdes-program", "regulation:cso-control-policy", "category:stormwater-utilities", "chemical:sodium-chloride", "chemical:phosphorus", "chemical:atrazine", "guidance:flood-preparedness", "guidance:climate-adaptation", "safety:sanitary-sewer-overflow-prevention"]
+    last_verified: 2026-12-20
+  - slug: snowpack-and-reservoir-storage
+    name: Snowpack and reservoir storage
+    category: Source waters
+    summary: Water held as mountain snow and in reservoirs, which carries supply from wet seasons and wet years into dry ones. In the western United States snowpack is the largest natural reservoir.
+    details:
+      what_it_is: Seasonal snow that melts gradually in spring and summer, and the constructed reservoirs that capture runoff for later release.
+      role_in_chemical_sector: Storage is what makes a variable natural supply dependable. Reservoir levels and snow surveys guide how much water utilities, farms and hydropower can count on each year, and trigger drought stages when they fall short.
+      typical_sources: [Mountain snowpack, Federal, state and local reservoirs, Utility-owned raw water reservoirs, Aquifer storage used as an underground reservoir]
+      derived_product_categories: [Dry-season water supply, Hydropower, Flood control space, Environmental and recreational flows]
+      resilience_considerations: Warmer winters bring more rain and less snow and earlier melt, shifting runoff away from the months of highest demand. Multi-year droughts draw reservoirs down, sediment reduces their capacity over time, and dam safety and operations are shared with the Dams Sector. Utilities respond with diversified supplies, conservation and drought contingency plans.
+    sources: [noaa-drought, usbr, usgs-water-resources, applied-insight-editorial]
+    related: ["facility:raw-water-reservoir-and-dam", "DEPENDS_ON_CATEGORY sector:dams", "guidance:drought-contingency", "guidance:climate-adaptation", "material:surface-water", "segment:water-resources", "org:usbr", "org:usace", "technology:satellite-and-remote-sensing", "course:climate-and-drought-resilience"]
+    last_verified: 2026-12-20
+  - slug: electricity
+    name: Electricity
+    category: Energy inputs
+    summary: Nearly every step of water and wastewater service runs on electric power - pumping, aeration, treatment, disinfection and control systems. Energy is typically one of a utility's largest operating costs.
+    details:
+      what_it_is: Grid power delivered by the local electric utility, supplemented at some facilities by on-site generation from biogas, solar or hydropower.
+      role_in_chemical_sector: Drives raw water and distribution pumps, wastewater aeration blowers, ultraviolet and ozone disinfection, membranes, and the SCADA and telemetry that operate the system. Without power, gravity storage keeps water flowing only for a limited time.
+      typical_sources: [Electric utility grid supply, Standby diesel or natural gas generators, Combined heat and power from digester biogas, On-site solar and in-pipe hydropower]
+      derived_product_categories: [Pumped and pressurised water, Aerated biological wastewater treatment, Disinfection by UV and ozone, Operation of instruments and control systems]
+      resilience_considerations: Power loss is the most common way that storms, heat waves, wildfire shut-offs and winter weather disrupt water service, as widespread outages in Texas in February 2021 showed. Utilities plan with backup generators and fuel, priority restoration agreements with power providers, elevated storage, and energy efficiency that lowers both cost and load.
+    sources: [epa-water-energy-efficiency, epa-water-resilience, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:energy", "guidance:power-outage-preparedness", "guidance:backup-power-resilience", "technology:backup-power-and-energy-management", "technology:variable-frequency-drives", "material:fuel-for-backup-power", "facility:pumping-and-booster-station", "facility:lift-station", "incident:texas-winter-storm-2021", "chemical:methane", "course:cross-sector-dependencies"]
+    last_verified: 2026-12-20
+  - slug: treatment-chemicals
+    name: Treatment chemicals
+    category: Chemical inputs
+    summary: The disinfectants, coagulants, pH adjusters and other chemicals that treatment plants consume every day. Most are made by the Chemical Sector and delivered by road or rail.
+    details:
+      what_it_is: Bulk chemicals such as chlorine and sodium hypochlorite, alum and ferric coagulants, caustic soda and lime, fluoride additives, polymers, corrosion inhibitors and dechlorination agents.
+      role_in_chemical_sector: Essential consumables - a plant cannot meet drinking water or discharge requirements without them. Plants hold a limited number of days of supply on site, so service depends on regular deliveries.
+      typical_sources: ["Chlor-alkali producers (chlorine, caustic soda, hypochlorite)", "Mineral and metal processors (alum, ferric salts, lime)", Fertilizer industry co-products (fluorosilicic acid), Regional chemical distributors and repackagers]
+      derived_product_categories: [Disinfected drinking water, Clarified and filtered water, Corrosion-controlled water that protects plumbing, Wastewater effluent that meets permit limits]
+      resilience_considerations: Many treatment chemicals come from a small number of producers, and production upsets, transport disruptions, severe weather and demand swings have caused shortages and price spikes. Utilities respond by holding more inventory, qualifying alternative suppliers and products, joining purchasing cooperatives, sharing through mutual aid, and reporting shortages to their state and EPA. Deliveries also need verification procedures so the right chemical goes into the right tank.
+    sources: [epa-water-supply-chain, nsf-ansi-60-61, awwa, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:chemical", "category:chemical-suppliers", "guidance:supply-chain-resilience", "guidance:chemical-delivery-security", "safety:chemical-handling-and-storage", "GUIDED_BY regulation:nsf-ansi-60-61", "chemical:chlorine", "chemical:sodium-hypochlorite", "chemical:aluminum-sulfate", "chemical:sodium-hydroxide", "chemical:fluorosilicic-acid", "material:carbon-dioxide-supply", "control:supplier-risk-management", "DEPENDS_ON_CATEGORY sector:transportation-systems", "industry:325998"]
+    last_verified: 2026-12-20
+  - slug: pipe-and-fittings
+    name: Pipe, valves and fittings
+    category: Infrastructure materials
+    summary: The pipes, valves, hydrants and fittings that make up water mains and sewers. They are the largest part of a utility's assets and most of them are buried out of sight.
+    details:
+      what_it_is: Ductile iron, PVC, polyethylene, steel and concrete pipe, with the valves, hydrants, couplings, service line materials and meters that connect them.
+      role_in_chemical_sector: Needed for new connections, replacement of ageing mains, emergency repair of breaks, and programmes such as lead service line replacement. Materials that touch drinking water are expected to meet health-effects standards.
+      typical_sources: [Iron and steel pipe foundries and mills, Plastic pipe extruders, Valve, hydrant and fitting manufacturers, Waterworks distributors]
+      derived_product_categories: [Transmission and distribution mains, Sewer and force mains, Service lines to customers, Repaired and renewed networks]
+      resilience_considerations: Lead times and prices rise sharply when demand surges or resin, iron or freight are disrupted, and federally funded projects must follow domestic-preference purchasing rules. Utilities keep an emergency stock of common repair sizes and use asset management to plan replacement ahead of failure. Heat from wildfires can damage plastic pipe and contaminate systems.
+    sources: [epa-water-supply-chain, awwa, nsf-ansi-60-61, applied-insight-editorial]
+    related: ["facility:transmission-and-distribution-network", "facility:wastewater-collection-system", "guidance:asset-management", "GUIDED_BY regulation:nsf-ansi-60-61", "regulation:lead-and-copper-rule", "regulation:iija-water-provisions", "chemical:lead", "chemical:copper", "chemical:iron", "safety:distribution-system-integrity", "category:equipment-and-technology-suppliers", "DEPENDS_ON_CATEGORY sector:critical-manufacturing", "industry:331210", "industry:326122", "material:replacement-parts-and-spares"]
+    last_verified: 2026-12-20
+  - slug: pumps-and-motors
+    name: Pumps and motors
+    category: Infrastructure materials
+    summary: The machines that move water and wastewater - lifting it from wells and rivers, pushing it through treatment, pressurising the network and raising sewage to the treatment plant.
+    details:
+      what_it_is: Centrifugal, vertical turbine and submersible pumps, the electric motors and drives that power them, and blowers and compressors used in treatment.
+      role_in_chemical_sector: Pumps are the working heart of water systems wherever gravity alone cannot do the job. Their failure can quickly cause low pressure, tank drawdown or sewage overflows, so critical stations are built with standby units.
+      typical_sources: [Pump and motor manufacturers, Specialist repair and rewinding shops, Equipment representatives and distributors]
+      derived_product_categories: [System pressure and fire flow, Raw and finished water conveyance, Sewage lifting and conveyance, Aeration air for biological treatment]
+      resilience_considerations: Large pumps and motors are often built to order with long lead times, so an unplanned failure without a spare can take months to resolve. Redundant units, condition monitoring, critical spares, bypass pumping connections and mutual aid agreements reduce the risk. Flooding of pump stations is a recurring cause of damage.
+    sources: [epa-water-supply-chain, awwa, applied-insight-editorial]
+    related: ["facility:pumping-and-booster-station", "facility:lift-station", "technology:variable-frequency-drives", "technology:cmms", "material:electricity", "material:replacement-parts-and-spares", "guidance:asset-management", "guidance:redundancy-and-interconnections", "guidance:flood-preparedness", "safety:pressure-management", "industry:333914", "DEPENDS_ON_CATEGORY sector:critical-manufacturing"]
+    last_verified: 2026-12-20
+  - slug: membranes-and-filter-media
+    name: Membranes and filter media
+    category: Treatment consumables
+    summary: The physical barriers that strain particles, microbes and dissolved contaminants out of water - from beds of sand and anthracite to reverse osmosis membranes and ion exchange resins.
+    details:
+      what_it_is: Granular media (sand, anthracite, garnet), low-pressure microfiltration and ultrafiltration membranes, high-pressure nanofiltration and reverse osmosis membranes, and ion exchange resins.
+      role_in_chemical_sector: Filtration is a required barrier for surface water and the core of desalination, potable reuse and PFAS treatment. Media and membranes wear out or foul and must be cleaned, topped up or replaced on a planned cycle.
+      typical_sources: [Membrane element manufacturers, Mineral processors supplying graded sand and anthracite, Resin manufacturers, Water treatment equipment integrators]
+      derived_product_categories: [Filtered water meeting turbidity limits, Desalinated water, Purified water for potable reuse, Water treated for PFAS, nitrate or hardness]
+      resilience_considerations: Membrane elements and resins come from a limited number of manufacturers, some overseas, and demand is rising as PFAS treatment expands. Systems are often designed around a specific product, which makes substitution slow. Good pre-treatment and cleaning extend life; holding spare elements shortens recovery after damage.
+    sources: [epa-water-supply-chain, epa-pfas, nsf-ansi-60-61, applied-insight-editorial]
+    related: ["facility:membrane-and-advanced-treatment-plant", "facility:desalination-plant", "facility:water-reuse-facility", "technology:advanced-oxidation-and-membranes", "technology:pfas-treatment-technologies", "safety:turbidity-and-filtration-performance", "material:activated-carbon-supply", "chemical:pfoa", "chemical:pfos", "chemical:cryptosporidium", "guidance:supply-chain-resilience", "GUIDED_BY regulation:nsf-ansi-60-61"]
+    last_verified: 2026-12-20
+  - slug: activated-carbon-supply
+    name: Activated carbon supply
+    category: Treatment consumables
+    summary: The supply of granular and powdered activated carbon, a treatment material whose demand is growing as utilities install PFAS treatment.
+    details:
+      what_it_is: Activated carbon manufactured from coal, coconut shell or wood, plus the reactivation services that restore spent granular carbon for reuse.
+      role_in_chemical_sector: Used to remove PFAS, pesticides, solvents, taste and odour compounds and algal toxins. Granular carbon in filters is replaced or reactivated when it is exhausted; powdered carbon is bought as needed, often seasonally.
+      typical_sources: [Domestic activated carbon manufacturers, Imported carbon, including coconut-shell-based products, Thermal reactivation facilities]
+      derived_product_categories: [Drinking water treated for PFAS and organic contaminants, Taste- and odour-controlled water, Emergency response to spills and algal blooms, Reactivated carbon returned to service]
+      resilience_considerations: Many utilities are adding carbon treatment over the same period, which strains manufacturing and reactivation capacity and lengthens lead times. Raw material supply is partly imported. Utilities plan with long-term supply contracts, pilot testing of more than one product, and stock for seasonal events. How spent, PFAS-laden carbon is reactivated or disposed of is an evolving regulatory question.
+    sources: [epa-water-supply-chain, epa-pfas, applied-insight-editorial]
+    related: ["chemical:activated-carbon", "technology:pfas-treatment-technologies", "REGULATED_BY regulation:pfas-npdwr", "chemical:pfoa", "chemical:pfos", "chemical:microcystin", "material:membranes-and-filter-media", "guidance:supply-chain-resilience", "category:chemical-suppliers", "control:supplier-risk-management"]
+    last_verified: 2026-12-20
+  - slug: instrumentation-and-control-components
+    name: Instrumentation and control components
+    category: Technology inputs
+    summary: The sensors, analysers, controllers, radios and software that let operators see and control a water system - the hardware and software behind SCADA.
+    details:
+      what_it_is: Flow, level and pressure instruments, online water quality analysers, programmable logic controllers, remote terminal units, human-machine interface software, network equipment and telemetry radios.
+      role_in_chemical_sector: Automates pumping, chemical feed and treatment, records compliance data and raises alarms. Small systems in particular rely on remote monitoring because sites are unstaffed for much of the time.
+      typical_sources: [Industrial automation manufacturers, Analytical instrument makers, System integrators, Telecommunications and cloud service providers]
+      derived_product_categories: [Automated and remotely monitored operations, Compliance monitoring records, Alarms and early warning of process problems, Data for asset management and optimisation]
+      resilience_considerations: Components can face long lead times, and older controllers may no longer be supported or available, which complicates both repair and security updates. Because these devices are a cyber as well as a physical dependency, utilities keep an asset inventory, buy from vetted suppliers, change default settings before use, keep configuration backups and spare units, and retain the ability to operate manually.
+    sources: [epa-water-cyber, epa-water-supply-chain, awwa-cyber, applied-insight-editorial]
+    related: ["technology:scada", "technology:plc", "technology:rtu", "technology:hmi", "technology:online-water-quality-analyzers", "technology:telemetry-networks", "PROTECTED_BY control:asset-inventory", "PROTECTED_BY control:supplier-risk-management", "control:default-password-elimination", "control:manual-operation-capability", "control:backup-and-restore", "threat:supply-chain-compromise", "threat:legacy-and-unsupported-systems", "incident:aliquippa-unitronics-2023", "DEPENDS_ON_CATEGORY sector:information-technology", "DEPENDS_ON_CATEGORY sector:communications", "industry:334513", "course:ot-and-scada-for-water"]
+    last_verified: 2026-12-20
+  - slug: fuel-for-backup-power
+    name: Fuel for backup power
+    category: Energy inputs
+    summary: Diesel, natural gas and propane that run standby generators and engine-driven pumps when grid electricity fails.
+    details:
+      what_it_is: Fuel stored on site or delivered under contract for emergency generators, portable pumps and utility vehicles.
+      role_in_chemical_sector: Keeps treatment plants, pump stations and lift stations running through outages. A generator is only as dependable as its fuel supply, its maintenance and the testing it receives under load.
+      typical_sources: [On-site diesel storage tanks, Fuel distributors under emergency delivery contracts, Natural gas pipeline service, Propane suppliers for smaller sites]
+      derived_product_categories: [Continuity of pumping and treatment during outages, Mobile pumping for bypass and flood response, Fleet operations for repair crews]
+      resilience_considerations: In wide-area disasters fuel is scarce, roads may be closed and many users compete for deliveries; natural gas supply can also be curtailed in extreme cold. Utilities size storage for multi-day outages, arrange priority delivery contracts and mutual aid, test generators regularly, keep stored diesel in good condition, and register critical sites with emergency management.
+    sources: [epa-water-resilience, fema-preparedness, applied-insight-editorial]
+    related: ["guidance:backup-power-resilience", "guidance:power-outage-preparedness", "technology:backup-power-and-energy-management", "material:electricity", "DEPENDS_ON_CATEGORY sector:energy", "DEPENDS_ON_CATEGORY sector:transportation-systems", "guidance:hurricane-preparedness", "guidance:cold-weather-preparedness", "guidance:mutual-aid-networks", "incident:texas-winter-storm-2021", "incident:hurricane-helene-asheville-2024", "org:fema"]
+    last_verified: 2026-12-20
+  - slug: laboratory-supplies
+    name: Laboratory supplies and services
+    category: Treatment consumables
+    summary: The reagents, sample bottles, test kits, culture media and certified laboratory capacity that utilities need to prove their water is safe.
+    details:
+      what_it_is: Consumables for bacteriological, chemical and process-control testing, calibration standards, field test kits, and the services of state-certified commercial and public health laboratories.
+      role_in_chemical_sector: Monitoring is a legal requirement and the basis of operational decisions. Compliance samples must be analysed by certified laboratories using approved methods; operators also run daily process tests such as chlorine residual, pH and turbidity.
+      typical_sources: [Scientific supply companies, Utility in-house laboratories, State public health and environmental laboratories, Certified commercial laboratories]
+      derived_product_categories: [Compliance monitoring results, Process control data, Consumer Confidence Report data, Confirmation needed to lift boil water notices]
+      resilience_considerations: Shortages of reagents or sample containers, or limited capacity for specialised analyses such as PFAS, can delay results. In emergencies, demand for bacteriological testing surges just when laboratories and courier routes may also be disrupted. Utilities keep buffer stocks within shelf-life limits and arrange backup laboratories and laboratory mutual aid in advance.
+    sources: [epa-dwreginfo, epa-water-resilience, applied-insight-editorial]
+    related: ["facility:water-quality-laboratory", "technology:lims", "safety:sampling-and-laboratory-quality", "category:laboratories", "control:water-quality-surveillance", "chemical:total-coliforms", "chemical:e-coli", "guidance:boil-water-and-public-notification", "regulation:revised-total-coliform-rule", "regulation:ucmr", "industry:541380"]
+    last_verified: 2026-12-20
+  - slug: skilled-workforce
+    name: Skilled workforce
+    category: People
+    summary: The certified operators, maintenance staff, laboratory analysts, engineers and control system specialists who run water and wastewater systems. Their knowledge is an input as critical as any chemical or part.
+    details:
+      what_it_is: People holding state operator certifications and trade, technical and professional skills, together with the institutional knowledge of how a particular system behaves.
+      role_in_chemical_sector: Regulations require certified operators to be responsible for treatment and distribution. Staff make the daily judgements that keep water safe, respond to emergencies around the clock, and increasingly manage digital and cybersecurity responsibilities alongside physical operations.
+      typical_sources: [Community and technical college programmes, Apprenticeships and on-the-job training, Military veterans and career changers, Rural and tribal technical assistance providers, Contract operations firms]
+      derived_product_categories: [Safe, compliant day-to-day operations, Emergency response and recovery, Maintenance that extends asset life, Knowledge transfer to the next generation of staff]
+      resilience_considerations: A large share of the workforce is approaching retirement, recruitment competes with other industries, and small systems may depend on one or two individuals. Utilities address this with succession planning, documented procedures, cross-training, apprenticeships, competitive pay and shared or circuit-rider operators. Pandemics and disasters add the risk of many staff being unavailable at once.
+    sources: [epa-water-workforce, bls-ooh, applied-insight-editorial]
+    related: ["safety:operator-certification", "guidance:workforce-resilience", "guidance:pandemic-and-workforce-continuity", "guidance:small-system-resilience", "control:security-awareness-training", "control:roles-and-responsibilities", "category:rural-and-small-systems", "org:nrwa", "org:rcap", "org:awwa", "org:wef", "course:water-sector-101"]
+    last_verified: 2026-12-20
+  - slug: carbon-dioxide-supply
+    name: Carbon dioxide supply
+    category: Chemical inputs
+    summary: The supply of liquid carbon dioxide used by many treatment plants for pH control. It is a by-product of other industries, which has made it prone to shortages.
+    details:
+      what_it_is: Purified, liquefied carbon dioxide delivered by tanker and stored in refrigerated pressure vessels.
+      role_in_chemical_sector: Lowers pH after lime softening, conditions water ahead of membranes or coagulation, and remineralises desalinated water. It is often chosen because it is safer to handle than strong mineral acids.
+      typical_sources: [Recovery from ammonia and hydrogen production, Recovery from ethanol fermentation, Natural underground carbon dioxide sources, Industrial gas distributors]
+      derived_product_categories: [pH-stabilised drinking water, Softened water that does not scale filters and pipes, Remineralised desalinated water]
+      resilience_considerations: Because carbon dioxide is captured from other industrial processes, maintenance shutdowns or reduced production at those plants, contamination of a source, or a spike in demand from food and beverage users can cut supply to water utilities. Utilities have responded by seeking priority status as essential users, arranging secondary suppliers, increasing storage and keeping the ability to switch temporarily to an alternative acid.
+    sources: [epa-water-supply-chain, applied-insight-editorial]
+    related: ["chemical:carbon-dioxide", "material:treatment-chemicals", "guidance:supply-chain-resilience", "DEPENDS_ON_CATEGORY sector:chemical", "category:chemical-suppliers", "chemical:sulfuric-acid", "chemical:calcium-hydroxide", "safety:management-of-change", "control:supplier-risk-management", "facility:desalination-plant"]
+    last_verified: 2026-12-20
+  - slug: replacement-parts-and-spares
+    name: Replacement parts and spares
+    category: Infrastructure materials
+    summary: The stock of repair clamps, valves, seals, bearings, electrical components and other spares that lets a utility fix failures quickly instead of waiting for delivery.
+    details:
+      what_it_is: Inventory held by the utility or available from nearby suppliers and neighbouring utilities, covering both everyday repair items and critical long-lead components.
+      role_in_chemical_sector: Determines how fast service is restored after a main break, pump failure or storm damage. Deciding which spares to hold is part of asset management - balancing the cost of stock against the consequence of a long outage.
+      typical_sources: [Waterworks and industrial distributors, Original equipment manufacturers, Shared regional stockpiles, Mutual aid from other utilities]
+      derived_product_categories: [Rapid repair of mains and services, Restored pumping and treatment capacity, Shorter outages and boil water notices, Planned maintenance completed on schedule]
+      resilience_considerations: Older equipment may have parts that are obsolete or made to order. After a regional disaster many utilities need the same items at once. Good practice is a criticality-based spares list, records of what is in stock and where, agreements with suppliers and mutual aid networks, and standardising equipment so fewer different spares are needed.
+    sources: [epa-water-supply-chain, epa-warn, applied-insight-editorial]
+    related: ["guidance:asset-management", "guidance:mutual-aid-networks", "guidance:supply-chain-resilience", "control:mutual-aid-agreements", "technology:cmms", "material:pipe-and-fittings", "material:pumps-and-motors", "material:instrumentation-and-control-components", "guidance:recovery-and-lessons-learned", "category:equipment-and-technology-suppliers", "guidance:small-system-resilience"]
+    last_verified: 2026-12-20

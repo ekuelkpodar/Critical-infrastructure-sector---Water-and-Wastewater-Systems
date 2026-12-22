@@ -1,0 +1,1842 @@
+# Publicly documented organisations of the Water and Wastewater Systems Sector. Profiles contain only
+# name, website, headquarters country, organisation type and broad publicly described activities.
+# No financial figures, no employee or customer counts, no rankings, no facility lists and no commentary
+# on any organisation's security or safety posture. `parent` is set only where certain.
+# Corporate names and ownership were checked on 2026-12-20; mergers and renamings are noted in summaries.
+table: organizations
+sources:
+- slug: organization-public-websites
+  name: Organizations' own public websites
+  publisher: Respective organizations
+  url: ''
+  license: Facts summarised; no content reproduced
+  access_method: manual
+  notes: Name, website, headquarters country and broad activities as publicly described by each organisation. No financial figures are stored.
+- slug: sec-edgar
+  name: SEC EDGAR company filings
+  publisher: U.S. Securities and Exchange Commission
+  url: https://www.sec.gov/edgar
+  license: U.S. Government work (public domain)
+  access_method: manual
+  notes: Used to confirm the identity, headquarters and described business of publicly traded companies. No financial figures are stored in this file.
+items:
+- slug: epa
+  name: U.S. Environmental Protection Agency (EPA)
+  category: Government agencies
+  summary: Federal agency that protects human health and the environment. It writes and enforces national drinking water and clean water regulations and is the Sector Risk Management Agency for the Water and Wastewater Systems Sector.
+  website: https://www.epa.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Environmental regulation
+    - Drinking water regulation
+    - Clean water regulation
+    - Sector Risk Management Agency
+    product_families:
+    - National Primary Drinking Water Regulations
+    - Discharge permitting framework (NPDES)
+    - State Revolving Fund capitalisation grants and WIFIA loans
+    - Water system and facility data (SDWIS, ECHO, Envirofacts)
+    - Water sector security and resilience tools, training and technical assistance
+    research_areas:
+    - Contaminant occurrence and health effects
+    - Treatment technologies
+    - PFAS and lead
+    - Water infrastructure resilience and cybersecurity
+    - Water reuse
+    sustainability: 'EPA''s water programmes are themselves environmental protection programmes: water quality standards, watershed restoration, source water protection, water efficiency (WaterSense) and support for water reuse and green infrastructure.'
+    safety_commitments: As Sector Risk Management Agency, EPA leads federal coordination of security and resilience for the sector, works with the Water Sector and Government Coordinating Councils, administers the risk and resilience assessment and emergency response plan requirements of America's Water Infrastructure Act section 2013, and offers free cybersecurity assessments, planning tools and training for utilities.
+    educational_resources:
+    - https://www.epa.gov/waterresilience
+    - https://www.epa.gov/sdwa
+    - https://www.epa.gov/npdes
+    - https://www.epa.gov/ground-water-and-drinking-water
+  sources:
+  - epa-water-sector-plan
+  - epa-sdwa
+  - epa-cwa
+  - epa-water-cyber
+  - cisa-water-sector
+  related:
+  - regulation:safe-drinking-water-act
+  - regulation:clean-water-act
+  - regulation:npdwr
+  - regulation:awia-2018-section-2013
+  - regulation:ppd-21-nsm-22
+  - regulation:epa-cybersecurity-sanitary-survey-memo
+  - regulation:srf-programs
+  - regulation:wifia
+  - category:federal-agencies
+  - category:regulators-and-primacy-agencies
+  - org:epa-office-of-water
+  - org:gcc-water
+  - org:cisa
+  - segment:drinking-water
+  - segment:wastewater
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: epa-office-of-water
+  name: EPA Office of Water
+  category: Government agencies
+  summary: The EPA office responsible for implementing the Safe Drinking Water Act and the Clean Water Act, and home to the agency's water infrastructure finance and water sector resilience programmes.
+  website: https://www.epa.gov/aboutepa/about-office-water
+  hq_country: United States
+  org_type: Government agencies
+  parent: epa
+  details:
+    industry_categories:
+    - Drinking water regulation
+    - Clean water regulation
+    - Water infrastructure finance
+    - Water security and resilience
+    product_families:
+    - Drinking water standards and regulatory determinations
+    - Effluent guidelines, water quality criteria and permit programme oversight
+    - State Revolving Fund and WIFIA programmes
+    - Infrastructure needs surveys
+    - Water sector emergency response and cybersecurity resources
+    research_areas:
+    - Drinking water contaminants and unregulated contaminant monitoring
+    - Nutrient pollution
+    - Water reuse
+    - Infrastructure needs assessment
+    sustainability: Administers the national programmes for surface water quality, wetlands, watersheds, source water protection and water efficiency.
+    safety_commitments: 'Carries out EPA''s Sector Risk Management Agency functions for water in practice: guidance and tools for risk and resilience assessments and emergency response plans, cybersecurity technical assistance, exercises and incident coordination with utilities, states and other federal agencies.'
+    educational_resources:
+    - https://www.epa.gov/aboutepa/about-office-water
+    - https://www.epa.gov/waterresilience
+    - https://www.epa.gov/dwreginfo
+    - https://www.epa.gov/dwsrf
+    - https://www.epa.gov/cwns
+  sources:
+  - epa-water-resilience
+  - epa-dwreginfo
+  - epa-srf
+  - epa-awia
+  related:
+  - org:epa
+  - regulation:npdwr
+  - regulation:npdes-program
+  - regulation:lead-and-copper-rule
+  - regulation:pfas-npdwr
+  - regulation:ucmr
+  - regulation:srf-programs
+  - regulation:wifia
+  - regulation:awia-2018-section-2013
+  - category:regulators-and-primacy-agencies
+  - category:financing-institutions
+  - segment:drinking-water
+  - segment:wastewater
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: cisa
+  name: Cybersecurity and Infrastructure Security Agency (CISA)
+  category: Government agencies
+  summary: Federal agency that leads national efforts to understand and reduce risk to cyber and physical infrastructure. It acts as national coordinator for critical infrastructure security and supports EPA, the water sector's Sector Risk Management Agency.
+  website: https://www.cisa.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Critical infrastructure security and resilience
+    - Cybersecurity guidance
+    - Industrial control systems security
+    product_families:
+    - Cybersecurity advisories and alerts
+    - Cross-Sector Cybersecurity Performance Goals
+    - No-cost cyber hygiene services such as vulnerability scanning
+    - Incident reporting and response support
+    - Exercises and training for critical infrastructure
+    research_areas:
+    - Industrial control system vulnerabilities
+    - Threat actor tactics
+    - Secure-by-design practices
+    sustainability: Not a focus of the agency's water role; its contribution is to the resilience of essential services.
+    safety_commitments: Publishes joint advisories and fact sheets for water and wastewater systems with EPA and the FBI, offers free services and assessments to utilities, receives voluntary incident reports and coordinates national response to significant cyber incidents.
+    educational_resources:
+    - https://www.cisa.gov/water
+    - https://www.cisa.gov/cross-sector-cybersecurity-performance-goals
+    - https://www.cisa.gov/topics/industrial-control-systems
+  sources:
+  - cisa-water-sector
+  - cisa-water-cyber
+  - cisa-cpg
+  - cisa-advisories
+  related:
+  - regulation:cisa-cpgs
+  - regulation:circia
+  - regulation:ppd-21-nsm-22
+  - control:incident-reporting
+  - control:threat-intelligence-sharing
+  - control:internet-exposure-reduction
+  - threat:internet-exposed-control-systems
+  - incident:volt-typhoon-advisories
+  - incident:aliquippa-unitronics-2023
+  - category:federal-agencies
+  - category:information-sharing-organizations
+  - org:epa
+  - org:gcc-water
+  - org:waterisac
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: usgs
+  name: U.S. Geological Survey (USGS)
+  category: Government agencies
+  summary: Federal science agency within the Department of the Interior that measures and studies the nation's water resources, including streamflow, groundwater, water quality and water use.
+  website: https://www.usgs.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Water science
+    - Hydrologic monitoring
+    - Water-use estimation
+    product_families:
+    - National streamgage and groundwater monitoring networks
+    - National water-use estimates
+    - Water quality assessments
+    - Open water data services
+    - Water Science School educational material
+    research_areas:
+    - Water availability
+    - Groundwater depletion
+    - Water quality including PFAS and nutrients
+    - Drought and flood science
+    - Water-use modelling
+    sustainability: Provides the measurements and assessments on which sustainable management of rivers and aquifers depends.
+    safety_commitments: USGS has no regulatory or security role in the sector; its real-time streamflow and water data support flood and drought preparedness and source water planning by utilities and emergency managers.
+    educational_resources:
+    - https://www.usgs.gov/special-topics/water-science-school
+    - https://www.usgs.gov/mission-areas/water-resources
+    - https://www.usgs.gov/mission-areas/water-resources/science/water-use-united-states
+  sources:
+  - usgs-water-resources
+  - usgs-water-use
+  - usgs-water-science
+  related:
+  - segment:water-resources
+  - category:source-water-and-watersheds
+  - category:federal-agencies
+  - category:research-and-academia
+  - material:surface-water
+  - material:groundwater
+  - guidance:drought-contingency
+  - guidance:flood-preparedness
+  - course:source-water-and-watersheds
+  - course:data-literacy-for-water
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: usbr
+  name: Bureau of Reclamation
+  category: Government agencies
+  summary: Federal agency within the Department of the Interior that operates dams, reservoirs, canals and hydropower plants in the western states and delivers water to farms, cities and tribes.
+  website: https://www.usbr.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Water storage and delivery
+    - Hydropower
+    - Western water management
+    product_families:
+    - Reservoir and canal operations
+    - Water delivery contracts with irrigation districts and municipal suppliers
+    - WaterSMART grants for conservation, reuse and drought planning
+    - Desalination and water purification research support
+    research_areas:
+    - Desalination and advanced water treatment
+    - Water supply forecasting
+    - Dam safety
+    - Drought resilience
+    sustainability: Supports conservation, water recycling and drought contingency planning through its WaterSMART programmes and manages river operations for multiple uses.
+    safety_commitments: Responsible for the safety and security of its own dams and facilities, which belong mainly to the Dams Sector; its reservoir operations and drought programmes underpin the supply resilience of many western water utilities.
+    educational_resources:
+    - https://www.usbr.gov/
+  sources:
+  - usbr
+  related:
+  - segment:water-resources
+  - segment:desalination
+  - segment:water-reuse
+  - category:source-water-and-watersheds
+  - category:wholesale-and-regional-suppliers
+  - category:federal-agencies
+  - facility:raw-water-reservoir-and-dam
+  - material:snowpack-and-reservoir-storage
+  - guidance:drought-contingency
+  - sector:dams
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: usace
+  name: U.S. Army Corps of Engineers (USACE)
+  category: Government agencies
+  summary: Federal engineering organisation whose civil works mission covers navigation, flood risk management, ecosystem restoration and multi-purpose reservoirs, some of which store water for municipal supply.
+  website: https://www.usace.army.mil/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Flood risk management
+    - Reservoir operations
+    - Navigation
+    - Emergency response engineering
+    product_families:
+    - Operation of multi-purpose reservoirs
+    - Levee and flood risk management projects
+    - Permits for work in waters and wetlands under Clean Water Act section 404
+    - Disaster response public works and engineering support, including temporary power
+    research_areas:
+    - Flood risk and hydrology
+    - Coastal resilience
+    - Infrastructure engineering
+    sustainability: Carries out aquatic ecosystem restoration and considers environmental effects in the operation of its projects.
+    safety_commitments: Leads the federal public works and engineering emergency support function during disasters, which can include emergency power and repairs for water and wastewater facilities, and is responsible for the safety of its own dams and levees.
+    educational_resources:
+    - https://www.usace.army.mil/Missions/Civil-Works/
+  sources:
+  - usace
+  related:
+  - segment:water-resources
+  - segment:stormwater
+  - category:federal-agencies
+  - category:source-water-and-watersheds
+  - facility:raw-water-reservoir-and-dam
+  - guidance:flood-preparedness
+  - guidance:hurricane-preparedness
+  - guidance:backup-power-resilience
+  - incident:hurricane-katrina-water-systems-2005
+  - sector:dams
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: cdc
+  name: Centers for Disease Control and Prevention (CDC)
+  category: Government agencies
+  summary: The national public health agency, part of the Department of Health and Human Services. It tracks waterborne disease, advises on drinking water and health, and runs the National Wastewater Surveillance System.
+  website: https://www.cdc.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Public health
+    - Waterborne disease surveillance
+    - Wastewater surveillance
+    product_families:
+    - Waterborne disease and outbreak surveillance
+    - Guidance on drinking water, private wells and Legionella control
+    - Community water fluoridation information
+    - National Wastewater Surveillance System
+    - Emergency water guidance for the public and health facilities
+    research_areas:
+    - Waterborne pathogens
+    - Legionella and premise plumbing
+    - Wastewater-based epidemiology
+    - Environmental health
+    sustainability: Not a focus of the agency's water role.
+    safety_commitments: CDC is not a regulator of water utilities; it supports public health investigation and communication during contamination events and publishes emergency water supply planning guidance for hospitals and health care facilities.
+    educational_resources:
+    - https://www.cdc.gov/drinking-water/
+    - https://www.cdc.gov/nwss/
+    - https://www.cdc.gov/fluoridation/
+  sources:
+  - cdc-drinking-water
+  - cdc-nwss
+  - cdc-fluoridation
+  related:
+  - family:microbial-contaminants
+  - chemical:legionella
+  - chemical:cryptosporidium
+  - chemical:giardia
+  - chemical:e-coli
+  - safety:legionella-and-premise-plumbing
+  - technology:wastewater-based-epidemiology
+  - incident:milwaukee-cryptosporidium-1993
+  - guidance:boil-water-and-public-notification
+  - category:federal-agencies
+  - category:laboratories
+  - course:water-quality-and-public-health
+  - sector:healthcare-and-public-health
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: fema
+  name: Federal Emergency Management Agency (FEMA)
+  category: Government agencies
+  summary: Federal agency, part of the Department of Homeland Security, that helps people before, during and after disasters and publishes the national preparedness and incident management doctrine that utilities use in emergency planning.
+  website: https://www.fema.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Emergency management
+    - Preparedness and recovery
+    - Hazard mitigation
+    product_families:
+    - National Incident Management System and Incident Command System doctrine and training
+    - Community Lifelines framework, in which water systems are a lifeline
+    - Disaster assistance for repair of public infrastructure
+    - Hazard mitigation grants
+    - Flood hazard mapping
+    research_areas:
+    - Hazard and risk assessment
+    - Community resilience
+    sustainability: Hazard mitigation funding supports projects that reduce future disaster damage to infrastructure, including water and wastewater facilities.
+    safety_commitments: Coordinates federal disaster response and recovery, within which restoring water and wastewater service is a priority, and provides the common incident command structure that lets utilities work with emergency services and mutual aid partners.
+    educational_resources:
+    - https://www.fema.gov/emergency-managers/national-preparedness
+    - https://www.fema.gov/emergency-managers/nims
+  sources:
+  - fema-preparedness
+  - fema-nims
+  related:
+  - guidance:incident-command-system
+  - guidance:emergency-response-plans
+  - guidance:training-and-exercises
+  - guidance:hurricane-preparedness
+  - guidance:flood-preparedness
+  - guidance:recovery-and-lessons-learned
+  - control:emergency-response-plan-integration
+  - control:tabletop-exercises
+  - incident:hurricane-helene-asheville-2024
+  - category:federal-agencies
+  - sector:emergency-services
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: nist
+  name: National Institute of Standards and Technology (NIST)
+  category: Government agencies
+  summary: Federal measurement and standards agency within the Department of Commerce. It publishes the Cybersecurity Framework and the guide to operational technology security that many water utilities use as references.
+  website: https://www.nist.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Standards and measurement
+    - Cybersecurity frameworks and guidance
+    product_families:
+    - Cybersecurity Framework 2.0
+    - SP 800-82 Guide to Operational Technology Security
+    - SP 800-53 security and privacy controls
+    - SP 800-61 incident response recommendations
+    - Applied cybersecurity practice guides
+    research_areas:
+    - Operational technology security
+    - Measurement science
+    - Community and infrastructure resilience
+    sustainability: Not a focus of the agency's role in this sector.
+    safety_commitments: NIST is non-regulatory. Its voluntary frameworks give utilities a common structure and vocabulary for managing cyber risk, and sector guidance from AWWA, EPA and CISA is commonly mapped to them.
+    educational_resources:
+    - https://www.nist.gov/cyberframework
+    - https://csrc.nist.gov/pubs/sp/800/82/r3/final
+  sources:
+  - nist-csf-2
+  - nist-sp-800-82r3
+  - nist-sp-800-53
+  - nist-sp-800-61
+  related:
+  - regulation:nist-csf-2
+  - regulation:nist-sp-800-82
+  - control:cybersecurity-governance
+  - control:incident-response-plan
+  - control:network-segmentation
+  - technology:zero-trust-for-ot
+  - category:federal-agencies
+  - category:research-and-academia
+  - course:ot-and-scada-for-water
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: doe-water
+  name: U.S. Department of Energy water-energy programmes
+  category: Government agencies
+  summary: The Department of Energy's work on the link between water and energy, including research on desalination and water treatment technologies and energy efficiency at water and wastewater facilities.
+  website: https://www.energy.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Water-energy research
+    - Energy efficiency
+    - Desalination research
+    product_families:
+    - Research funding for desalination and water reuse technologies, including the National Alliance for Water Innovation research hub
+    - Energy efficiency and energy recovery assistance for water and wastewater treatment facilities
+    - National laboratory research on water treatment and water-energy systems
+    research_areas:
+    - Energy-efficient desalination
+    - Treatment of non-traditional water sources
+    - Energy recovery from wastewater
+    - Water use in energy production
+    sustainability: Focuses on lowering the energy and carbon intensity of treating and moving water and on recovering energy from wastewater.
+    safety_commitments: The Department is the Sector Risk Management Agency for the Energy Sector, on which water systems depend for electricity; it has no regulatory role over water utilities. Its programme structure and names have changed over time, so check the Department's website for current offices.
+    educational_resources:
+    - https://www.energy.gov/
+  sources:
+  - organization-public-websites
+  related:
+  - segment:desalination
+  - segment:biosolids-and-resource-recovery
+  - segment:water-reuse
+  - technology:resource-recovery-technologies
+  - technology:advanced-oxidation-and-membranes
+  - technology:backup-power-and-energy-management
+  - material:electricity
+  - category:federal-agencies
+  - category:research-and-academia
+  - course:cross-sector-dependencies
+  - sector:energy
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: usda-rural-development
+  name: USDA Rural Development
+  category: Government agencies
+  summary: Mission area of the U.S. Department of Agriculture that finances rural infrastructure. Its Water and Environmental Programs provide loans, grants and technical assistance for drinking water and wastewater systems in rural communities.
+  website: https://www.rd.usda.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Rural infrastructure finance
+    - Technical assistance
+    product_families:
+    - Water and waste disposal loans and grants for rural areas
+    - Emergency community water assistance grants
+    - Funding for technical assistance and training providers, including circuit riders
+    - Programmes for tribal communities, colonias and Alaska Native villages
+    research_areas:
+    - Rural infrastructure needs
+    sustainability: Finances the basic water and sanitation infrastructure that rural public health and environmental protection depend on.
+    safety_commitments: A funder rather than a security agency. Its financing and the technical assistance it pays for help small rural systems build the managerial and financial capacity that resilience depends on.
+    educational_resources:
+    - https://www.rd.usda.gov/
+  sources:
+  - organization-public-websites
+  related:
+  - category:rural-and-small-systems
+  - category:financing-institutions
+  - category:tribal-systems
+  - category:federal-agencies
+  - guidance:small-system-resilience
+  - guidance:financial-resilience
+  - segment:decentralized-systems
+  - org:nrwa
+  - org:rcap
+  - course:water-infrastructure-finance
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: indian-health-service
+  name: Indian Health Service (IHS)
+  category: Government agencies
+  summary: Agency of the Department of Health and Human Services that provides health services to American Indians and Alaska Natives. Its Sanitation Facilities Construction programme builds water supply, sewage and solid waste facilities for tribal homes and communities.
+  website: https://www.ihs.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories:
+    - Tribal health
+    - Sanitation facilities construction
+    - Environmental health
+    product_families:
+    - Planning, design and construction of water and wastewater facilities for tribal communities
+    - Technical assistance and operator training support for tribal utilities
+    - Inventory of tribal sanitation needs
+    research_areas:
+    - Sanitation deficiencies and health outcomes
+    sustainability: Access to safe water and sanitation is treated as a foundation of community health.
+    safety_commitments: Not a regulator or security agency for utilities; it works with tribes, EPA and other funders to provide and sustain basic water and sanitation service.
+    educational_resources:
+    - https://www.ihs.gov/
+  sources:
+  - organization-public-websites
+  related:
+  - category:tribal-systems
+  - category:federal-agencies
+  - category:rural-and-small-systems
+  - category:financing-institutions
+  - segment:decentralized-systems
+  - guidance:small-system-resilience
+  - org:epa
+  - sector:healthcare-and-public-health
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: awwa
+  name: American Water Works Association (AWWA)
+  category: Industry associations
+  summary: International non-profit scientific and educational association for the water community, best known for its consensus standards, manuals of practice, operator training and conferences.
+  website: https://www.awwa.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories:
+    - Drinking water
+    - Standards development
+    - Professional education
+    product_families:
+    - AWWA standards for pipe, valves, treatment chemicals, storage, utility management and security
+    - Manuals of water supply practices
+    - Training, conferences and publications
+    - Cybersecurity guidance and assessment tool for water utilities
+    - Policy analysis and advocacy
+    research_areas:
+    - Water quality and treatment
+    - Infrastructure and asset management
+    - Utility management
+    - Water loss control
+    sustainability: Promotes source water protection, water conservation and efficiency, and sustainable utility management through its standards and programmes.
+    safety_commitments: Publishes the sector's consensus standards for risk and resilience management (J100), security practices (G430) and emergency preparedness (G440), and cybersecurity guidance mapped to the NIST Cybersecurity Framework. It is a member association of the Water Sector Coordinating Council.
+    educational_resources:
+    - https://www.awwa.org/
+    - https://www.awwa.org/resource/cybersecurity-guidance/
+  sources:
+  - awwa
+  - awwa-cyber
+  - awwa-j100
+  related:
+  - regulation:awwa-cybersecurity-guidance
+  - regulation:awwa-j100
+  - regulation:awwa-g430
+  - regulation:awwa-g440
+  - category:sector-associations
+  - category:community-water-systems
+  - segment:drinking-water
+  - control:risk-and-resilience-assessment
+  - safety:operator-certification
+  - org:wscc
+  - org:waterisac
+  - course:water-sector-101
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: wef
+  name: Water Environment Federation (WEF)
+  category: Industry associations
+  summary: Non-profit technical and educational association of water quality professionals, covering wastewater treatment, collection systems, stormwater, biosolids and resource recovery.
+  website: https://www.wef.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories:
+    - Wastewater
+    - Stormwater
+    - Professional education
+    product_families:
+    - Manuals of practice for wastewater and stormwater
+    - Operator training and professional development
+    - WEFTEC annual technical exhibition and conference
+    - Publications and technical journals
+    research_areas:
+    - Wastewater treatment and nutrient removal
+    - Biosolids and resource recovery
+    - Stormwater management
+    - Collection systems
+    sustainability: Promotes the view of treatment plants as water resource recovery facilities that recover water, energy and nutrients.
+    safety_commitments: Provides safety, operations and emergency preparedness training material for wastewater professionals. It is a member association of the Water Sector Coordinating Council.
+    educational_resources:
+    - https://www.wef.org/
+  sources:
+  - wef
+  related:
+  - category:sector-associations
+  - category:wastewater-utilities
+  - segment:wastewater
+  - segment:stormwater
+  - segment:biosolids-and-resource-recovery
+  - facility:water-resource-recovery-facility
+  - safety:wastewater-worker-health
+  - org:wscc
+  - org:waterisac
+  - course:wastewater-treatment-basics
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: amwa
+  name: Association of Metropolitan Water Agencies (AMWA)
+  category: Industry associations
+  summary: Association of the largest publicly owned drinking water systems in the United States, represented by their chief executives.
+  website: https://www.amwa.net/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories:
+    - Large public drinking water utilities
+    - Policy and utility management
+    product_families:
+    - Federal policy representation for large public water systems
+    - Utility management programmes and recognition
+    - Member information exchange on resilience, security and sustainability
+    research_areas:
+    - Utility management
+    - Climate resilience
+    - Water security policy
+    sustainability: Supports members on climate adaptation, source water protection and sustainable utility management.
+    safety_commitments: AMWA helped establish WaterISAC, the sector's information sharing and analysis centre. It is a member association of the Water Sector Coordinating Council.
+    educational_resources:
+    - https://www.amwa.net/
+  sources:
+  - amwa
+  - waterisac
+  related:
+  - category:sector-associations
+  - category:community-water-systems
+  - category:wholesale-and-regional-suppliers
+  - category:information-sharing-organizations
+  - segment:drinking-water
+  - org:waterisac
+  - org:wscc
+  - guidance:climate-adaptation
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: nacwa
+  name: National Association of Clean Water Agencies (NACWA)
+  category: Industry associations
+  summary: Association representing public wastewater and stormwater agencies in the United States on legislative, regulatory and legal matters.
+  website: https://www.nacwa.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories:
+    - Public wastewater utilities
+    - Stormwater agencies
+    - Policy and legal advocacy
+    product_families:
+    - Regulatory and legislative representation for public clean water agencies
+    - Legal advocacy
+    - Utility recognition programmes
+    - Member surveys and information exchange
+    research_areas:
+    - Clean Water Act policy
+    - Utility finance and affordability
+    - Nutrients, PFAS and biosolids policy
+    sustainability: Advocates for clean water investment and for approaches such as resource recovery and integrated planning.
+    safety_commitments: Shares security and resilience information with member agencies. It is a member association of the Water Sector Coordinating Council.
+    educational_resources:
+    - https://www.nacwa.org/
+  sources:
+  - nacwa
+  related:
+  - category:sector-associations
+  - category:wastewater-utilities
+  - category:stormwater-utilities
+  - segment:wastewater
+  - segment:stormwater
+  - regulation:clean-water-act
+  - regulation:npdes-program
+  - org:wscc
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: nrwa
+  name: National Rural Water Association (NRWA)
+  category: Industry associations
+  summary: Federation of state rural water associations that provides training and on-site technical assistance to small and rural water and wastewater systems.
+  website: https://nrwa.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories:
+    - Rural and small systems
+    - Training and technical assistance
+    product_families:
+    - Circuit rider on-site technical assistance
+    - Operator training and apprenticeship programmes
+    - Source water protection planning assistance
+    - Emergency response assistance among rural systems
+    research_areas:
+    - Small system operations and sustainability
+    - Workforce development
+    sustainability: Helps small systems with source water protection, water loss, energy efficiency and long-term sustainability.
+    safety_commitments: Delivers practical training and assistance to small systems, including emergency response and basic cybersecurity awareness, often with federal funding. It is a member association of the Water Sector Coordinating Council.
+    educational_resources:
+    - https://nrwa.org/
+  sources:
+  - nrwa
+  related:
+  - category:rural-and-small-systems
+  - category:sector-associations
+  - control:small-system-security-program
+  - guidance:small-system-resilience
+  - guidance:mutual-aid-networks
+  - material:skilled-workforce
+  - safety:operator-certification
+  - org:usda-rural-development
+  - org:rcap
+  - org:wscc
+  - course:cyber-hygiene-for-small-systems
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: asdwa
+  name: Association of State Drinking Water Administrators (ASDWA)
+  category: Industry associations
+  summary: Professional association of the officials who run state, territorial and tribal drinking water programmes under the Safe Drinking Water Act.
+  website: https://www.asdwa.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories:
+    - State drinking water programmes
+    - Regulatory implementation
+    product_families:
+    - Support for state implementation of federal drinking water rules
+    - Coordination between state programmes and EPA
+    - Training, webinars and information resources for state staff
+    research_areas:
+    - Regulatory implementation
+    - State programme resources and capacity
+    sustainability: Supports state programmes on source water protection and on emerging contaminants.
+    safety_commitments: Supports state drinking water programmes on security, emergency response and cybersecurity oversight of public water systems, and takes part in the sector's government coordination.
+    educational_resources:
+    - https://www.asdwa.org/
+  sources:
+  - asdwa
+  related:
+  - category:regulators-and-primacy-agencies
+  - category:sector-associations
+  - regulation:state-primacy
+  - regulation:safe-drinking-water-act
+  - regulation:epa-cybersecurity-sanitary-survey-memo
+  - segment:drinking-water
+  - org:epa-office-of-water
+  - org:gcc-water
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: waterisac
+  name: Water Information Sharing and Analysis Center (WaterISAC)
+  category: Information sharing organizations
+  summary: Non-profit, member-based organisation that collects, analyses and shares information on physical and cyber threats to water and wastewater utilities.
+  website: https://www.waterisac.org/
+  hq_country: United States
+  org_type: Information sharing organizations
+  parent: null
+  details:
+    industry_categories:
+    - Threat information sharing
+    - Security and resilience
+    product_families:
+    - Threat alerts, advisories and analysis for members
+    - Cybersecurity fundamentals guidance for water and wastewater utilities
+    - Incident reporting channel for utilities
+    - Webinars, briefings and a resource library
+    research_areas:
+    - Threat trends affecting water utilities
+    sustainability: Covers natural hazards and resilience as part of its all-hazards information sharing.
+    safety_commitments: WaterISAC is the designated information sharing and analysis centre for the Water and Wastewater Systems Sector. It distributes threat information from government and industry partners to utilities and publishes widely used cybersecurity fundamentals guidance.
+    educational_resources:
+    - https://www.waterisac.org/
+  sources:
+  - waterisac
+  related:
+  - regulation:waterisac-fundamentals
+  - control:threat-intelligence-sharing
+  - control:incident-reporting
+  - category:information-sharing-organizations
+  - threat:ransomware
+  - threat:internet-exposed-control-systems
+  - org:amwa
+  - org:wscc
+  - org:cisa
+  - org:epa
+  - course:water-cyber-threat-landscape
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: wscc
+  name: Water Sector Coordinating Council (WSCC)
+  category: Coordinating councils
+  summary: The policy, strategy and coordination body through which water and wastewater utilities and their national associations work with the federal government on security and resilience.
+  website: https://www.waterscc.org/
+  hq_country: United States
+  org_type: Coordinating councils
+  parent: null
+  details:
+    industry_categories:
+    - Sector coordination
+    - Security and resilience policy
+    product_families:
+    - Sector positions and recommendations on security and resilience policy
+    - Joint planning with the Water Government Coordinating Council
+    - Sector priorities and roadmaps
+    sustainability: Addresses all hazards, including natural disasters and climate-related risks to utilities.
+    safety_commitments: The Council is the sector's self-organised private-sector partnership body under the national critical infrastructure partnership framework. Its members are utility representatives appointed by national water and wastewater associations, and it is the counterpart of the Water Government Coordinating Council.
+    educational_resources:
+    - https://www.waterscc.org/
+    - https://www.epa.gov/waterresilience
+  sources:
+  - epa-water-sector-plan
+  - cisa-water-sector
+  related:
+  - category:information-sharing-organizations
+  - category:sector-associations
+  - regulation:ppd-21-nsm-22
+  - org:gcc-water
+  - org:epa
+  - org:awwa
+  - org:wef
+  - org:amwa
+  - org:nacwa
+  - org:nrwa
+  - org:nawc
+  - org:waterisac
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: gcc-water
+  name: Water Government Coordinating Council (GCC)
+  category: Coordinating councils
+  summary: The government counterpart of the Water Sector Coordinating Council, bringing together federal, state, local, tribal and territorial agencies with responsibilities for water sector security and resilience.
+  website: https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/water-and-wastewater-sector
+  hq_country: United States
+  org_type: Coordinating councils
+  parent: null
+  details:
+    industry_categories:
+    - Government coordination
+    - Security and resilience policy
+    product_families:
+    - Interagency coordination on water sector security and resilience
+    - Joint planning with the Water Sector Coordinating Council
+    sustainability: Addresses all hazards affecting water infrastructure.
+    safety_commitments: Chaired by EPA as Sector Risk Management Agency, the Council coordinates government strategy and activities for the sector and works jointly with the Water Sector Coordinating Council. It has no website of its own; the link given is the federal sector page.
+    educational_resources:
+    - https://www.epa.gov/waterresilience
+  sources:
+  - epa-water-sector-plan
+  - cisa-water-sector
+  related:
+  - category:information-sharing-organizations
+  - category:federal-agencies
+  - regulation:ppd-21-nsm-22
+  - org:wscc
+  - org:epa
+  - org:cisa
+  - org:asdwa
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: water-research-foundation
+  name: The Water Research Foundation (WRF)
+  category: Research institutions
+  summary: Non-profit research cooperative funded largely by subscribing utilities that sponsors applied research across drinking water, wastewater, reuse and stormwater.
+  website: https://www.waterrf.org/
+  hq_country: United States
+  org_type: Research institutions
+  parent: null
+  details:
+    industry_categories:
+    - Applied water research
+    product_families:
+    - Sponsored research projects and reports
+    - Research roadmaps and priority programmes
+    - Webcasts and tools for subscribers
+    research_areas:
+    - Treatment technologies
+    - PFAS and emerging contaminants
+    - Water reuse
+    - Biosolids and resource recovery
+    - Asset management
+    - Utility resilience
+    sustainability: Funds research on reuse, resource recovery, energy optimisation and climate adaptation.
+    safety_commitments: Sponsors research on utility resilience and risk management; it has no operational security role.
+    educational_resources:
+    - https://www.waterrf.org/
+  sources:
+  - water-research-foundation
+  related:
+  - category:research-and-academia
+  - technology:pfas-treatment-technologies
+  - technology:potable-reuse-technologies
+  - technology:resource-recovery-technologies
+  - family:emerging-contaminants
+  - segment:water-reuse
+  - segment:drinking-water
+  - segment:wastewater
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: us-water-alliance
+  name: US Water Alliance
+  category: Industry associations
+  summary: National non-profit membership organisation that promotes integrated, equitable and sustainable water management, an approach it calls One Water.
+  website: https://uswateralliance.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories:
+    - Water policy
+    - Integrated water management
+    product_families:
+    - Convenings and peer networks of utilities, public agencies, businesses and community organisations
+    - Reports and policy frameworks
+    - Public education on the value of water
+    research_areas:
+    - One Water management
+    - Water equity and affordability
+    - Climate and water
+    sustainability: Sustainability and equity in water management are the organisation's central themes.
+    safety_commitments: No operational security role; its work addresses long-term resilience of water systems and communities.
+    educational_resources:
+    - https://uswateralliance.org/
+  sources:
+  - organization-public-websites
+  related:
+  - category:sector-associations
+  - category:customers-and-communities
+  - guidance:climate-adaptation
+  - guidance:financial-resilience
+  - segment:water-reuse
+  - segment:stormwater
+  - course:urban-water-cycle
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: wateruse
+  name: WateReuse Association
+  category: Industry associations
+  summary: Trade association of utilities, businesses and other organisations that advocates for laws, policy, funding and public acceptance of water recycling.
+  website: https://watereuse.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories:
+    - Water reuse
+    - Policy advocacy
+    product_families:
+    - Policy advocacy on water recycling
+    - Conferences and education
+    - State and regional sections
+    research_areas:
+    - Potable and non-potable reuse practice
+    - Public acceptance of reuse
+    sustainability: Promotes water recycling as a way to build drought-resilient local supplies.
+    safety_commitments: No operational security role; promotes sound practice and regulation for the safety of recycled water.
+    educational_resources:
+    - https://watereuse.org/
+    - https://www.epa.gov/waterreuse
+  sources:
+  - organization-public-websites
+  - epa-water-reuse
+  related:
+  - segment:water-reuse
+  - facility:water-reuse-facility
+  - technology:potable-reuse-technologies
+  - material:reclaimed-water
+  - category:sector-associations
+  - guidance:alternate-water-supply
+  - course:water-reuse-and-future-supply
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: asce
+  name: American Society of Civil Engineers (ASCE)
+  category: Industry associations
+  summary: Professional society of civil engineers. It publishes engineering standards and the Report Card for America's Infrastructure, which grades categories including drinking water, wastewater and stormwater.
+  website: https://www.asce.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories:
+    - Civil engineering profession
+    - Standards development
+    - Infrastructure assessment
+    product_families:
+    - Report Card for America's Infrastructure
+    - Engineering standards and manuals of practice
+    - Professional education and journals
+    research_areas:
+    - Infrastructure condition and investment
+    - Hydraulics and water resources engineering
+    - Resilience engineering
+    sustainability: Promotes sustainable and resilient infrastructure through its standards and policy work.
+    safety_commitments: No operational security role; its standards and guidance inform the design of safe and resilient water infrastructure.
+    educational_resources:
+    - https://www.asce.org/
+    - https://infrastructurereportcard.org/
+  sources:
+  - asce-report-card
+  related:
+  - category:sector-associations
+  - category:engineering-and-construction
+  - guidance:asset-management
+  - guidance:earthquake-preparedness
+  - course:water-infrastructure-finance
+  - course:asset-management-basics
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: nawc
+  name: National Association of Water Companies (NAWC)
+  category: Industry associations
+  summary: Trade association representing regulated, investor-owned water and wastewater utilities in the United States.
+  website: https://nawc.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories:
+    - Investor-owned water utilities
+    - Policy advocacy
+    product_families:
+    - Federal and state policy representation for private water companies
+    - Member information exchange
+    research_areas:
+    - Utility regulation and investment policy
+    sustainability: Advocates for sustained infrastructure investment and for partnerships that help struggling systems.
+    safety_commitments: Shares security information with member companies. It is a member association of the Water Sector Coordinating Council.
+    educational_resources:
+    - https://nawc.org/
+  sources:
+  - organization-public-websites
+  related:
+  - category:private-and-investor-owned-utilities
+  - category:sector-associations
+  - org:american-water
+  - org:essential-utilities
+  - org:california-water-service-group
+  - org:american-states-water
+  - org:sjw-group
+  - org:wscc
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: rcap
+  name: Rural Community Assistance Partnership (RCAP)
+  category: Industry associations
+  summary: National network of non-profit regional partners that provides technical assistance, training and financial resources to small rural and tribal communities for water, wastewater and related needs.
+  website: https://www.rcap.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories:
+    - Rural and small systems
+    - Technical assistance
+    product_families:
+    - On-site technical, managerial and financial assistance for small systems
+    - Training for operators and board members
+    - Help with funding applications and regional collaboration between systems
+    research_areas:
+    - Small system sustainability
+    - Regionalisation and partnerships
+    sustainability: Works to secure safe drinking water and sanitation for rural communities, including households without adequate service.
+    safety_commitments: No operational security role; its technical assistance builds the basic capacity, emergency planning and governance that small-system resilience relies on.
+    educational_resources:
+    - https://www.rcap.org/
+  sources:
+  - organization-public-websites
+  related:
+  - category:rural-and-small-systems
+  - category:tribal-systems
+  - category:sector-associations
+  - guidance:small-system-resilience
+  - segment:decentralized-systems
+  - org:nrwa
+  - org:usda-rural-development
+  - org:epa
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: american-water
+  name: American Water Works Company, Inc.
+  category: Investor-owned water utilities
+  summary: Publicly traded holding company for regulated water and wastewater utilities operating in a number of U.S. states, with headquarters in Camden, New Jersey. In 2025 it announced an agreement to combine with Essential Utilities; SEC filings in December 2026 show the transaction still in the approval process, so check current status.
+  website: https://www.amwater.com/
+  hq_country: United States
+  org_type: Investor-owned water utilities
+  parent: null
+  details:
+    industry_categories:
+    - Regulated water utility
+    - Regulated wastewater utility
+    product_families:
+    - Regulated drinking water service through state subsidiaries
+    - Regulated wastewater service
+    - Water and wastewater services on military installations
+    sustainability: As a regulated utility its environmental performance is governed by drinking water and discharge regulations and by state utility commissions; see the company's own reporting for its commitments.
+    safety_commitments: Not assessed; this Atlas makes no comment on any organisation's security posture. The company publicly disclosed a cybersecurity incident in an SEC filing in October 2024, which the Atlas summarises as an incident case study using only that public disclosure.
+    educational_resources:
+    - https://www.amwater.com/
+  sources:
+  - organization-public-websites
+  - sec-edgar
+  related:
+  - category:private-and-investor-owned-utilities
+  - category:community-water-systems
+  - segment:drinking-water
+  - segment:wastewater
+  - org:nawc
+  - CLASSIFIED_AS industry:221310
+  - incident:american-water-2024
+  - org:essential-utilities
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: essential-utilities
+  name: Essential Utilities, Inc.
+  category: Investor-owned water utilities
+  summary: Publicly traded holding company, based in Bryn Mawr, Pennsylvania, for regulated water and wastewater utilities (operating under the Aqua name) and regulated natural gas distribution (Peoples). In 2025 it announced an agreement to combine with American Water; SEC filings in December 2026 show the transaction still in the approval process, so check current status.
+  website: https://www.essential.co/
+  hq_country: United States
+  org_type: Investor-owned water utilities
+  parent: null
+  details:
+    industry_categories:
+    - Regulated water utility
+    - Regulated wastewater utility
+    product_families:
+    - Regulated drinking water service
+    - Regulated wastewater service
+    - Regulated natural gas distribution
+    sustainability: As a regulated utility its environmental performance is governed by drinking water and discharge regulations and by state utility commissions; see the company's own reporting for its commitments.
+    safety_commitments: Not assessed. This Atlas records only what the organisation publicly says it does and makes no comment on any organisation's security or safety posture.
+    educational_resources:
+    - https://www.essential.co/
+  sources:
+  - organization-public-websites
+  - sec-edgar
+  related:
+  - category:private-and-investor-owned-utilities
+  - category:community-water-systems
+  - segment:drinking-water
+  - segment:wastewater
+  - org:nawc
+  - CLASSIFIED_AS industry:221310
+  - org:american-water
+  - sector:energy
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: california-water-service-group
+  name: Watermark Utilities (formerly California Water Service Group)
+  category: Investor-owned water utilities
+  summary: Publicly traded holding company, based in San Jose, California, for regulated water and wastewater utilities in California, Hawaii, New Mexico, Washington and Texas. The company states that it changed its name from California Water Service Group to Watermark Utilities effective 30 November 2026, keeping the ticker CWT; the Atlas keeps the earlier slug for stable links.
+  website: https://www.watermarkutilities.com/
+  hq_country: United States
+  org_type: Investor-owned water utilities
+  parent: null
+  details:
+    industry_categories:
+    - Regulated water utility
+    - Regulated wastewater utility
+    product_families:
+    - Regulated drinking water service through California Water Service and sister utilities in other states
+    - Regulated wastewater service
+    - Non-regulated water and wastewater services
+    sustainability: As a regulated utility its environmental performance is governed by drinking water and discharge regulations and by state utility commissions; see the company's own reporting for its commitments.
+    safety_commitments: Not assessed. This Atlas records only what the organisation publicly says it does and makes no comment on any organisation's security or safety posture.
+    educational_resources:
+    - https://www.watermarkutilities.com/
+  sources:
+  - organization-public-websites
+  - sec-edgar
+  related:
+  - category:private-and-investor-owned-utilities
+  - category:community-water-systems
+  - segment:drinking-water
+  - segment:wastewater
+  - org:nawc
+  - CLASSIFIED_AS industry:221310
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: american-states-water
+  name: American States Water Company
+  category: Investor-owned water utilities
+  summary: Publicly traded holding company, based in San Dimas, California, whose subsidiaries provide regulated water service (Golden State Water Company), regulated electric service in one California community (Bear Valley Electric Service) and contracted water and wastewater services on military bases (American States Utility Services).
+  website: https://www.aswater.com/
+  hq_country: United States
+  org_type: Investor-owned water utilities
+  parent: null
+  details:
+    industry_categories:
+    - Regulated water utility
+    - Regulated wastewater utility
+    product_families:
+    - Regulated drinking water service in California
+    - Regulated electric distribution
+    - Contract operation of water and wastewater systems on military installations
+    sustainability: As a regulated utility its environmental performance is governed by drinking water and discharge regulations and by state utility commissions; see the company's own reporting for its commitments.
+    safety_commitments: Not assessed. This Atlas records only what the organisation publicly says it does and makes no comment on any organisation's security or safety posture.
+    educational_resources:
+    - https://www.aswater.com/
+  sources:
+  - organization-public-websites
+  - sec-edgar
+  related:
+  - category:private-and-investor-owned-utilities
+  - category:community-water-systems
+  - segment:drinking-water
+  - segment:wastewater
+  - org:nawc
+  - CLASSIFIED_AS industry:221310
+  - sector:energy
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: sjw-group
+  name: H2O America (formerly SJW Group)
+  category: Investor-owned water utilities
+  summary: Publicly traded holding company, based in San Jose, California, for regulated water utilities including San Jose Water, Connecticut Water, Maine Water and a Texas water and wastewater utility. The company formerly known as SJW Group now operates as H2O America, and its former website redirects to the new name; the Atlas keeps the earlier slug for stable links.
+  website: https://www.h2o-america.com/
+  hq_country: United States
+  org_type: Investor-owned water utilities
+  parent: null
+  details:
+    industry_categories:
+    - Regulated water utility
+    - Regulated wastewater utility
+    product_families:
+    - Regulated drinking water service through state subsidiaries
+    - Regulated wastewater service in Texas
+    sustainability: As a regulated utility its environmental performance is governed by drinking water and discharge regulations and by state utility commissions; see the company's own reporting for its commitments.
+    safety_commitments: Not assessed. This Atlas records only what the organisation publicly says it does and makes no comment on any organisation's security or safety posture.
+    educational_resources:
+    - https://www.h2o-america.com/
+  sources:
+  - organization-public-websites
+  - sec-edgar
+  related:
+  - category:private-and-investor-owned-utilities
+  - category:community-water-systems
+  - segment:drinking-water
+  - segment:wastewater
+  - org:nawc
+  - CLASSIFIED_AS industry:221310
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: veolia
+  name: Veolia Environnement S.A.
+  category: Water technology companies
+  summary: French publicly traded environmental services group whose businesses cover water, waste and energy services. In water it operates drinking water and wastewater systems for municipalities and industry under contract and supplies water treatment technologies, including in the United States.
+  website: https://www.veolia.com/
+  hq_country: France
+  org_type: Water technology companies
+  parent: null
+  details:
+    industry_categories:
+    - Contract operation of water and wastewater systems
+    - Water treatment technology
+    - Environmental services
+    product_families:
+    - Operation and maintenance of municipal water and wastewater systems
+    - Regulated water utilities in some U.S. states
+    - Industrial water treatment services
+    - Water treatment technologies and equipment
+    research_areas:
+    - Water treatment and reuse
+    - Resource recovery
+    sustainability: See the company's own published reporting; no sustainability claims are recorded here.
+    safety_commitments: Not assessed. This Atlas records only what the organisation publicly says it does and makes no comment on any organisation's security or safety posture.
+    educational_resources:
+    - https://www.veolia.com/
+  sources:
+  - organization-public-websites
+  related:
+  - category:private-and-investor-owned-utilities
+  - category:equipment-and-technology-suppliers
+  - category:wastewater-utilities
+  - segment:drinking-water
+  - segment:wastewater
+  - segment:water-reuse
+  - threat:third-party-and-vendor-risk
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: xylem
+  name: Xylem Inc.
+  category: Water technology companies
+  summary: Publicly traded water technology company headquartered in Washington, D.C., supplying pumps, treatment equipment, analytical instruments, metering and digital products for water and wastewater utilities and other users. It acquired Evoqua Water Technologies in 2023.
+  website: https://www.xylem.com/
+  hq_country: United States
+  org_type: Water technology companies
+  parent: null
+  details:
+    industry_categories:
+    - Water technology
+    - Pumps and treatment equipment
+    - Metering and analytics
+    product_families:
+    - Water and wastewater pumps and mixers
+    - Treatment equipment including disinfection, filtration and biological treatment
+    - Smart metering and communication networks
+    - Analytical and measurement instruments
+    - Treatment services and systems acquired with Evoqua
+    research_areas:
+    - Water treatment technology
+    - Digital water management
+    sustainability: See the company's own published reporting; no sustainability claims are recorded here.
+    safety_commitments: Not assessed. This Atlas records only what the organisation publicly says it does and makes no comment on any organisation's security or safety posture.
+    educational_resources:
+    - https://www.xylem.com/
+  sources:
+  - organization-public-websites
+  - sec-edgar
+  related:
+  - category:equipment-and-technology-suppliers
+  - material:pumps-and-motors
+  - technology:ami-smart-metering
+  - technology:online-water-quality-analyzers
+  - technology:smart-water-networks
+  - org:evoqua
+  - RELATED_TO industry:333914
+  - control:supplier-risk-management
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: ecolab
+  name: Ecolab Inc.
+  category: Water technology companies
+  summary: Publicly traded company headquartered in Saint Paul, Minnesota, providing water, hygiene and infection prevention products and services. Its Nalco Water business supplies water treatment chemicals and services, mainly to industrial and institutional customers.
+  website: https://www.ecolab.com/
+  hq_country: United States
+  org_type: Water technology companies
+  parent: null
+  details:
+    industry_categories:
+    - Water treatment chemicals and services
+    - Industrial water management
+    product_families:
+    - Water treatment chemicals and programmes for cooling, boiler, process and wastewater systems
+    - Monitoring and control services for industrial water systems
+    - Cleaning and sanitation products
+    research_areas:
+    - Industrial water efficiency
+    - Water treatment chemistry
+    sustainability: See the company's own published reporting; no sustainability claims are recorded here.
+    safety_commitments: Not assessed. This Atlas records only what the organisation publicly says it does and makes no comment on any organisation's security or safety posture.
+    educational_resources:
+    - https://www.ecolab.com/
+  sources:
+  - organization-public-websites
+  - sec-edgar
+  related:
+  - category:chemical-suppliers
+  - material:treatment-chemicals
+  - family:wastewater-process-chemicals
+  - family:coagulants-and-flocculants
+  - safety:legionella-and-premise-plumbing
+  - sector:chemical
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: pentair
+  name: Pentair plc
+  category: Industrial equipment providers
+  summary: Publicly traded water products company, incorporated in Ireland with its principal executive office in the United Kingdom and its main U.S. office in Minnesota. It makes pumps, filtration and water treatment products and pool equipment for residential, commercial, industrial and municipal customers.
+  website: https://www.pentair.com/
+  hq_country: United Kingdom
+  org_type: Industrial equipment providers
+  parent: null
+  details:
+    industry_categories:
+    - Pumps and flow equipment
+    - Filtration and water treatment products
+    product_families:
+    - Water supply, wastewater and fire protection pumps
+    - Residential and commercial filtration and softening
+    - Industrial filtration and membrane products
+    - Pool equipment
+    research_areas:
+    - Filtration technology
+    sustainability: See the company's own published reporting; no sustainability claims are recorded here.
+    safety_commitments: Not assessed. This Atlas records only what the organisation publicly says it does and makes no comment on any organisation's security or safety posture.
+    educational_resources:
+    - https://www.pentair.com/
+  sources:
+  - organization-public-websites
+  - sec-edgar
+  related:
+  - category:equipment-and-technology-suppliers
+  - material:pumps-and-motors
+  - material:membranes-and-filter-media
+  - RELATED_TO industry:333914
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: badger-meter
+  name: Badger Meter, Inc.
+  category: Industrial equipment providers
+  summary: Publicly traded company headquartered in Milwaukee, Wisconsin, that makes water meters, flow instruments, water quality and pressure monitoring products, and the communication and software systems that collect their data.
+  website: https://www.badgermeter.com/
+  hq_country: United States
+  org_type: Industrial equipment providers
+  parent: null
+  details:
+    industry_categories:
+    - Water metering
+    - Flow measurement
+    - Water quality monitoring
+    product_families:
+    - Mechanical and ultrasonic water meters
+    - Meter communication endpoints and advanced metering infrastructure software
+    - Flow instrumentation
+    - Water quality and pressure monitoring sensors
+    research_areas:
+    - Smart water measurement
+    sustainability: See the company's own published reporting; no sustainability claims are recorded here.
+    safety_commitments: Not assessed. This Atlas records only what the organisation publicly says it does and makes no comment on any organisation's security or safety posture.
+    educational_resources:
+    - https://www.badgermeter.com/
+  sources:
+  - organization-public-websites
+  - sec-edgar
+  related:
+  - category:equipment-and-technology-suppliers
+  - technology:ami-smart-metering
+  - technology:smart-water-networks
+  - technology:real-time-water-quality-sensing
+  - technology:advanced-leak-detection
+  - RELATED_TO industry:334514
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: mueller-water-products
+  name: Mueller Water Products, Inc.
+  category: Industrial equipment providers
+  summary: Publicly traded company headquartered in Atlanta, Georgia, that makes products used in the transmission, distribution and measurement of water, such as valves, fire hydrants, pipe repair products and leak detection and pressure monitoring technology.
+  website: https://www.muellerwaterproducts.com/
+  hq_country: United States
+  org_type: Industrial equipment providers
+  parent: null
+  details:
+    industry_categories:
+    - Water distribution products
+    - Valves and hydrants
+    - Leak detection
+    product_families:
+    - Gate, butterfly and specialty valves
+    - Fire hydrants
+    - Pipe connection and repair products
+    - Leak detection and pressure monitoring products
+    - Metering products
+    research_areas:
+    - Distribution network monitoring
+    sustainability: See the company's own published reporting; no sustainability claims are recorded here.
+    safety_commitments: Not assessed. This Atlas records only what the organisation publicly says it does and makes no comment on any organisation's security or safety posture.
+    educational_resources:
+    - https://www.muellerwaterproducts.com/
+  sources:
+  - organization-public-websites
+  - sec-edgar
+  related:
+  - category:equipment-and-technology-suppliers
+  - material:pipe-and-fittings
+  - technology:advanced-leak-detection
+  - facility:transmission-and-distribution-network
+  - safety:pressure-management
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: core-and-main
+  name: Core & Main, Inc.
+  category: Industrial equipment providers
+  summary: Publicly traded distributor headquartered in St. Louis, Missouri, supplying water, wastewater, storm drainage and fire protection products to municipalities, private water companies and contractors.
+  website: https://coreandmain.com/
+  hq_country: United States
+  org_type: Industrial equipment providers
+  parent: null
+  details:
+    industry_categories:
+    - Waterworks distribution
+    product_families:
+    - Pipes, valves, hydrants and fittings
+    - Storm drainage products
+    - Fire protection products
+    - Meters and metering systems
+    - Related services for contractors and utilities
+    sustainability: See the company's own published reporting; no sustainability claims are recorded here.
+    safety_commitments: Not assessed. This Atlas records only what the organisation publicly says it does and makes no comment on any organisation's security or safety posture.
+    educational_resources:
+    - https://coreandmain.com/
+  sources:
+  - organization-public-websites
+  - sec-edgar
+  related:
+  - category:equipment-and-technology-suppliers
+  - material:pipe-and-fittings
+  - material:replacement-parts-and-spares
+  - guidance:supply-chain-resilience
+  - facility:stormwater-system
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: evoqua
+  name: Evoqua Water Technologies
+  category: Water technology companies
+  summary: Water and wastewater treatment equipment and services business serving industrial and municipal customers. Formerly an independent publicly traded company, it was acquired by Xylem Inc. in 2023 and now operates as a Xylem brand; its former website redirects to Xylem.
+  website: https://www.xylem.com/en-us/brand/evoqua/
+  hq_country: United States
+  org_type: Water technology companies
+  parent: xylem
+  details:
+    industry_categories:
+    - Water treatment equipment
+    - Water treatment services
+    product_families:
+    - Filtration, disinfection, membrane and ion exchange treatment systems
+    - Odour control and wastewater treatment equipment
+    - Mobile and service-based water treatment
+    - Aftermarket parts and service
+    research_areas:
+    - Treatment technology
+    sustainability: See the company's own published reporting; no sustainability claims are recorded here.
+    safety_commitments: Not assessed. This Atlas records only what the organisation publicly says it does and makes no comment on any organisation's security or safety posture.
+    educational_resources:
+    - https://www.xylem.com/en-us/brand/evoqua/
+  sources:
+  - organization-public-websites
+  - sec-edgar
+  related:
+  - category:equipment-and-technology-suppliers
+  - material:membranes-and-filter-media
+  - technology:advanced-oxidation-and-membranes
+  - technology:pfas-treatment-technologies
+  - org:xylem
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: aecom
+  name: AECOM
+  category: Engineering firms
+  summary: Publicly traded infrastructure consulting firm headquartered in Dallas, Texas, providing planning, design, engineering and programme management, including for water and wastewater infrastructure.
+  website: https://aecom.com/
+  hq_country: United States
+  org_type: Engineering firms
+  parent: null
+  details:
+    industry_categories:
+    - Engineering and consulting
+    - Programme and construction management
+    product_families:
+    - Water and wastewater planning and design
+    - Programme and construction management
+    - Environmental and water resources consulting
+    research_areas:
+    - Infrastructure resilience
+    - Water resources planning
+    sustainability: See the company's own published reporting; no sustainability claims are recorded here.
+    safety_commitments: Not assessed. This Atlas records only what the organisation publicly says it does and makes no comment on any organisation's security or safety posture.
+    educational_resources:
+    - https://aecom.com/
+  sources:
+  - organization-public-websites
+  - sec-edgar
+  related:
+  - category:engineering-and-construction
+  - RELATED_TO industry:541330
+  - control:cyber-informed-capital-planning
+  - guidance:asset-management
+  - technology:hydraulic-modeling
+  - guidance:climate-adaptation
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: jacobs
+  name: Jacobs Solutions Inc.
+  category: Engineering firms
+  summary: Publicly traded professional services firm headquartered in Dallas, Texas, providing consulting, engineering and project delivery, with a large water practice that includes design and contract operation of treatment facilities.
+  website: https://www.jacobs.com/
+  hq_country: United States
+  org_type: Engineering firms
+  parent: null
+  details:
+    industry_categories:
+    - Engineering and consulting
+    - Operations and maintenance services
+    product_families:
+    - Water and wastewater treatment and conveyance design
+    - Programme management and design-build delivery
+    - Contract operation and maintenance of water and wastewater facilities
+    - Digital and advisory services for utilities
+    research_areas:
+    - Advanced treatment and reuse
+    - Digital twins for water systems
+    sustainability: See the company's own published reporting; no sustainability claims are recorded here.
+    safety_commitments: Not assessed. This Atlas records only what the organisation publicly says it does and makes no comment on any organisation's security or safety posture.
+    educational_resources:
+    - https://www.jacobs.com/
+  sources:
+  - organization-public-websites
+  - sec-edgar
+  related:
+  - category:engineering-and-construction
+  - RELATED_TO industry:541330
+  - control:cyber-informed-capital-planning
+  - guidance:asset-management
+  - technology:digital-twins
+  - technology:potable-reuse-technologies
+  - threat:third-party-and-vendor-risk
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: tetra-tech
+  name: Tetra Tech, Inc.
+  category: Engineering firms
+  summary: Publicly traded consulting and engineering firm headquartered in Pasadena, California, with a focus on water, environment and sustainable infrastructure for government and commercial clients.
+  website: https://www.tetratech.com/
+  hq_country: United States
+  org_type: Engineering firms
+  parent: null
+  details:
+    industry_categories:
+    - Engineering and consulting
+    - Environmental and water resources consulting
+    product_families:
+    - Water resources and watershed planning
+    - Water and wastewater treatment design
+    - Stormwater and flood management consulting
+    - Environmental assessment and data analytics
+    research_areas:
+    - Watershed and water quality modelling
+    - Climate resilience
+    sustainability: See the company's own published reporting; no sustainability claims are recorded here.
+    safety_commitments: Not assessed. This Atlas records only what the organisation publicly says it does and makes no comment on any organisation's security or safety posture.
+    educational_resources:
+    - https://www.tetratech.com/
+  sources:
+  - organization-public-websites
+  - sec-edgar
+  related:
+  - category:engineering-and-construction
+  - RELATED_TO industry:541330
+  - control:cyber-informed-capital-planning
+  - guidance:asset-management
+  - segment:water-resources
+  - segment:stormwater
+  - technology:gis
+  - guidance:climate-adaptation
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: black-and-veatch
+  name: Black & Veatch
+  category: Engineering firms
+  summary: Employee-owned engineering, procurement, consulting and construction company headquartered in Overland Park, Kansas, working in water, energy and other infrastructure markets. It is privately held, so it does not file reports with the SEC.
+  website: https://www.bv.com/
+  hq_country: United States
+  org_type: Engineering firms
+  parent: null
+  details:
+    industry_categories:
+    - Engineering and consulting
+    - Engineering, procurement and construction
+    product_families:
+    - Water and wastewater treatment plant design and construction
+    - Conveyance, pumping and storage design
+    - Utility management consulting and asset management
+    - Desalination and reuse projects
+    research_areas:
+    - Treatment process design
+    - Utility resilience and asset management
+    sustainability: See the company's own published reporting; no sustainability claims are recorded here.
+    safety_commitments: Not assessed. This Atlas records only what the organisation publicly says it does and makes no comment on any organisation's security or safety posture.
+    educational_resources:
+    - https://www.bv.com/
+  sources:
+  - organization-public-websites
+  related:
+  - category:engineering-and-construction
+  - RELATED_TO industry:541330
+  - control:cyber-informed-capital-planning
+  - guidance:asset-management
+  - segment:desalination
+  - segment:water-reuse
+  - technology:hydraulic-modeling
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: who
+  name: World Health Organization (WHO)
+  category: International organizations
+  summary: United Nations specialised agency for health, headquartered in Geneva. Its Guidelines for Drinking-water Quality are the international reference point for national drinking water standards and introduced the water safety plan approach.
+  website: https://www.who.int/
+  hq_country: Switzerland
+  org_type: International organizations
+  parent: null
+  details:
+    industry_categories:
+    - Global public health
+    - Drinking water quality guidelines
+    product_families:
+    - Guidelines for Drinking-water Quality
+    - Water safety plan and sanitation safety planning guidance
+    - Global monitoring of water, sanitation and hygiene with UNICEF
+    research_areas:
+    - Health effects of waterborne contaminants
+    - Risk-based management of water safety
+    sustainability: Works towards universal access to safe water and sanitation as a public health goal.
+    safety_commitments: WHO is not a regulator. Its guidelines promote preventive, risk-based management of drinking water safety from catchment to consumer, which national authorities adapt to their own circumstances.
+    educational_resources:
+    - https://www.who.int/teams/environment-climate-change-and-health/water-sanitation-and-health/water-safety-and-quality/drinking-water-quality-guidelines
+  sources:
+  - who-drinking-water
+  related:
+  - regulation:who-drinking-water-guidelines
+  - safety:water-safety-plans
+  - safety:multiple-barrier-approach
+  - family:microbial-contaminants
+  - category:research-and-academia
+  - segment:drinking-water
+  - course:water-quality-and-public-health
+  - sector:healthcare-and-public-health
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: iwa
+  name: International Water Association (IWA)
+  category: International organizations
+  summary: International membership network of water professionals, utilities, companies and researchers, headquartered in London, that connects research and practice through specialist groups, conferences and publishing.
+  website: https://iwa-network.org/
+  hq_country: United Kingdom
+  org_type: International organizations
+  parent: null
+  details:
+    industry_categories:
+    - International professional network
+    - Research and practice exchange
+    product_families:
+    - Specialist groups and conferences
+    - Scientific and technical publishing through IWA Publishing
+    - Frameworks and good-practice guidance, including widely used water loss terminology
+    research_areas:
+    - Water and wastewater treatment
+    - Water loss management
+    - Water safety planning
+    - Digital water
+    sustainability: Promotes sustainable urban water management and resource recovery worldwide.
+    safety_commitments: No operational security role in the United States; contributes international practice on water safety planning and utility management.
+    educational_resources:
+    - https://iwa-network.org/
+  sources:
+  - organization-public-websites
+  related:
+  - category:research-and-academia
+  - category:sector-associations
+  - safety:water-safety-plans
+  - technology:advanced-leak-detection
+  - technology:smart-water-networks
+  - org:who
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'
+- slug: nsf
+  name: NSF (formerly NSF International)
+  category: Standards organizations
+  summary: Independent public health and safety organisation headquartered in Ann Arbor, Michigan, that develops standards and tests and certifies products, including drinking water treatment chemicals and components that touch drinking water.
+  website: https://www.nsf.org/
+  hq_country: United States
+  org_type: Standards organizations
+  parent: null
+  details:
+    industry_categories:
+    - Standards development
+    - Product testing and certification
+    product_families:
+    - Standards for drinking water treatment chemicals (NSF/ANSI/CAN 60) and drinking water system components (NSF/ANSI/CAN 61)
+    - Standards for drinking water treatment units used in homes and buildings
+    - Product testing, certification and listings
+    research_areas:
+    - Health effects of materials in contact with drinking water
+    sustainability: Not a focus of its role in this sector.
+    safety_commitments: Its drinking water standards address the health effects of chemicals added to water and of materials in contact with it. Many states require products used in public water systems to be certified to these standards by an accredited certifier.
+    educational_resources:
+    - https://www.nsf.org/knowledge-library/nsf-ansi-standard-61-drinking-water-system-components-health-effects
+  sources:
+  - nsf-ansi-60-61
+  related:
+  - regulation:nsf-ansi-60-61
+  - material:treatment-chemicals
+  - material:pipe-and-fittings
+  - safety:chemical-handling-and-storage
+  - category:chemical-suppliers
+  - category:equipment-and-technology-suppliers
+  - category:laboratories
+  - guidance:chemical-delivery-security
+  - sector:water-and-wastewater
+  last_verified: '2026-12-20'

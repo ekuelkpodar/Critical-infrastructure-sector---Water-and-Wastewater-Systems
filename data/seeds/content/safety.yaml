@@ -1,0 +1,569 @@
+table: safety_controls
+# Water Safety and Operations: public-health protection and operator safety topics. Educational only: this content
+# does not replace a certified operator, licensed engineer, industrial hygienist, public health official or
+# compliance specialist. Concepts are explained qualitatively; no operating setpoints or doses are given.
+sources:
+  - {slug: osha-loto, name: Control of Hazardous Energy (Lockout/Tagout), publisher: Occupational Safety and Health Administration, url: "https://www.osha.gov/control-hazardous-energy", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-legionella, name: Legionella (Legionnaires' disease and Pontiac fever), publisher: Centers for Disease Control and Prevention, url: "https://www.cdc.gov/legionella/", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ---------------------------------------------------------------- public health protection framework
+  - slug: multiple-barrier-approach
+    name: Multiple-barrier approach
+    category: Public health framework
+    summary: The idea that safe drinking water depends on several independent layers of protection, from the source to the tap, so that if one layer weakens the others still protect people.
+    details:
+      what_it_is: A way of designing and running a water system in which source protection, treatment, disinfection, a well-maintained distribution system, monitoring and trained operators each act as a barrier. No single barrier is expected to be perfect. US drinking water regulation is built around this idea, and it is the foundation of international guidance as well.
+      why_it_matters: Outbreak investigations repeatedly find that several things went wrong together, for example a contaminated source, a treatment process under strain and a warning sign that was missed. Layers that are truly independent make it much less likely that a single failure reaches the customer.
+      key_elements:
+        - Protecting the source so that less contamination reaches the plant
+        - Treatment processes that physically remove particles and microbes
+        - Disinfection that inactivates the organisms that remain
+        - A distribution system that keeps treated water from being recontaminated
+        - Monitoring that shows whether each barrier is working
+        - Competent, certified operators with the authority to act
+        - Honest communication with regulators and the public when a barrier fails
+      common_pitfalls:
+        - Relying on one strong barrier, such as disinfection, and neglecting the others
+        - Treating end-of-pipe test results as proof of safety when they arrive after the water has been consumed
+        - Assuming barriers are independent when one failure, such as a power loss, can disable several
+        - Letting cost pressure remove a layer because it has rarely been needed
+      related_requirements:
+        - Safe Drinking Water Act and the National Primary Drinking Water Regulations
+        - Surface Water Treatment Rules
+        - WHO Guidelines for drinking-water quality
+    sources: [epa-sdwa, epa-dwreginfo, who-drinking-water, cdc-drinking-water]
+    related: ["GUIDED_BY regulation:safe-drinking-water-act", "GUIDED_BY regulation:who-drinking-water-guidelines", "safety:water-safety-plans", "safety:source-water-protection", "safety:disinfection-and-ct", "safety:distribution-system-integrity", "incident:milwaukee-cryptosporidium-1993", "incident:walkerton-2000", "facility:conventional-water-treatment-plant", "course:water-quality-and-public-health"]
+    last_verified: 2026-12-20
+
+  - slug: water-safety-plans
+    name: Water safety plans
+    category: Public health framework
+    summary: A preventive risk management method, promoted by the World Health Organization, in which a utility maps its whole system from catchment to consumer, identifies what could go wrong at each step and makes sure controls are in place and checked.
+    details:
+      what_it_is: A structured, documented process carried out by a team from the utility. The team describes the system, identifies hazards and hazardous events, assesses the risks, confirms which control measures manage them, sets up operational monitoring of those controls, and plans what to do when monitoring shows a control is failing. Water safety plans are not a US federal requirement, but US utilities apply similar thinking through regulations, sanitary surveys and voluntary management programmes.
+      why_it_matters: Testing treated water tells a utility about the past. A water safety plan shifts attention to the controls that prevent contamination, so problems are caught before unsafe water is delivered.
+      key_elements:
+        - A multidisciplinary team with management support
+        - An accurate description and flow diagram of the system
+        - Hazard identification and risk assessment for each step
+        - Control measures with defined operational limits and monitoring
+        - Corrective actions prepared in advance
+        - Verification that the plan as a whole delivers safe water
+        - Regular review, and review after any incident or near miss
+      common_pitfalls:
+        - Writing the plan once and not using it in daily operation
+        - Leaving out the catchment or the customer's plumbing because they are outside the utility's ownership
+        - Risk scores that reflect optimism instead of evidence
+        - Monitoring that is recorded but not acted on
+      related_requirements:
+        - WHO Guidelines for drinking-water quality (framework for safe drinking-water)
+        - State sanitary surveys under the Safe Drinking Water Act
+        - AWIA Section 2013 risk and resilience assessments, which address malevolent acts and natural hazards
+    sources: [who-drinking-water, epa-dwreginfo, applied-insight-editorial]
+    related: ["GUIDED_BY regulation:who-drinking-water-guidelines", "safety:multiple-barrier-approach", "safety:management-of-change", "safety:source-water-protection", "guidance:all-hazards-risk-assessment", "regulation:awia-2018-section-2013", "org:who", "org:iwa", "incident:walkerton-2000"]
+    last_verified: 2026-12-20
+
+  - slug: source-water-protection
+    name: Source water protection
+    category: Source to tap
+    summary: Actions that keep contamination out of the rivers, lakes, reservoirs and aquifers used for drinking water, so that treatment has less to do and less can go wrong.
+    details:
+      what_it_is: A mix of assessment, planning and partnership. Utilities and states delineate the land area that drains to an intake or recharges a well, list the potential contamination sources within it, and work with landowners, local governments, farmers and industry to reduce the risks. It also includes preparing for sudden events such as spills, algal blooms and wildfire.
+      why_it_matters: The source is the first barrier. Cleaner source water lowers treatment cost and chemical use, and some contaminants are difficult or very expensive to remove once they are in the water. Sudden upstream events can overwhelm a plant with little warning.
+      key_elements:
+        - A current source water assessment and a map of the protection area
+        - An inventory of potential contaminant sources such as storage tanks, agriculture, septic systems and industry
+        - Local land-use measures, conservation practices and land acquisition where appropriate
+        - Relationships with upstream dischargers, emergency planners and neighbouring utilities
+        - Monitoring of the source and early warning of spills and blooms
+        - A plan for what to do if the source becomes unusable
+      common_pitfalls:
+        - Treating the assessment as a one-time report
+        - Having no contact with facilities that store chemicals upstream
+        - Assuming groundwater is naturally protected
+        - Planning only for chronic pollution and not for sudden events
+      related_requirements:
+        - Safe Drinking Water Act source water assessment and wellhead protection provisions
+        - Clean Water Act water quality programmes
+        - EPCRA information on chemical storage, which AWIA made more accessible to community water systems
+    sources: [epa-source-water, epa-sdwa, usgs-water-science, epa-epcra]
+    related: ["GUIDED_BY regulation:safe-drinking-water-act", "regulation:clean-water-act", "regulation:epcra", "facility:surface-water-intake", "facility:groundwater-well-field", "facility:raw-water-reservoir-and-dam", "guidance:source-and-intake-protection", "material:surface-water", "material:groundwater", "family:algal-toxins", "incident:elk-river-chemical-spill-2014", "incident:toledo-microcystin-2014", "incident:east-palestine-derailment-2023", "course:source-water-and-watersheds"]
+    last_verified: 2026-12-20
+
+  - slug: disinfection-and-ct
+    name: Disinfection and the CT concept
+    category: Treatment barriers
+    summary: Disinfection inactivates disease-causing microbes. The CT concept expresses how much disinfection has been delivered by combining the disinfectant concentration (C) with the time (T) the water is in contact with it.
+    details:
+      what_it_is: Utilities disinfect with chlorine, chloramine, chlorine dioxide, ozone or ultraviolet light. For chemical disinfectants, effectiveness depends on how strong the disinfectant is and how long it has to act, and the product of the two is called CT. The CT a plant needs depends on the target organism, the disinfectant, and the water's temperature and pH, and regulators publish tables that operators use to show the required inactivation has been achieved. A second role of disinfection is to leave a small residual in the distribution system that helps protect water on its way to the tap.
+      why_it_matters: Disinfection of drinking water is one of the most effective public health measures ever adopted. Some organisms, notably Cryptosporidium, resist chlorine, which is why disinfection has to work together with filtration or with ultraviolet light or ozone.
+      key_elements:
+        - Reliable disinfectant feed with standby equipment
+        - Contact basins designed so that water does not short-circuit
+        - Continuous or frequent monitoring of residual, flow, temperature and pH
+        - Routine calculation and recording of the disinfection achieved
+        - A maintained residual through the distribution system
+        - Balancing disinfection against the formation of disinfection byproducts
+      common_pitfalls:
+        - Assuming a measurable residual means disinfection was adequate without considering contact time
+        - Changing flow rates, basin levels or disinfectant type without re-checking the disinfection calculation
+        - Poorly maintained analysers that give comforting but wrong readings
+        - Reducing disinfection to control byproducts without an alternative barrier
+      related_requirements:
+        - Surface Water Treatment Rules
+        - Ground Water Rule
+        - Stage 1 and Stage 2 Disinfectants and Disinfection Byproducts Rules
+        - State design standards and operating permits
+    sources: [epa-dwreginfo, epa-npdwr, cdc-drinking-water, who-drinking-water]
+    related: ["GUIDED_BY regulation:surface-water-treatment-rules", "GUIDED_BY regulation:ground-water-rule", "regulation:disinfection-byproducts-rules", "family:disinfectants", "family:disinfection-byproducts", "family:microbial-contaminants", "chemical:chlorine", "chemical:chloramine", "chemical:cryptosporidium", "safety:turbidity-and-filtration-performance", "safety:multiple-barrier-approach", "technology:chemical-feed-control", "technology:online-water-quality-analyzers", "control:setpoint-and-interlock-protection"]
+    last_verified: 2026-12-20
+
+  - slug: turbidity-and-filtration-performance
+    name: Turbidity and filtration performance
+    category: Treatment barriers
+    summary: Turbidity is a measure of how cloudy water is. Operators use it as a continuous indicator of how well filters are removing particles, including microbes that disinfection alone may not control.
+    details:
+      what_it_is: Filters remove particles that survive coagulation and settling. Because individual microbes cannot be counted in real time, plants measure turbidity on the water leaving each filter and on the combined filtered water, and regulations set performance limits for those measurements. A filter's performance changes over its run and is most vulnerable just after it is cleaned by backwashing.
+      why_it_matters: Particles can shield microbes from disinfectants, and chlorine-resistant organisms such as Cryptosporidium are controlled mainly by physical removal. A rise in filtered water turbidity is an early warning that the removal barrier is weakening.
+      key_elements:
+        - Effective coagulation and clarification ahead of the filters
+        - Continuous turbidity monitoring on each filter with alarms
+        - Careful backwashing and return-to-service practices
+        - Regular calibration and verification of turbidimeters
+        - Review of filter performance trends and follow-up of any excursion
+        - Careful management of recycled backwash water
+      common_pitfalls:
+        - Looking only at combined filter effluent and missing one poorly performing filter
+        - Pushing filters harder than they were designed for during high demand
+        - Ignoring brief spikes after backwash
+        - Changing coagulant or dose without watching the effect on the filters
+      related_requirements:
+        - Surface Water Treatment Rules, including the enhanced and long-term enhanced rules
+        - Filter Backwash Recycling Rule
+        - Voluntary optimisation programmes run by EPA, states and AWWA
+    sources: [epa-dwreginfo, epa-npdwr, cdc-drinking-water, awwa]
+    related: ["GUIDED_BY regulation:surface-water-treatment-rules", "safety:disinfection-and-ct", "safety:multiple-barrier-approach", "family:coagulants-and-flocculants", "family:microbial-contaminants", "chemical:cryptosporidium", "chemical:giardia", "technology:online-water-quality-analyzers", "facility:conventional-water-treatment-plant", "incident:milwaukee-cryptosporidium-1993", "course:drinking-water-treatment-basics"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- distribution
+  - slug: distribution-system-integrity
+    name: Distribution system integrity
+    category: Distribution protection
+    summary: Keeping treated water safe as it travels through pipes and tanks by maintaining the physical barrier, the pressure and the water quality of the network.
+    details:
+      what_it_is: Three kinds of integrity are usually described. Physical integrity means the pipes, tanks and fittings form a sound barrier. Hydraulic integrity means the system keeps adequate pressure and flow and does not let water stagnate. Water quality integrity means the water does not deteriorate through loss of disinfectant, biofilm growth or corrosion.
+      why_it_matters: Water leaves the plant meeting standards but can be recontaminated or degrade before it is used. A share of waterborne disease outbreaks has been linked to distribution system problems such as main breaks, pressure loss and cross-connections.
+      key_elements:
+        - Sanitary practices for main installation and repair, with disinfection and testing
+        - Secure, well-maintained storage tanks with screened vents and sound roofs
+        - Pressure maintained throughout the system
+        - Flushing, valve exercising and management of water age
+        - Routine monitoring for coliform bacteria and disinfectant residual
+        - Accurate maps and asset records
+        - Prompt response to and investigation of positive samples and complaints
+      common_pitfalls:
+        - Seeing the network only as a delivery system and not as a public health barrier
+        - Skipping repair hygiene under time pressure
+        - Dead ends and oversized tanks that let water age
+        - Sampling plans that avoid known problem areas
+      related_requirements:
+        - Revised Total Coliform Rule
+        - Stage 2 Disinfection Byproducts Rule
+        - State design and operating standards
+    sources: [epa-dwreginfo, cdc-drinking-water, awwa, water-research-foundation]
+    related: ["GUIDED_BY regulation:revised-total-coliform-rule", "safety:cross-connection-control", "safety:pressure-management", "safety:corrosion-control", "safety:legionella-and-premise-plumbing", "facility:transmission-and-distribution-network", "facility:treated-water-storage", "chemical:total-coliforms", "chemical:e-coli", "guidance:distribution-and-storage-security", "guidance:boil-water-and-public-notification", "course:distribution-systems"]
+    last_verified: 2026-12-20
+
+  - slug: cross-connection-control
+    name: Cross-connection control and backflow prevention
+    category: Distribution protection
+    summary: Preventing non-drinking water or other fluids from flowing backward into the public water supply through a connection at a customer's property.
+    details:
+      what_it_is: A cross-connection is any actual or potential link between the drinking water system and a source of contamination, for example an irrigation system, a boiler, a chemical mixing tank or a fire sprinkler system. Backflow happens when pressure in the public main drops or pressure on the customer side rises. Utilities run programmes that identify hazardous connections and require an appropriate air gap or backflow prevention assembly that is tested periodically.
+      why_it_matters: Backflow can put contamination straight into distribution pipes, downstream of every treatment barrier. Because it happens on private property, it can go unnoticed until customers complain or become ill.
+      key_elements:
+        - Legal authority through an ordinance or service rule
+        - Surveys of customer premises ranked by degree of hazard
+        - Protection matched to the hazard, with an air gap for the highest risks
+        - Periodic testing by certified testers and records of the results
+        - Enforcement when devices are missing or fail
+        - Customer education, including for home irrigation and hose use
+      common_pitfalls:
+        - A programme that exists on paper but has no staff or enforcement
+        - Losing track of devices after installation
+        - Overlooking temporary connections such as hydrant meters and tanker filling
+        - Poor coordination between the water utility and plumbing or building officials
+      related_requirements:
+        - State drinking water regulations and plumbing codes (there is no single federal cross-connection rule)
+        - Revised Total Coliform Rule assessments, which consider cross-connections as a possible cause
+        - Standards for backflow prevention assemblies
+    sources: [epa-dwreginfo, awwa, cdc-drinking-water, applied-insight-editorial]
+    related: ["BELONGS_TO safety:distribution-system-integrity", "safety:pressure-management", "GUIDED_BY regulation:state-primacy", "regulation:revised-total-coliform-rule", "facility:transmission-and-distribution-network", "facility:water-reuse-facility", "guidance:distribution-and-storage-security", "segment:water-reuse"]
+    last_verified: 2026-12-20
+
+  - slug: pressure-management
+    name: Pressure management
+    category: Distribution protection
+    summary: Keeping distribution system pressure within a suitable range, high enough to keep contamination out and fight fires, steady enough to avoid pipe bursts, and not higher than needed.
+    details:
+      what_it_is: Operators manage pressure with pumps, storage tanks, pressure zones and control valves. Positive pressure keeps water flowing outward at any leak or opening. Sudden changes in flow, such as a pump trip or a rapidly closed valve, create pressure waves (transients, or water hammer) that can momentarily drop pressure very low or raise it very high.
+      why_it_matters: Loss of pressure can draw contaminated groundwater or backflow into the pipes, and it is a common trigger for precautionary boil water advisories. Excessive or fluctuating pressure increases leaks and main breaks.
+      key_elements:
+        - Pressure zones designed for the terrain
+        - Adequate storage and reliable pumping, including backup power
+        - Surge protection and careful valve and pump operating practices
+        - Pressure monitoring across the system, not only at the plant
+        - Defined actions when pressure is lost, including when to issue public advisories
+        - Pressure reduction where it is higher than needed, to cut leakage
+      common_pitfalls:
+        - Monitoring pressure at too few points to see local problems
+        - Operating valves or hydrants too quickly
+        - Treating a brief low-pressure event as harmless without assessing the risk
+        - Automatic control changes made without understanding their hydraulic effect
+      related_requirements:
+        - State drinking water regulations and design standards on minimum pressure
+        - Public Notification Rule requirements that states apply to pressure-loss events
+        - Fire flow requirements set locally
+    sources: [epa-dwreginfo, awwa, water-research-foundation, applied-insight-editorial]
+    related: ["BELONGS_TO safety:distribution-system-integrity", "safety:cross-connection-control", "facility:pumping-and-booster-station", "facility:treated-water-storage", "technology:hydraulic-modeling", "technology:variable-frequency-drives", "technology:smart-water-networks", "guidance:boil-water-and-public-notification", "guidance:power-outage-preparedness", "incident:texas-winter-storm-2021", "incident:jackson-water-crisis-2022", "threat:process-manipulation"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- chemical safety
+  - slug: chlorine-gas-safety
+    name: Chlorine gas safety
+    category: Chemical safety
+    summary: Protecting workers and neighbours where chlorine is stored and fed as a compressed liquefied gas. Chlorine is an effective disinfectant and also a toxic gas, so its use needs a disciplined safety programme.
+    details:
+      what_it_is: A set of engineering, procedural and emergency measures for facilities that use chlorine in cylinders, ton containers or larger vessels. Many utilities have moved to sodium hypochlorite or on-site generation to reduce the hazard; those that keep gas manage it under established industry practices and, above certain quantities, under federal accident prevention rules.
+      why_it_matters: A release can injure operators and people nearby and can force evacuation or sheltering. Good practice makes releases unlikely and limits their consequences.
+      key_elements:
+        - Dedicated, ventilated and secured storage and feed rooms
+        - Leak detection with alarms that reach a person who can respond
+        - Feed systems designed to limit the amount that can escape if a line fails
+        - Written procedures for connecting, changing and moving containers
+        - Training, respiratory protection and container repair kits for those authorised to respond
+        - Emergency planning with the local fire department and emergency planning committee
+        - Periodic review of whether a less hazardous alternative is practical
+      common_pitfalls:
+        - Leak detectors and scrubbers that are not tested
+        - Only one or two people who know the container-change procedure
+        - Emergency plans that assume a response capability the site does not have
+        - Storing incompatible chemicals nearby
+      related_requirements:
+        - EPA Risk Management Program (40 CFR Part 68) for quantities above the threshold
+        - OSHA Process Safety Management (29 CFR 1910.119) where it applies
+        - EPCRA emergency planning and inventory reporting
+        - Chlorine Institute and AWWA guidance
+    sources: [epa-rmp, osha-psm, epa-epcra, csb, awwa]
+    related: ["GUIDED_BY regulation:epa-rmp-rule", "GUIDED_BY regulation:osha-psm-standard", "regulation:epcra", "chemical:chlorine", "chemical:sodium-hypochlorite", "family:disinfectants", "safety:chemical-handling-and-storage", "safety:management-of-change", "guidance:chemical-delivery-security", "guidance:emergency-response-plans", "DEPENDS_ON_CATEGORY sector:chemical", "course:operator-safety"]
+    last_verified: 2026-12-20
+
+  - slug: chemical-handling-and-storage
+    name: Chemical handling and storage
+    category: Chemical safety
+    summary: Safe receipt, storage and feeding of treatment chemicals such as hypochlorite, acids, caustics, coagulants and fluoride compounds, so that workers are not hurt and the wrong chemical never reaches the wrong tank or the water.
+    details:
+      what_it_is: The everyday practices that surround bulk and packaged chemicals at a plant. They cover checking what is delivered, keeping incompatible chemicals apart, containing spills, labelling tanks and fill points, protecting workers, and making sure feed systems cannot overfeed unnoticed.
+      why_it_matters: Mixing incompatible chemicals, for example hypochlorite with an acid, can release toxic gas. Unloading into the wrong tank is a recurring cause of injuries at water and wastewater plants. An overfeed can make water unsafe or corrosive.
+      key_elements:
+        - Verification of each delivery against the order before unloading, with a trained employee present
+        - Clearly labelled, physically distinct and locked fill connections
+        - Separate containment for incompatible chemicals
+        - Safety data sheets, labels and hazard communication training
+        - Eyewash stations, showers and suitable protective equipment
+        - Feed systems with limits, alarms and independent checks on dose
+        - Chemicals certified for drinking water use
+      common_pitfalls:
+        - Leaving a delivery driver to find the fill point alone
+        - Similar-looking fill connections side by side
+        - Day tanks that can siphon or overflow into the process
+        - Protective equipment that is available but not worn
+      related_requirements:
+        - OSHA Hazard Communication standard
+        - EPCRA inventory reporting
+        - NSF/ANSI/CAN 60 certification for treatment chemicals
+        - State design standards for chemical feed systems
+    sources: [osha-hazcom, csb, nsf-ansi-60-61, epa-epcra, awwa]
+    related: ["GUIDED_BY regulation:nsf-ansi-60-61", "regulation:epcra", "regulation:ten-states-standards", "safety:chlorine-gas-safety", "safety:management-of-change", "material:treatment-chemicals", "family:disinfectants", "family:ph-and-corrosion-control", "family:fluoridation-chemicals", "chemical:sodium-hypochlorite", "chemical:sodium-hydroxide", "chemical:sulfuric-acid", "chemical:fluorosilicic-acid", "technology:chemical-feed-control", "guidance:chemical-delivery-security", "control:setpoint-and-interlock-protection"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- operator safety
+  - slug: confined-space-entry
+    name: Confined space entry
+    category: Operator safety
+    summary: Controls for working inside tanks, wet wells, manholes, vaults and similar spaces that are hard to get out of and may contain a dangerous atmosphere or other hazards.
+    details:
+      what_it_is: A confined space is large enough to enter, has limited ways in and out, and is not designed for people to occupy continuously. Where such a space has a serious hazard it is treated as permit-required, and entry is allowed only under a written permit with atmospheric testing, ventilation, an attendant outside and rescue arrangements.
+      why_it_matters: Water and wastewater utilities have many confined spaces, and sewers and wet wells can hold toxic gases or too little oxygen. Fatal incidents in the sector have often involved more than one victim, because would-be rescuers entered without protection.
+      key_elements:
+        - An inventory and labelling of confined spaces
+        - A written permit system
+        - Testing of the atmosphere before entry and continuous monitoring during it
+        - Ventilation and isolation of energy sources and incoming flows
+        - A trained attendant who stays outside
+        - Retrieval equipment and a rescue plan that does not rely on improvised entry
+        - Training for entrants, attendants and supervisors
+      common_pitfalls:
+        - Assuming a space is safe because it was safe last time
+        - Gas monitors that are not calibrated or bump-tested
+        - Relying on emergency services for rescue without confirming they can respond in time
+        - Contractors working under weaker rules than employees
+      related_requirements:
+        - OSHA permit-required confined spaces standard (29 CFR 1910.146) and the construction standard (29 CFR Part 1926 Subpart AA)
+        - State occupational safety programmes, which are what cover public employees in states that have them
+    sources: [osha-confined-spaces, wef, applied-insight-editorial]
+    related: ["safety:hydrogen-sulfide-and-biogas-safety", "safety:lockout-tagout", "safety:wastewater-worker-health", "facility:wastewater-collection-system", "facility:lift-station", "facility:wastewater-treatment-plant", "facility:treated-water-storage", "chemical:hydrogen-sulfide", "chemical:methane", "guidance:visitor-and-contractor-management", "course:operator-safety"]
+    last_verified: 2026-12-20
+
+  - slug: hydrogen-sulfide-and-biogas-safety
+    name: Hydrogen sulfide and biogas safety
+    category: Operator safety
+    summary: Protecting workers from the toxic, flammable and oxygen-displacing gases produced when wastewater and sludge break down without oxygen, chiefly hydrogen sulfide and methane.
+    details:
+      what_it_is: Hydrogen sulfide forms in sewers, wet wells and sludge handling areas. It smells of rotten eggs at low levels, but it deadens the sense of smell as the level rises, so odour is not a reliable warning. Biogas from anaerobic digesters is mostly methane and carbon dioxide, and it can burn or explode when mixed with air. Controls combine ventilation, gas detection, control of ignition sources and safe work procedures.
+      why_it_matters: These gases are a leading cause of serious injuries and deaths in wastewater work. Hydrogen sulfide also corrodes concrete, metal and electrical equipment, which shortens asset life and can create further hazards.
+      key_elements:
+        - Fixed gas detection in areas where gas can collect, and personal monitors for workers
+        - Ventilation that is kept in service and checked
+        - Hazardous area classification and suitable electrical equipment
+        - Hot work permits near digesters, gas piping and sludge storage
+        - Maintenance of flame arresters, relief valves and flares
+        - Procedures for digester cleaning, start-up and shutdown
+        - Training that explains why smell cannot be trusted
+      common_pitfalls:
+        - Trusting the nose instead of an instrument
+        - Disabled or uncalibrated detectors
+        - Welding or grinding on or near vessels that have held sludge
+        - Treating corrosion damage as only a maintenance issue
+      related_requirements:
+        - OSHA confined space, hot work and respiratory protection standards
+        - Fire protection standards for wastewater facilities, summarised in WEF guidance
+        - State design standards
+    sources: [osha-confined-spaces, wef, csb, applied-insight-editorial]
+    related: ["safety:confined-space-entry", "safety:wastewater-worker-health", "safety:lockout-tagout", "chemical:hydrogen-sulfide", "chemical:methane", "facility:wastewater-collection-system", "facility:lift-station", "facility:water-resource-recovery-facility", "facility:biosolids-processing-facility", "technology:resource-recovery-technologies", "regulation:ten-states-standards", "course:operator-safety"]
+    last_verified: 2026-12-20
+
+  - slug: lockout-tagout
+    name: Lockout and tagout
+    category: Operator safety
+    summary: Making sure machinery cannot start and stored energy cannot be released while someone is servicing it, by isolating energy sources and applying personal locks and tags.
+    details:
+      what_it_is: A procedure in which each energy source feeding a piece of equipment, whether electrical, hydraulic, pneumatic, mechanical or the pressure and flow of water itself, is shut off, locked in the safe position and verified before work begins. Each worker applies a personal lock and is the only person who removes it.
+      why_it_matters: Pumps, mixers, clarifier drives, screens and conveyors can start automatically or remotely. Water under pressure and equipment that can rotate backward are hazards particular to this sector. Verified isolation prevents crushing, entanglement, electrocution and drowning.
+      key_elements:
+        - Written, equipment-specific isolation procedures
+        - Individual locks and tags for every person exposed
+        - Verification that the equipment is at a zero-energy state
+        - Isolation of process flows with valves or blinds as well as electrical supplies
+        - Coordination with the control room so that remote or automatic starts are disabled
+        - Group lockout rules for larger jobs and shift changes
+        - Periodic inspection of how the procedure is followed
+      common_pitfalls:
+        - Relying on a control system command or a selector switch instead of a physical lock
+        - Forgetting stored energy such as pressure, springs or elevated water
+        - One lock for a whole crew
+        - Remote operators not knowing that field work is under way
+      related_requirements:
+        - OSHA control of hazardous energy standard (29 CFR 1910.147)
+        - OSHA electrical safety-related work practices
+        - State occupational safety programmes for public employees
+    sources: [osha-loto, wef, applied-insight-editorial]
+    related: ["safety:confined-space-entry", "safety:management-of-change", "safety:hydrogen-sulfide-and-biogas-safety", "facility:pumping-and-booster-station", "facility:wastewater-treatment-plant", "facility:lift-station", "material:pumps-and-motors", "technology:scada", "control:physical-access-to-control-systems", "control:change-management", "course:operator-safety"]
+    last_verified: 2026-12-20
+
+  - slug: operator-certification
+    name: Operator certification
+    category: Workforce competence
+    summary: State programmes that require the people in charge of water and wastewater systems to hold a licence matched to the size and complexity of the system, earned through examination and experience and kept through continuing education.
+    details:
+      what_it_is: Each state classifies its treatment and distribution or collection systems and sets the certification level the responsible operator must hold. For drinking water, the Safe Drinking Water Act directed EPA to publish guidelines that state operator certification programmes must meet. Wastewater operator certification is also run by the states under their own laws.
+      why_it_matters: Operators make the hour-by-hour decisions that keep the barriers working. Inquiries into several major waterborne outbreaks found that operator knowledge, training or integrity was a factor. A large share of the workforce is approaching retirement, which makes recruitment and knowledge transfer a pressing issue, especially for small systems.
+      key_elements:
+        - System classification by size, source and treatment complexity
+        - Examinations and experience requirements for each level
+        - A certified operator in responsible charge and available for decisions
+        - Continuing education for licence renewal
+        - Apprenticeship, mentoring and succession planning
+        - Enforcement against falsification and misconduct
+      common_pitfalls:
+        - Treating certification as a formality separate from real competence
+        - One certified person with no backup
+        - Training budgets cut first
+        - New technology introduced without training operators on it
+      related_requirements:
+        - Safe Drinking Water Act operator certification guidelines and state programmes
+        - State wastewater operator certification laws
+        - Capacity development programmes for small systems
+    sources: [epa-dwreginfo, epa-sdwa, bls-ooh, asdwa, nrwa]
+    related: ["GUIDED_BY regulation:safe-drinking-water-act", "GUIDED_BY regulation:state-primacy", "material:skilled-workforce", "guidance:workforce-resilience", "guidance:training-and-exercises", "guidance:small-system-resilience", "category:rural-and-small-systems", "org:asdwa", "org:nrwa", "org:awwa", "org:wef", "incident:walkerton-2000", "course:water-sector-101"]
+    last_verified: 2026-12-20
+
+  - slug: sampling-and-laboratory-quality
+    name: Sampling and laboratory quality
+    category: Monitoring and verification
+    summary: Making sure water quality results can be trusted, from how and where a sample is taken to how the laboratory analyses it and how the result is reported.
+    details:
+      what_it_is: A chain of practices that includes an approved sampling plan, correct containers and preservation, careful collection technique, chain-of-custody records, holding-time limits, approved analytical methods, certified laboratories, quality control samples and data review. Operational measurements made at the plant, such as chlorine residual, pH and turbidity, need the same care in calibration and verification.
+      why_it_matters: Decisions about public health, compliance and treatment are only as good as the data behind them. A poorly collected sample can cause a false alarm or, worse, false reassurance. Falsified or selectively collected data has been a factor in serious incidents.
+      key_elements:
+        - A written sampling plan that represents the whole system
+        - Trained samplers and documented technique
+        - Use of laboratories certified for the method and contaminant
+        - Calibration and verification of field and online instruments
+        - Quality control samples, such as blanks and duplicates
+        - Review of results by someone able to question them
+        - Prompt reporting, including of results the utility would prefer not to see
+      common_pitfalls:
+        - Sampling where results are expected to be good
+        - Ignoring holding times and preservation
+        - Online analysers trusted without verification against a reference
+        - Results filed without anyone looking at trends
+      related_requirements:
+        - National Primary Drinking Water Regulations monitoring and analytical requirements
+        - State laboratory certification programmes
+        - NPDES permit monitoring requirements and approved methods under 40 CFR Part 136
+    sources: [epa-dwreginfo, epa-npdwr, epa-npdes, ecfr, cdc-drinking-water]
+    related: ["GUIDED_BY regulation:npdwr", "regulation:npdes-program", "regulation:revised-total-coliform-rule", "regulation:lead-and-copper-rule", "regulation:ucmr", "facility:water-quality-laboratory", "technology:lims", "technology:online-water-quality-analyzers", "category:laboratories", "material:laboratory-supplies", "control:water-quality-surveillance", "incident:walkerton-2000", "incident:flint-water-crisis", "incident:dc-lead-crisis-2001-2004", "course:data-literacy-for-water"]
+    last_verified: 2026-12-20
+
+  - slug: corrosion-control
+    name: Corrosion control
+    category: Distribution protection
+    summary: Adjusting the chemistry of treated water so that it does not dissolve lead, copper and other metals from pipes and plumbing on its way to the tap.
+    details:
+      what_it_is: Lead rarely comes from the source water; it enters drinking water from lead service lines, solder and brass fittings. Utilities limit this by adjusting pH and alkalinity or by adding a corrosion inhibitor, commonly orthophosphate, which helps a protective mineral layer form on pipe walls. The treatment has to be kept stable, because the protective layer reflects the water chemistry that formed it.
+      why_it_matters: There is no known safe level of lead exposure for children. Changes in source water, disinfectant or treatment chemistry can disturb protective pipe scales and release lead, sometimes for long periods. Corrosion control complements, but does not replace, removing lead pipes.
+      key_elements:
+        - Understanding of the materials in the system, including an inventory of service lines
+        - Corrosion control treatment selected through study and approved by the state
+        - Water quality parameters monitored at the plant and in the distribution system
+        - Evaluation of corrosion effects before any change of source or treatment
+        - Tap sampling at higher-risk homes and clear communication of results
+        - Lead service line replacement and public education
+      common_pitfalls:
+        - Changing source or disinfectant without a corrosion study
+        - Treating corrosion control as a fixed dose and not as a chemistry to be maintained
+        - Sampling practices that understate lead levels
+        - Partial service line replacement that disturbs pipe without removing all the lead
+      related_requirements:
+        - "Lead and Copper Rule and its revisions (the rule was substantially revised in 2021 and 2024; confirm current requirements and compliance dates with EPA and the state)"
+        - State approval of treatment changes
+        - NSF/ANSI/CAN 61 and lead-free plumbing requirements under the Safe Drinking Water Act
+    sources: [epa-lead, epa-dwreginfo, cdc-drinking-water, federal-register]
+    related: ["GUIDED_BY regulation:lead-and-copper-rule", "family:ph-and-corrosion-control", "family:metals-and-inorganics", "chemical:lead", "chemical:copper", "chemical:orthophosphate", "safety:management-of-change", "safety:distribution-system-integrity", "safety:sampling-and-laboratory-quality", "facility:transmission-and-distribution-network", "incident:flint-water-crisis", "incident:dc-lead-crisis-2001-2004", "course:lead-and-pfas"]
+    last_verified: 2026-12-20
+
+  - slug: legionella-and-premise-plumbing
+    name: Legionella and premise plumbing
+    category: Public health framework
+    summary: Managing the risk that Legionella and similar bacteria grow in the plumbing and water-using equipment of buildings, where the utility's responsibility ends and the building owner's begins.
+    details:
+      what_it_is: Legionella bacteria occur naturally in water and can multiply in warm, stagnant parts of building water systems such as large hot water systems, cooling towers and decorative fountains. People are infected by breathing in small droplets, not by drinking. Building owners manage the risk through water management programmes; utilities contribute by maintaining disinfectant residual and by telling customers about events that may affect building water quality.
+      why_it_matters: Legionnaires' disease is a serious pneumonia, and Legionella is a leading cause of the drinking-water-associated outbreaks reported in the United States. People who are older or have weakened immune systems are most at risk, which makes hospitals and care homes a particular concern.
+      key_elements:
+        - A building water management programme for larger and higher-risk buildings
+        - Control of water temperature, stagnation and disinfectant levels within the building
+        - Maintenance of cooling towers and other aerosol-generating equipment
+        - Flushing and recommissioning after low occupancy or construction
+        - Utility communication with building managers about main breaks, pressure loss and disinfectant changes
+        - Cooperation with public health agencies during case investigations
+      common_pitfalls:
+        - Assuming water that meets standards at the meter stays safe throughout a building
+        - Water-saving or energy-saving changes that increase stagnation or lower hot water temperature without a risk review
+        - No one clearly responsible for building water quality
+        - Reopening buildings after long closures without flushing
+      related_requirements:
+        - CDC guidance on water management programmes
+        - Industry standards for building water systems, such as ASHRAE Standard 188 (summarised, not reproduced)
+        - Health care facility requirements set by federal and state health authorities
+        - Surface Water Treatment Rule, which addresses Legionella through treatment technique requirements
+    sources: [cdc-legionella, cdc-drinking-water, epa-dwreginfo, who-drinking-water]
+    related: ["chemical:legionella", "family:microbial-contaminants", "safety:distribution-system-integrity", "safety:disinfection-and-ct", "org:cdc", "RELATED_TO sector:healthcare-and-public-health", "RELATED_TO sector:commercial-facilities", "regulation:surface-water-treatment-rules", "guidance:boil-water-and-public-notification", "incident:flint-water-crisis", "course:water-quality-and-public-health"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- wastewater
+  - slug: sanitary-sewer-overflow-prevention
+    name: Sanitary sewer overflow prevention
+    category: Wastewater operations
+    summary: Keeping untreated sewage inside the pipes by managing the capacity, condition and operation of the collection system, so that it does not spill into streets, basements or waterways.
+    details:
+      what_it_is: A sanitary sewer overflow is a release of untreated sewage from a separate sanitary sewer. Causes include blockages from grease, roots and wipes, pipe collapse, pump station or power failure, and rain or groundwater entering the system and exceeding its capacity. Prevention relies on a structured programme often described as capacity, management, operation and maintenance.
+      why_it_matters: Overflows expose people to pathogens, damage property and pollute water bodies, sometimes upstream of drinking water intakes. Unpermitted discharges of sewage to waters of the United States are generally prohibited under the Clean Water Act and can lead to enforcement.
+      key_elements:
+        - Accurate maps and condition information for the collection system
+        - Risk-based cleaning and inspection
+        - Programmes to keep fats, oils, grease and wipes out of sewers
+        - Reduction of inflow and infiltration
+        - Reliable lift stations with alarms and backup power
+        - Capacity assessment and planned upgrades
+        - An overflow response plan covering containment, clean-up, reporting and public notice
+      common_pitfalls:
+        - Purely reactive maintenance
+        - Lift station alarms that do not reach anyone outside working hours
+        - No tracking of repeat locations
+        - Growth approved without checking downstream capacity
+      related_requirements:
+        - Clean Water Act and NPDES permit conditions
+        - State overflow reporting and notification requirements
+        - Enforcement agreements that set out required programmes for individual utilities
+    sources: [epa-npdes, epa-cwa, wef, nacwa]
+    related: ["GUIDED_BY regulation:clean-water-act", "GUIDED_BY regulation:npdes-program", "regulation:cso-control-policy", "facility:wastewater-collection-system", "facility:lift-station", "facility:combined-sewer-system", "guidance:asset-management", "guidance:backup-power-resilience", "guidance:flood-preparedness", "technology:cmms", "technology:gis", "safety:wastewater-worker-health", "course:collection-systems"]
+    last_verified: 2026-12-20
+
+  - slug: wastewater-worker-health
+    name: Wastewater worker health
+    category: Operator safety
+    summary: Protecting the people who work with sewage and sludge from infection and from the physical hazards of the job through hygiene, protective equipment, vaccination advice and safe work design.
+    details:
+      what_it_is: Raw wastewater contains bacteria, viruses and parasites from the community it serves. Workers can be exposed through hand-to-mouth contact, splashes to the eyes or broken skin, and breathing in spray. Protection follows the usual hierarchy, with engineering controls that reduce contact and aerosols first, then work practices and hygiene facilities, then personal protective equipment.
+      why_it_matters: Good hygiene practice keeps the risk of work-related infection low, and it protects workers' families by keeping contamination at the workplace. The same workforce also faces drowning, confined space, chemical, noise and traffic hazards, so health protection sits within a wider safety programme.
+      key_elements:
+        - Handwashing facilities, showers, lockers and laundering of work clothes at the workplace
+        - No eating, drinking or smoking in work areas
+        - Gloves, eye and face protection, and waterproof clothing matched to the task
+        - Covering of cuts and prompt first aid and reporting of exposures
+        - Vaccination guidance based on public health recommendations, typically including tetanus
+        - Enclosures or covers that reduce spray where practical
+        - Training for employees and contractors, including new starters and seasonal staff
+      common_pitfalls:
+        - Hygiene facilities that are far from where the work is done
+        - Taking contaminated clothing and boots home
+        - Protective equipment issued without training or fit
+        - Forgetting laboratory staff and maintenance contractors
+      related_requirements:
+        - CDC and NIOSH guidance for workers handling human waste or sewage
+        - OSHA personal protective equipment, sanitation and bloodborne pathogens standards where they apply
+        - State occupational safety programmes for public employees
+    sources: [cdc-drinking-water, wef, cdc-nwss, applied-insight-editorial]
+    related: ["safety:confined-space-entry", "safety:hydrogen-sulfide-and-biogas-safety", "safety:sanitary-sewer-overflow-prevention", "family:microbial-contaminants", "facility:wastewater-treatment-plant", "facility:wastewater-collection-system", "facility:biosolids-processing-facility", "technology:wastewater-based-epidemiology", "guidance:pandemic-and-workforce-continuity", "guidance:workforce-resilience", "org:cdc", "org:wef", "course:operator-safety"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- management systems
+  - slug: management-of-change
+    name: Management of change
+    category: Management systems
+    summary: A disciplined review of any change to source water, treatment chemicals, processes, equipment, control logic or staffing before it is made, so that side effects on water quality and safety are found on paper and not by customers.
+    details:
+      what_it_is: A procedure that asks, for every non-identical change, what the change is, why it is needed, what could go wrong, who needs to review it, what has to be updated and who needs to be trained. In water systems it applies as much to a change of source or disinfectant as to a new pump, and it applies to control system changes such as altered setpoints, alarms or interlocks.
+      why_it_matters: Water chemistry is interconnected. A change made for one good reason, such as cost or byproduct control, can upset corrosion control, disinfection or filter performance. Several of the sector's best-known failures followed a change of source or treatment that was not fully evaluated.
+      key_elements:
+        - A clear definition of what counts as a change, including temporary and emergency changes
+        - Technical review of effects on water quality, safety and compliance
+        - Consultation with the state drinking water or permitting agency where approval is required
+        - Involvement of operations, maintenance, laboratory, engineering and control system staff
+        - Updates to procedures, drawings, control documentation and backups
+        - Training and communication before start-up
+        - Closer monitoring after the change and a review of whether it worked as intended
+      common_pitfalls:
+        - Classifying a significant change as like-for-like
+        - Temporary changes that quietly become permanent
+        - Control logic or alarm changes made remotely without operations knowing
+        - Substituting a chemical supplier or grade during a shortage without review
+      related_requirements:
+        - State approval requirements for source and treatment changes under drinking water regulations
+        - Lead and Copper Rule provisions on source or treatment changes
+        - OSHA PSM and EPA RMP management of change elements where those programmes apply
+        - Change management practices in NIST SP 800-82 and AWWA cybersecurity guidance
+    sources: [epa-dwreginfo, epa-lead, osha-psm, epa-rmp, nist-sp-800-82r3, awwa]
+    related: ["safety:water-safety-plans", "safety:corrosion-control", "safety:disinfection-and-ct", "safety:chemical-handling-and-storage", "safety:chlorine-gas-safety", "control:change-management", "control:setpoint-and-interlock-protection", "GUIDED_BY regulation:state-primacy", "regulation:lead-and-copper-rule", "regulation:osha-psm-standard", "regulation:epa-rmp-rule", "guidance:supply-chain-resilience", "incident:flint-water-crisis", "incident:dc-lead-crisis-2001-2004"]
+    last_verified: 2026-12-20

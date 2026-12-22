@@ -1,0 +1,992 @@
+table: regulatory_documents
+# Water and wastewater regulatory library. Legal status checked on 2026-12-20 against the eCFR (titles 40, 29 and 6
+# current to 2026-12-17), the Federal Register API, and EPA, NIST and other publisher pages. cisa.gov, osha.gov
+# regulation pages and congress.gov refuse automated requests, so items that depend on them say what was and was not
+# verified. Plain-language summaries only. Nothing here is legal advice; applicability depends on the facts of each
+# system and must be confirmed against the official text, the primacy agency and qualified counsel.
+sources:
+  - {slug: fr-pfas-npdwr-2024, name: "PFAS National Primary Drinking Water Regulation (final rule, 26 Apr 2024)", publisher: Federal Register / U.S. Environmental Protection Agency, url: "https://www.federalregister.gov/documents/2024/04/26/2024-07773/pfas-national-primary-drinking-water-regulation", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-pfas-extension-2026, name: "Extending the Compliance Deadline for the PFOA and PFOS Maximum Contaminant Levels (proposed rule, 20 May 2026)", publisher: Federal Register / U.S. Environmental Protection Agency, url: "https://www.federalregister.gov/documents/2026/05/20/2026-10086/extending-the-compliance-deadline-for-the-pfoa-and-pfos-maximum-contaminant-levels", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-pfas-rescission-2026, name: "Rescission of Regulatory Determinations and Removal of Related Provisions for Four PFAS Substances (proposed rule, 20 May 2026)", publisher: Federal Register / U.S. Environmental Protection Agency, url: "https://www.federalregister.gov/documents/2026/05/20/2026-10085/rescission-of-regulatory-determinations-and-removal-of-related-provisions-for-four-pfas-substances", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-pfas-npdwr, name: Final PFAS National Primary Drinking Water Regulation, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-lcri-2024, name: "National Primary Drinking Water Regulations for Lead and Copper: Improvements (LCRI) (final rule, 30 Oct 2024)", publisher: Federal Register / U.S. Environmental Protection Agency, url: "https://www.federalregister.gov/documents/2024/10/30/2024-23549/national-primary-drinking-water-regulations-for-lead-and-copper-improvements-lcri", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-lcri, name: Lead and Copper Rule Improvements, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-lcr-dwreginfo, name: Lead and Copper Rule (rule summary and history), publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/dwreginfo/lead-and-copper-rule", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-ccr-revisions, name: Consumer Confidence Report Rule Revisions, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/ccr/consumer-confidence-report-rule-revisions", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-ucmr, name: Monitoring Unregulated Contaminants in Drinking Water (UCMR), publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/dwucmr", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-ucmr5, name: Fifth Unregulated Contaminant Monitoring Rule, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-ucmr6-proposal-2026, name: "Revisions To Establish the Sixth Unregulated Contaminant Monitoring Rule (UCMR 6) for Public Water Systems (proposed rule, 1 Jul 2026)", publisher: Federal Register / U.S. Environmental Protection Agency, url: "https://www.federalregister.gov/documents/2026/07/01/2026-13263/revisions-to-establish-the-sixth-unregulated-contaminant-monitoring-rule-ucmr-6-for-public-water", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-swtr, name: Surface Water Treatment Rules, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/dwreginfo/surface-water-treatment-rules", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-rtcr, name: Revised Total Coliform Rule and Total Coliform Rule, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/dwreginfo/revised-total-coliform-rule-and-total-coliform-rule", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-dbpr, name: Stage 1 and Stage 2 Disinfectants and Disinfection Byproducts Rules, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/dwreginfo/stage-1-and-stage-2-disinfectants-and-disinfection-byproducts-rules", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-gwr, name: Ground Water Rule, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/dwreginfo/ground-water-rule", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-secondary-treatment, name: Secondary Treatment Standards, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/npdes/secondary-treatment-standards", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-pretreatment, name: National Pretreatment Program, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/npdes/national-pretreatment-program", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-cso, name: Combined Sewer Overflows (CSOs), publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/npdes/combined-sewer-overflows-csos", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-biosolids-laws, name: Biosolids Laws and Regulations, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/biosolids/biosolids-laws-and-regulations", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-npdes-state-authority, name: NPDES State Program Authority, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/npdes/npdes-state-program-authority", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-pws-primacy, name: Primacy Enforcement Responsibility for Public Water Systems, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-rmp-sccap-2024, name: "Accidental Release Prevention Requirements: Risk Management Programs Under the Clean Air Act; Safer Communities by Chemical Accident Prevention (final rule, 11 Mar 2024)", publisher: Federal Register / U.S. Environmental Protection Agency, url: "https://www.federalregister.gov/documents/2024/03/11/2024-04458/accidental-release-prevention-requirements-risk-management-programs-under-the-clean-air-act-safer", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-rmp-2026-proposal, name: "Accidental Release Prevention Requirements: Risk Management Programs Under the Clean Air Act; Common Sense Approach to Chemical Accident Prevention (proposed rule, 24 Feb 2026)", publisher: Federal Register / U.S. Environmental Protection Agency, url: "https://www.federalregister.gov/documents/2026/02/24/2026-03633/accidental-release-prevention-requirements-risk-management-programs-under-the-clean-air-act-common", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-circia-nprm-2024, name: "Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA) Reporting Requirements (proposed rule, 4 Apr 2024)", publisher: Federal Register / Cybersecurity and Infrastructure Security Agency, url: "https://www.federalregister.gov/documents/2024/04/04/2024-06526/cyber-incident-reporting-for-critical-infrastructure-act-circia-reporting-requirements", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-circia-townhalls-2026, name: "Town Hall Meetings To Provide Input on Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA) Rulemaking (26 May 2026)", publisher: Federal Register / Cybersecurity and Infrastructure Security Agency, url: "https://www.federalregister.gov/documents/2026/05/26/2026-10417/town-hall-meetings-to-provide-input-on-cyber-incident-reporting-for-critical-infrastructure-act", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-eo-14239, name: "Executive Order 14239: Achieving Efficiency Through State and Local Preparedness (published 21 Mar 2025)", publisher: Federal Register / Executive Office of the President, url: "https://www.federalregister.gov/documents/2025/03/21/2025-04973/achieving-efficiency-through-state-and-local-preparedness", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-cyber-sanitary-surveys, name: Cybersecurity in Sanitary Surveys (withdrawal of the March 2023 memorandum), publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/waterresilience/cybersecurity-sanitary-surveys", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-iija-water, name: Water Infrastructure Investments (Infrastructure Investment and Jobs Act), publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/infrastructure/water-infrastructure-investments", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-cwsrf, name: Clean Water State Revolving Fund, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/cwsrf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-csf-2-document, name: "NIST CSWP 29: The NIST Cybersecurity Framework (CSF) 2.0", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: waterisac-fundamentals, name: Cybersecurity Fundamentals for Water and Wastewater Utilities, publisher: WaterISAC, url: "https://www.waterisac.org/fundamentals", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: who-gdwq-2022, name: "Guidelines for drinking-water quality: fourth edition incorporating the first and second addenda", publisher: World Health Organization, url: "https://www.who.int/publications/i/item/9789240045064", license: "CC BY-NC-SA 3.0 IGO (summarised only)", access_method: manual}
+  - {slug: glumrb-ten-states-standards, name: Great Lakes - Upper Mississippi River Board (GLUMRB) Standards, publisher: Minnesota Department of Health (host of the Ten States Standards), url: "https://www.health.state.mn.us/communities/environment/water/tenstates/standards.html", license: Copyrighted (summarised only), access_method: manual}
+items:
+  # ------------------------------------------------------------------ Foundational statutes
+  - slug: safe-drinking-water-act
+    name: Safe Drinking Water Act (SDWA)
+    category: Drinking water law
+    summary: The main federal law protecting public drinking water. It directs EPA to set health-based national standards, requires public water systems to monitor and report, and lets states run the program day to day if they meet federal requirements.
+    issuing_authority: U.S. Congress (administered by EPA and primacy agencies)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1974-12-16"
+    revision_date: "2018-10-23"
+    effective_date: null
+    legal_status: In force. Implemented through National Primary Drinking Water Regulations in 40 CFR Parts 141-143, several of which were revised or are under revision in 2024-2026 (see the individual rule entries).
+    official_url: "https://www.epa.gov/sdwa"
+    versions:
+      - {label: SDWA enacted, date: "1974-12-16", change_summary: "Created the federal framework for regulating public water systems and underground injection, with states able to take primary enforcement responsibility."}
+      - {label: 1986 amendments, date: "1986", change_summary: "Required EPA to regulate a longer list of contaminants, added filtration and disinfection requirements and restricted lead in pipes, solder and flux."}
+      - {label: 1996 amendments, date: "1996", change_summary: "Introduced risk-based standard setting with cost-benefit analysis, the Drinking Water State Revolving Fund, Consumer Confidence Reports, operator certification, source water assessments and the unregulated contaminant monitoring program."}
+      - {label: Bioterrorism Act amendments, date: "2002-06-12", change_summary: "Added section 1433 requiring vulnerability assessments and emergency response plans at larger community water systems."}
+      - {label: America's Water Infrastructure Act amendments, date: "2018-10-23", change_summary: "Replaced the section 1433 vulnerability assessment with risk and resilience assessments and emergency response plans on a five-year cycle, and directed revisions to Consumer Confidence Reports."}
+    details:
+      scope: Public water systems, meaning systems that provide water for human consumption to at least 15 service connections or regularly serve at least 25 people. The Act covers standard setting (maximum contaminant levels and treatment techniques), monitoring, public notification, operator certification, capacity development, source water protection, underground injection control, funding through the Drinking Water State Revolving Fund, and security and resilience planning under section 1433. Private household wells are not covered.
+      applicability: Community water systems carry the fullest set of requirements; non-transient non-community systems (such as a school with its own well) and transient non-community systems carry subsets. Which monitoring schedules and treatment requirements apply depends on source water type, population served and the system's results. The primacy agency (usually a state drinking water program) is the first point of contact and may have stricter rules. Checked against EPA's SDWA pages on 2026-12-20.
+      relevant_controls: [cybersecurity-governance, risk-and-resilience-assessment, water-quality-surveillance, public-notification-coordination, emergency-response-plan-integration, roles-and-responsibilities]
+    sources: [epa-sdwa, epa-dwreginfo, ecfr]
+    related: ["regulation:npdwr", "regulation:awia-2018-section-2013", "regulation:state-primacy", "regulation:srf-programs", "regulation:consumer-confidence-report-rule", "segment:drinking-water", "safety:multiple-barrier-approach", "safety:operator-certification", "org:epa-office-of-water", "org:asdwa", "course:regulations-sdwa-and-cwa", "category:community-water-systems"]
+    last_verified: 2026-12-20
+
+  - slug: clean-water-act
+    name: Clean Water Act (CWA)
+    category: Wastewater and clean water law
+    summary: The main federal law controlling pollution of surface waters. It makes it unlawful to discharge pollutants from a point source to waters of the United States without a permit, and it sets the treatment baseline for municipal wastewater plants.
+    issuing_authority: U.S. Congress (administered by EPA, authorised states and, for dredge and fill permits, the U.S. Army Corps of Engineers)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1972-10-18"
+    revision_date: "1987"
+    effective_date: null
+    legal_status: In force. The geographic reach of the Act ("waters of the United States") has been reshaped by court decisions and successive agency rules; check current EPA pages before relying on any jurisdictional statement. Current definition status not verified on 2026-12-20.
+    official_url: "https://www.epa.gov/laws-regulations/summary-clean-water-act"
+    versions:
+      - {label: Federal Water Pollution Control Act Amendments of 1972, date: "1972-10-18", change_summary: "Created the permit-based structure now known as the Clean Water Act, including the NPDES permit program, secondary treatment for publicly owned treatment works and federal construction grants."}
+      - {label: Clean Water Act of 1977, date: "1977", change_summary: "Adopted the Clean Water Act name and strengthened control of toxic pollutants."}
+      - {label: Water Quality Act of 1987, date: "1987", change_summary: "Replaced construction grants with the Clean Water State Revolving Fund and added stormwater permitting and nonpoint source provisions."}
+      - {label: Wet Weather Water Quality Act of 2000, date: "2000", change_summary: "Added section 402(q), requiring combined sewer overflow permits and orders to conform to EPA's 1994 CSO Control Policy."}
+    details:
+      scope: Point-source discharges to surface waters (NPDES permits), technology-based and water-quality-based effluent limits, secondary treatment for publicly owned treatment works, pretreatment of industrial wastewater sent to public sewers, sewage sludge (biosolids) use and disposal, municipal and industrial stormwater, water quality standards and impaired-water listings, and the Clean Water State Revolving Fund.
+      applicability: Applies to wastewater utilities, stormwater utilities and any drinking water plant that discharges residuals or filter backwash to surface water. Permit limits are written by the permitting authority (an authorised state in most of the country, otherwise an EPA region) and are specific to each facility and receiving water.
+      relevant_controls: [cybersecurity-governance, change-management, anomaly-and-process-alarm-correlation, incident-reporting, emergency-response-plan-integration, manual-operation-capability]
+    sources: [epa-cwa, epa-npdes]
+    related: ["regulation:npdes-program", "regulation:secondary-treatment-regulation", "regulation:pretreatment-program", "regulation:biosolids-part-503", "regulation:cso-control-policy", "regulation:srf-programs", "regulation:state-primacy", "segment:wastewater", "segment:stormwater", "facility:wastewater-treatment-plant", "org:epa-office-of-water", "org:nacwa", "course:regulations-sdwa-and-cwa"]
+    last_verified: 2026-12-20
+
+  - slug: awia-2018-section-2013
+    name: America's Water Infrastructure Act of 2018, Section 2013 (SDWA Section 1433)
+    category: Security and resilience law
+    summary: Requires community water systems serving more than 3,300 people to assess risks to their system from malevolent acts and natural hazards, including cyber risks, to keep an emergency response plan, and to re-certify both to EPA every five years.
+    issuing_authority: U.S. Congress (administered by EPA)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2018-10-23"
+    revision_date: null
+    effective_date: "2018-10-23"
+    legal_status: "In force. The second five-year certification cycle is under way: EPA's page lists risk and resilience assessment deadlines of 31 March 2025, 31 December 2025 and 30 June 2026 by system size, with emergency response plan certifications due six months after each. Checked on EPA's AWIA Section 2013 page on 2026-12-20."
+    official_url: "https://www.epa.gov/waterresilience/awia-section-2013"
+    versions:
+      - {label: AWIA signed into law, date: "2018-10-23", change_summary: "Section 2013 rewrote SDWA section 1433, replacing the 2002 vulnerability assessment requirement with risk and resilience assessments (RRAs) and emergency response plans (ERPs)."}
+      - {label: First certification cycle, date: "2020-03-31", change_summary: "RRA certification deadlines as stated by EPA: 31 March 2020 (systems serving 100,000 or more), 31 December 2020 (50,000 to 99,999) and 30 June 2021 (3,301 to 49,999). ERP certifications followed six months after each."}
+      - {label: Second (five-year) certification cycle, date: "2025-03-31", change_summary: "RRA deadlines as stated by EPA: 31 March 2025, 31 December 2025 and 30 June 2026 for the same three size bands. ERP deadlines, assuming the RRA was certified on its due date: 30 September 2025, 30 June 2026 and 31 December 2026."}
+    details:
+      scope: "The assessment must cover the risk to the system from malevolent acts and natural hazards; the resilience of pipes and conveyances, physical barriers, source water, intake, pretreatment, treatment, storage and distribution, and of electronic, computer or other automated systems, including their security; monitoring practices; financial infrastructure; the use, storage or handling of chemicals; and operation and maintenance. The emergency response plan must then include strategies and resources to improve resilience, including physical security and cybersecurity, plans and procedures for responding to an event, actions and equipment that lessen its impact, and strategies to detect threats. Systems certify completion to EPA; they do not submit the documents, and they must keep a copy for five years after certification."
+      applicability: Mandatory for community water systems serving more than 3,300 people. Systems are to coordinate with local emergency planning committees to the extent possible. Smaller community systems, non-community systems and wastewater utilities are not required to certify, but EPA provides guidance and tools for them and many follow the same approach voluntarily. The statute names no single method; EPA lists free tools and recognises that standards such as AWWA J100 can be used. Three verified points to note on 2026-12-20 - the ERP certification deadline for the smallest mandatory size band falls on 31 December 2026 if the RRA was certified on its due date; the law requires review, revision where necessary and re-certification at least every five years; and dates for a third cycle were not listed on EPA's page.
+      relevant_controls: [risk-and-resilience-assessment, emergency-response-plan-integration, cybersecurity-governance, asset-inventory, crown-jewel-analysis, incident-response-plan, tabletop-exercises, mutual-aid-agreements, recovery-planning]
+    sources: [epa-awia, epa-water-resilience, epa-water-cyber]
+    related: ["BELONGS_TO regulation:safe-drinking-water-act", "regulation:bioterrorism-act-2002", "regulation:awwa-j100", "regulation:awwa-g430", "regulation:awwa-g440", "regulation:awwa-cybersecurity-guidance", "regulation:epcra", "control:risk-and-resilience-assessment", "control:emergency-response-plan-integration", "guidance:all-hazards-risk-assessment", "guidance:emergency-response-plans", "course:awia-risk-and-resilience", "org:epa"]
+    last_verified: 2026-12-20
+
+  - slug: bioterrorism-act-2002
+    name: Public Health Security and Bioterrorism Preparedness and Response Act of 2002 (Title IV, drinking water)
+    category: Security and resilience law
+    summary: The first federal law to require drinking water systems to assess their security. Its water provisions were replaced in 2018 by the risk and resilience requirements of America's Water Infrastructure Act.
+    issuing_authority: U.S. Congress (water provisions administered by EPA)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2002-06-12"
+    revision_date: "2018-10-23"
+    effective_date: null
+    legal_status: Water-system provisions superseded. The Act added section 1433 to the Safe Drinking Water Act; that section was rewritten by AWIA section 2013 in 2018, so the 2002 vulnerability assessment requirement no longer applies in its original form. Other titles of the Act are outside the scope of this entry.
+    official_url: "https://www.epa.gov/waterresilience/awia-section-2013"
+    versions:
+      - {label: Act signed into law, date: "2002-06-12", change_summary: "Title IV required community water systems serving more than 3,300 people to conduct a one-time vulnerability assessment, submit it to EPA and prepare or revise an emergency response plan."}
+      - {label: Replaced by AWIA section 2013, date: "2018-10-23", change_summary: "Section 1433 was rewritten to require recurring risk and resilience assessments covering natural hazards as well as malevolent acts, with certification rather than submission."}
+    details:
+      scope: "Historically: a one-time vulnerability assessment focused on terrorist or other intentional acts, followed by an emergency response plan. The assessments were submitted to EPA and protected from public disclosure. EPA's AWIA page describes the final disposition of those earlier assessments."
+      applicability: Of historical and educational interest. It explains why the water sector's first security assessments date from 2003-2004, why early methods concentrated on physical attack, and how the approach broadened in 2018 to all hazards and cyber risk. Utilities today follow SDWA section 1433 as amended by AWIA.
+      relevant_controls: [risk-and-resilience-assessment, emergency-response-plan-integration, physical-access-to-control-systems]
+    sources: [epa-awia, epa-water-resilience]
+    related: ["regulation:awia-2018-section-2013", "BELONGS_TO regulation:safe-drinking-water-act", "regulation:awwa-g430", "guidance:perimeter-and-access-control", "guidance:contamination-warning-and-response", "course:physical-security-for-water", "org:epa"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ Drinking water regulations
+  - slug: npdwr
+    name: National Primary Drinking Water Regulations (40 CFR Part 141)
+    category: Drinking water regulation
+    summary: The legally enforceable federal standards for public water systems. They limit contaminants either with a maximum contaminant level or with a required treatment technique, and they set monitoring, reporting and public notification duties.
+    issuing_authority: U.S. Environmental Protection Agency
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "1975"
+    revision_date: "2024-10-30"
+    effective_date: null
+    legal_status: "In force and under active revision. Recent final actions: PFAS rule (April 2024), Consumer Confidence Report revisions (May 2024) and Lead and Copper Rule Improvements (October 2024). Pending proposals found in the Federal Register on 2026-12-20: a perchlorate regulation (January 2026), two PFAS proposals (May 2026) and UCMR 6 (July 2026)."
+    official_url: "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+    versions:
+      - {label: Interim primary regulations, date: "1975", change_summary: "First national standards issued under the 1974 Safe Drinking Water Act."}
+      - {label: Rules following the 1986 and 1996 amendments, date: "1989", change_summary: "Successive rules added surface water treatment, total coliform, lead and copper, disinfection byproduct, ground water and other requirements (see the individual rule entries)."}
+      - {label: PFAS regulation, date: "2024-04-26", change_summary: "Added the first national limits for six PFAS; parts of it are proposed for rescission (see pfas-npdwr)."}
+      - {label: Lead and Copper Rule Improvements, date: "2024-10-30", change_summary: "Rewrote the lead and copper subpart, with a compliance date of 1 November 2027."}
+      - {label: Perchlorate proposal (not final), date: "2026-01-06", change_summary: "EPA proposed a perchlorate regulation with a goal of 0.02 mg/L and took comment on enforceable limits of 0.02, 0.04 or 0.08 mg/L, stating that it was acting in response to a court decision. No final rule found on 2026-12-20."}
+    details:
+      scope: "Each regulated contaminant has a non-enforceable health goal (maximum contaminant level goal) and an enforceable standard: a maximum contaminant level (MCL), a maximum residual disinfectant level, or a treatment technique where measuring the contaminant is not practical. The rules group naturally into microbial rules (surface water treatment, total coliform, ground water), disinfection byproducts, chemical and radiological contaminants, lead and copper, and right-to-know rules (public notification and Consumer Confidence Reports). Secondary standards for taste, colour and odour (40 CFR Part 143) are guidelines and are not federally enforceable."
+      applicability: Applies to public water systems, with requirements that vary by system type, source water and population. States with primacy adopt rules at least as stringent and may add their own limits. EPA reviews existing standards every six years; the results of the fourth review were announced in July 2024. Because several rules are mid-revision, confirm the operative text in the eCFR and with the primacy agency before relying on a deadline or limit quoted here. eCFR Title 40 was current to 2026-12-17 when checked.
+      relevant_controls: [water-quality-surveillance, public-notification-coordination, setpoint-and-interlock-protection, change-management, log-management, manual-operation-capability]
+    sources: [epa-npdwr, epa-dwreginfo, ecfr, federal-register]
+    related: ["BELONGS_TO regulation:safe-drinking-water-act", "regulation:lead-and-copper-rule", "regulation:pfas-npdwr", "regulation:surface-water-treatment-rules", "regulation:revised-total-coliform-rule", "regulation:disinfection-byproducts-rules", "regulation:ground-water-rule", "regulation:consumer-confidence-report-rule", "regulation:ucmr", "safety:sampling-and-laboratory-quality", "safety:multiple-barrier-approach", "chemical:perchlorate", "chemical:arsenic", "chemical:nitrate", "course:water-quality-and-public-health"]
+    last_verified: 2026-12-20
+
+  - slug: lead-and-copper-rule
+    name: Lead and Copper Rule, including the 2021 Revisions (LCRR) and 2024 Improvements (LCRI)
+    category: Drinking water regulation
+    summary: A treatment technique rule that controls lead and copper released from pipes and plumbing. Water systems sample at customer taps, control corrosion, inventory and replace lead service lines, and tell the public what they find.
+    issuing_authority: U.S. Environmental Protection Agency
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "1991-06-07"
+    revision_date: "2024-10-30"
+    effective_date: "2024-12-30"
+    legal_status: "In force and in transition. The Lead and Copper Rule Improvements (final rule 30 October 2024) took effect 30 December 2024 with a compliance date of 1 November 2027 (40 CFR 141.80(a)(3), eCFR current to 2026-12-17). Until then systems follow the earlier rule plus specified 2021 LCRR provisions such as the service line inventory. No Federal Register proposal or final rule amending the LCRI was found on 2026-12-20; the status of court challenges was not verified on 2026-12-20."
+    official_url: "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements"
+    versions:
+      - {label: Lead and Copper Rule, date: "1991-06-07", change_summary: "Replaced the earlier lead standard with a health goal of zero and a treatment technique based on tap sampling, corrosion control, public education and lead service line replacement, triggered by action levels."}
+      - {label: Minor revisions, date: "2000-01-12", change_summary: "Addressed implementation issues and streamlined monitoring and reporting."}
+      - {label: Short-Term Revisions, date: "2007-10-10", change_summary: "Strengthened monitoring, treatment, customer awareness and service line replacement provisions."}
+      - {label: Lead and Copper Rule Revisions (LCRR), date: "2021-01-15", change_summary: "Added service line inventories, sampling in schools and child care facilities and other changes. Effective 16 December 2021 with a compliance date of 16 October 2024; EPA kept the inventory and certain notification requirements and replaced much of the rest through the LCRI."}
+      - {label: Lead and Copper Rule Improvements (LCRI), date: "2024-10-30", change_summary: "Requires replacement of lead and certain galvanised service lines, generally within 10 years; removes the lead trigger level; lowers the lead action level to 0.010 mg/L; and strengthens tap sampling, corrosion control, public education and school and child care sampling. Effective 30 December 2024; compliance date 1 November 2027."}
+    details:
+      scope: "Lead and copper usually enter water after treatment, from service lines and household plumbing, so the rule works at the tap rather than at the plant. As codified on 2026-12-17 (40 CFR 141.80), the lead action level is exceeded when the 90th percentile of tap samples is greater than 0.010 mg/L and the copper action level when it is greater than 1.3 mg/L. Under transition language in the same section, between 30 October 2024 and 1 November 2027 systems comply with the rule as it stood in the July 2020 Code of Federal Regulations (which EPA describes as using a lead action level of 15 parts per billion) together with listed LCRR provisions. The LCRI sets a minimum cumulative average replacement rate of 10 percent per year for lead and galvanised-requiring-replacement service lines, with limited deferrals."
+      applicability: Community water systems and non-transient non-community water systems. Practical work now under way includes keeping the service line inventory current and public, preparing replacement plans, updating sampling pools and reviewing corrosion control. Primacy agencies set many of the detailed schedules. Verified on 2026-12-20 against the eCFR, the Federal Register final rule and EPA's LCRI and LCR pages; no later amendment was found, but users should re-check because this rule has changed repeatedly.
+      relevant_controls: [water-quality-surveillance, public-notification-coordination, asset-inventory, change-management, cyber-informed-capital-planning]
+    sources: [epa-lcri, epa-lcr-dwreginfo, fr-lcri-2024, ecfr, epa-lead]
+    related: ["BELONGS_TO regulation:npdwr", "regulation:safe-drinking-water-act", "regulation:iija-water-provisions", "regulation:consumer-confidence-report-rule", "regulation:nsf-ansi-60-61", "chemical:lead", "chemical:copper", "chemical:orthophosphate", "safety:corrosion-control", "safety:sampling-and-laboratory-quality", "incident:flint-water-crisis", "incident:dc-lead-crisis-2001-2004", "course:lead-and-pfas", "guidance:asset-management"]
+    last_verified: 2026-12-20
+
+  - slug: pfas-npdwr
+    name: PFAS National Primary Drinking Water Regulation
+    category: Drinking water regulation
+    summary: The first national drinking water limits for PFAS, finalised in April 2024 for six substances. In May 2026 EPA proposed to keep the PFOA and PFOS limits while allowing more time to comply, and to rescind the limits for the other four; neither proposal was final when checked.
+    issuing_authority: U.S. Environmental Protection Agency
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2024-04-26"
+    revision_date: "2024-06-11"
+    effective_date: "2024-06-25"
+    legal_status: "In force as issued in 2024: all six PFAS limits remain in 40 CFR 141.61(c) and Subpart Z (eCFR current to 2026-12-17). Two proposed rules were published on 20 May 2026 (comments closed 20 July 2026): one would let systems request an extension of the PFOA and PFOS compliance date from 26 April 2029 to 26 April 2031; the other would rescind the regulatory determinations and limits for PFHxS, PFNA, HFPO-DA and the Hazard Index mixture. No final rule on either was found in the Federal Register on 2026-12-20. The status of litigation over the 2024 rule was not verified on 2026-12-20."
+    official_url: "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas"
+    versions:
+      - {label: Proposed rule, date: "2023-03-29", change_summary: "EPA proposed limits for PFOA and PFOS and a Hazard Index approach for four other PFAS."}
+      - {label: Final rule, date: "2024-04-26", change_summary: "Set MCLs of 4.0 ng/L each for PFOA and PFOS, 10 ng/L each for PFHxS, PFNA and HFPO-DA (GenX chemicals), and a Hazard Index of 1 for mixtures of two or more of PFHxS, PFNA, HFPO-DA and PFBS. Effective 25 June 2024."}
+      - {label: Correction, date: "2024-06-11", change_summary: "Technical corrections to the final rule."}
+      - {label: EPA announcement of path forward, date: "2025-05-14", change_summary: "EPA announced it intended to keep the PFOA and PFOS standards, extend their compliance date and reconsider the other four. This was an announcement, not a rule."}
+      - {label: Proposed compliance extension for PFOA and PFOS (not final), date: "2026-05-20", change_summary: "Proposes a federal exemption under SDWA sections 1416(f) and 1450(a)(1) extending MCL compliance from 26 April 2029 to 26 April 2031 for systems that submit a request."}
+      - {label: Proposed rescission for four PFAS (not final), date: "2026-05-20", change_summary: "Proposes to rescind the regulatory determinations, health goals and MCLs for PFHxS, PFNA, HFPO-DA and the Hazard Index mixture, on the ground that determinations and regulations were issued simultaneously."}
+    details:
+      scope: "As codified when checked: individual MCLs for PFOA and PFOS of 0.0000040 mg/L (4.0 nanograms per litre, or parts per trillion), with health goals of zero; individual MCLs of 0.00001 mg/L (10 ng/L) for PFHxS, PFNA and HFPO-DA; and a unitless Hazard Index of 1 for mixtures of PFHxS, PFNA, HFPO-DA and PFBS. Compliance is judged on running annual averages at each sampling point. Deadlines in 40 CFR 141.900 - initial monitoring results reported by 26 April 2027, ongoing compliance monitoring and public reporting from that date, and MCL compliance by 26 April 2029. Treatment technologies named as best available are granular activated carbon, anion exchange, reverse osmosis and nanofiltration."
+      applicability: Community water systems and non-transient non-community water systems. The initial monitoring deadline of 26 April 2027 is not affected by either 2026 proposal as published, so systems should be completing or reporting initial monitoring now. Planning for treatment is harder while the rule is unsettled - a prudent approach is to plan against the PFOA and PFOS limits, which EPA has said it will keep, and to follow the rulemaking docket and the primacy agency for the rest. Some states have their own PFAS limits that apply regardless of the federal outcome. Verified on 2026-12-20 against the eCFR, both May 2026 Federal Register proposals and EPA's PFAS rule page.
+      relevant_controls: [water-quality-surveillance, public-notification-coordination, cyber-informed-capital-planning, supplier-risk-management, change-management]
+    sources: [fr-pfas-npdwr-2024, fr-pfas-extension-2026, fr-pfas-rescission-2026, epa-pfas-npdwr, ecfr, epa-pfas]
+    related: ["BELONGS_TO regulation:npdwr", "regulation:safe-drinking-water-act", "regulation:ucmr", "regulation:iija-water-provisions", "regulation:consumer-confidence-report-rule", "family:pfas", "chemical:pfoa", "chemical:pfos", "chemical:pfhxs", "chemical:genx-hfpo-da", "technology:pfas-treatment-technologies", "chemical:activated-carbon", "material:activated-carbon-supply", "course:lead-and-pfas"]
+    last_verified: 2026-12-20
+
+  - slug: surface-water-treatment-rules
+    name: Surface Water Treatment Rules (SWTR, IESWTR, LT1 and LT2)
+    category: Drinking water regulation
+    summary: A family of rules requiring systems that use surface water, or ground water directly influenced by it, to filter and disinfect so that disease-causing microbes such as Giardia, viruses and Cryptosporidium are removed or inactivated.
+    issuing_authority: U.S. Environmental Protection Agency
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "1989-06-29"
+    revision_date: "2006-01-05"
+    effective_date: null
+    legal_status: In force (40 CFR Part 141, Subparts H, P, T and W). No pending amendment was found in the Federal Register search of Part 141 actions on 2026-12-20.
+    official_url: "https://www.epa.gov/dwreginfo/surface-water-treatment-rules"
+    versions:
+      - {label: Surface Water Treatment Rule, date: "1989-06-29", change_summary: "Required filtration (unless strict avoidance criteria are met) and disinfection to control Giardia, viruses and Legionella."}
+      - {label: Interim Enhanced Surface Water Treatment Rule, date: "1998-12-16", change_summary: "Added Cryptosporidium control and tighter turbidity performance for larger systems, plus sanitary surveys."}
+      - {label: Long Term 1 Enhanced Surface Water Treatment Rule, date: "2002-01-14", change_summary: "Extended the enhanced requirements to smaller systems."}
+      - {label: Long Term 2 Enhanced Surface Water Treatment Rule, date: "2006-01-05", change_summary: "Required source water monitoring for Cryptosporidium and additional treatment for higher-risk sources, and addressed uncovered finished water reservoirs."}
+    details:
+      scope: These are treatment technique rules. Rather than testing treated water for every pathogen, they require a level of removal and inactivation, demonstrated through filter effluent turbidity limits, disinfectant contact (the "CT" concept of concentration multiplied by time), a disinfectant residual entering and within the distribution system, and source water monitoring that sorts systems into risk categories for Cryptosporidium. The Filter Backwash Recycling Rule is a companion rule on returning recycle streams within the plant.
+      applicability: Public water systems using surface water or ground water under the direct influence of surface water. Requirements depend on population served, whether the system filters and source water quality. The continuous turbidity and disinfectant measurements these rules depend on come from online analysers and control systems, which is why the integrity of that instrumentation is a compliance matter as well as a security one.
+      relevant_controls: [water-quality-surveillance, setpoint-and-interlock-protection, anomaly-and-process-alarm-correlation, manual-operation-capability, log-management, change-management]
+    sources: [epa-swtr, epa-dwreginfo, ecfr]
+    related: ["BELONGS_TO regulation:npdwr", "regulation:disinfection-byproducts-rules", "regulation:revised-total-coliform-rule", "safety:disinfection-and-ct", "safety:turbidity-and-filtration-performance", "safety:multiple-barrier-approach", "chemical:cryptosporidium", "chemical:giardia", "chemical:legionella", "facility:conventional-water-treatment-plant", "technology:online-water-quality-analyzers", "incident:milwaukee-cryptosporidium-1993", "course:drinking-water-treatment-basics"]
+    last_verified: 2026-12-20
+
+  - slug: revised-total-coliform-rule
+    name: Revised Total Coliform Rule (RTCR)
+    category: Drinking water regulation
+    summary: Uses routine testing for coliform bacteria in the distribution system as a warning sign that contamination could be getting in, and requires systems to find and fix the cause when tests are positive.
+    issuing_authority: U.S. Environmental Protection Agency
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2013-02-13"
+    revision_date: null
+    effective_date: "2016-04-01"
+    legal_status: In force (40 CFR Part 141, Subpart Y). Systems have had to comply since 1 April 2016, the date stated in 40 CFR 141.63 as checked on 2026-12-20.
+    official_url: "https://www.epa.gov/dwreginfo/revised-total-coliform-rule-and-total-coliform-rule"
+    versions:
+      - {label: Total Coliform Rule, date: "1989-06-29", change_summary: "Set a limit based on the share of monthly samples positive for total coliforms."}
+      - {label: Revised Total Coliform Rule, date: "2013-02-13", change_summary: "Replaced the total coliform limit with an E. coli maximum contaminant level and a find-and-fix treatment technique built around system assessments. Compliance from 1 April 2016."}
+    details:
+      scope: "Total coliforms are common bacteria that are mostly harmless but indicate a pathway for contamination; E. coli indicates faecal contamination and an acute health risk. Systems sample at sites and frequencies set out in a written sample siting plan that scales with population. Positive results lead to repeat samples and, when triggers are met, a Level 1 or more detailed Level 2 assessment to identify sanitary defects, followed by corrective action. An E. coli MCL violation requires prompt public notification."
+      applicability: All public water systems. Small systems on reduced monitoring must meet criteria to stay on it, and seasonal systems have start-up procedures. Results depend on careful sampling and certified laboratory work.
+      relevant_controls: [water-quality-surveillance, public-notification-coordination, incident-reporting, post-incident-review]
+    sources: [epa-rtcr, ecfr]
+    related: ["BELONGS_TO regulation:npdwr", "regulation:ground-water-rule", "regulation:surface-water-treatment-rules", "chemical:total-coliforms", "chemical:e-coli", "family:microbial-contaminants", "safety:distribution-system-integrity", "safety:cross-connection-control", "safety:sampling-and-laboratory-quality", "guidance:boil-water-and-public-notification", "incident:walkerton-2000", "course:distribution-systems"]
+    last_verified: 2026-12-20
+
+  - slug: disinfection-byproducts-rules
+    name: Stage 1 and Stage 2 Disinfectants and Disinfection Byproducts Rules
+    category: Drinking water regulation
+    summary: Limit the chemical byproducts that form when disinfectants react with natural organic matter in water, and cap disinfectant residuals, so that microbial protection is not bought at the cost of long-term chemical exposure.
+    issuing_authority: U.S. Environmental Protection Agency
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "1998-12-16"
+    revision_date: "2006-01-04"
+    effective_date: null
+    legal_status: In force (40 CFR Part 141, Subparts L, U and V). No pending amendment was found in the Federal Register search of Part 141 actions on 2026-12-20; EPA has been reviewing the microbial and disinfection byproduct rules, and the status of that review was not verified on 2026-12-20.
+    official_url: "https://www.epa.gov/dwreginfo/stage-1-and-stage-2-disinfectants-and-disinfection-byproducts-rules"
+    versions:
+      - {label: Stage 1 rule, date: "1998-12-16", change_summary: "Set limits for total trihalomethanes, five haloacetic acids, bromate and chlorite, maximum residual disinfectant levels, and a treatment technique for removing byproduct precursors."}
+      - {label: Stage 2 rule, date: "2006-01-04", change_summary: "Moved compliance to locational running annual averages at the distribution sites with the highest byproduct levels, and added operational evaluation levels."}
+    details:
+      scope: "MCLs in 40 CFR 141.64 as checked on 2026-12-20: total trihalomethanes 0.080 mg/L, haloacetic acids (five) 0.060 mg/L, bromate 0.010 mg/L and chlorite 1.0 mg/L. The rules also set maximum residual disinfectant levels for chlorine, chloramines and chlorine dioxide, and require enhanced coagulation or softening at some plants to remove organic precursors before disinfection."
+      applicability: Community and non-transient non-community systems that add a chemical disinfectant, with some provisions for transient systems using chlorine dioxide. Managing byproducts involves trade-offs with pathogen control, water age in the distribution system and the choice of secondary disinfectant, so operational changes need careful review rather than quick adjustment.
+      relevant_controls: [water-quality-surveillance, setpoint-and-interlock-protection, change-management, public-notification-coordination]
+    sources: [epa-dbpr, ecfr]
+    related: ["BELONGS_TO regulation:npdwr", "regulation:surface-water-treatment-rules", "family:disinfection-byproducts", "chemical:trihalomethanes", "chemical:haloacetic-acids", "chemical:bromate", "chemical:chlorite", "chemical:chloroform", "chemical:chloramine", "chemical:chlorine-dioxide", "safety:disinfection-and-ct", "safety:management-of-change", "technology:chemical-feed-control"]
+    last_verified: 2026-12-20
+
+  - slug: ground-water-rule
+    name: Ground Water Rule
+    category: Drinking water regulation
+    summary: Protects people served by ground water systems from faecal contamination by targeting the systems most at risk, using sanitary surveys, source water testing and corrective action.
+    issuing_authority: U.S. Environmental Protection Agency
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2006-11-08"
+    revision_date: null
+    effective_date: null
+    legal_status: In force (40 CFR Part 141, Subpart S). No pending amendment was found in the Federal Register search of Part 141 actions on 2026-12-20.
+    official_url: "https://www.epa.gov/dwreginfo/ground-water-rule"
+    versions:
+      - {label: Ground Water Rule, date: "2006-11-08", change_summary: "Established a risk-targeted approach for ground water systems built on sanitary surveys, triggered source water monitoring, corrective action and compliance monitoring of treatment."}
+    details:
+      scope: "Four main elements: periodic sanitary surveys by the state covering eight components of the system; source water monitoring for a faecal indicator when a distribution sample is total-coliform positive; corrective action for significant deficiencies or confirmed source contamination; and compliance monitoring for systems that rely on treatment to achieve virus inactivation."
+      applicability: Public water systems that use ground water, including systems that mix ground and surface water where the ground water is not treated with the surface water. The sanitary survey is the same inspection through which EPA attempted in 2023 to have states review cybersecurity; that interpretation was withdrawn (see the sanitary survey memorandum entry).
+      relevant_controls: [water-quality-surveillance, public-notification-coordination, physical-access-to-control-systems, post-incident-review]
+    sources: [epa-gwr, epa-dwreginfo]
+    related: ["BELONGS_TO regulation:npdwr", "regulation:revised-total-coliform-rule", "regulation:epa-cybersecurity-sanitary-survey-memo", "regulation:state-primacy", "material:groundwater", "facility:groundwater-well-field", "safety:source-water-protection", "chemical:e-coli", "family:microbial-contaminants", "incident:walkerton-2000", "category:rural-and-small-systems"]
+    last_verified: 2026-12-20
+
+  - slug: consumer-confidence-report-rule
+    name: Consumer Confidence Report Rule (including the 2024 revisions)
+    category: Drinking water regulation
+    summary: Requires every community water system to give its customers a yearly water quality report. Revisions finalised in 2024 make the reports clearer, improve access for people with limited English, and require larger systems to issue them twice a year, starting in 2027.
+    issuing_authority: U.S. Environmental Protection Agency
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "1998-08-19"
+    revision_date: "2024-05-24"
+    effective_date: null
+    legal_status: "In force (40 CFR Part 141, Subpart O). The 2024 revisions are codified; EPA states that the revised report requirements start in 2027. No later amendment was found in the Federal Register on 2026-12-20."
+    official_url: "https://www.epa.gov/ccr/consumer-confidence-report-rule-revisions"
+    versions:
+      - {label: Consumer Confidence Report Rule, date: "1998-08-19", change_summary: "Required community water systems to deliver an annual report on source water, detected contaminants, violations and health information."}
+      - {label: Proposed revisions, date: "2023", change_summary: "EPA announced proposed revisions on 28 March 2023, as directed by America's Water Infrastructure Act of 2018."}
+      - {label: Final Consumer Confidence Report Rule Revisions, date: "2024-05-24", change_summary: "Requires clearer and more accessible reports, translation support, more information on lead, encouragement of electronic delivery, twice-yearly delivery for larger systems and annual submission by states of compliance monitoring data to EPA. Announced by EPA on 15 May 2024."}
+    details:
+      scope: "Reports describe where the water comes from, which regulated contaminants were detected and at what levels compared with the standards, any violations, and plain-language health information. As codified when checked on 2026-12-20: systems distribute the report by 1 July each year; community water systems serving 10,000 or more people must distribute it twice per calendar year; and systems serving more than 100,000 people must develop and annually update a plan for assisting consumers with limited English proficiency, with the first plan provided to the state with the first report in 2027."
+      applicability: Community water systems only. Primacy agencies may adopt alternative form and content requirements that provide equivalent information. For utilities the report is also a routine public-trust document, so it helps to prepare it with the same care as incident communications and to keep the underlying data traceable to laboratory records.
+      relevant_controls: [public-notification-coordination, water-quality-surveillance, log-management, security-awareness-training]
+    sources: [epa-ccr-revisions, ecfr, epa-dwreginfo]
+    related: ["BELONGS_TO regulation:npdwr", "regulation:safe-drinking-water-act", "regulation:lead-and-copper-rule", "regulation:pfas-npdwr", "regulation:ucmr", "guidance:boil-water-and-public-notification", "guidance:emergency-communications", "category:customers-and-communities", "category:community-water-systems", "course:data-literacy-for-water", "technology:lims"]
+    last_verified: 2026-12-20
+
+  - slug: ucmr
+    name: Unregulated Contaminant Monitoring Rule (UCMR)
+    category: Drinking water regulation
+    summary: Every five years EPA selects contaminants that are not yet regulated and requires water systems to test for them, building the national occurrence data used to decide what to regulate next.
+    issuing_authority: U.S. Environmental Protection Agency
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "1999-09-17"
+    revision_date: "2021-12-27"
+    effective_date: null
+    legal_status: "In force (40 CFR 141.40). UCMR 5 (2022-2026) is the current cycle: sampling ran from 2023 to 2025 and EPA states it released the final dataset in August 2026. UCMR 6 was proposed on 1 July 2026 (comments closed 31 August 2026); EPA's page lists it as covering 2027-2031. No final UCMR 6 rule was found in the Federal Register on 2026-12-20."
+    official_url: "https://www.epa.gov/dwucmr"
+    versions:
+      - {label: UCMR 1 framework, date: "1999-09-17", change_summary: "Established the current program following the 1996 Safe Drinking Water Act amendments; earlier unregulated contaminant monitoring was run through the states."}
+      - {label: UCMR 5, date: "2021-12-27", change_summary: "Required monitoring for 29 PFAS and lithium, with sample collection between 2023 and 2025."}
+      - {label: UCMR 6 proposal (not final), date: "2026-07-01", change_summary: "Proposes monitoring for seven ultrashort organofluorine compounds (including certain PFAS), three pesticide metabolites, 13 semivolatile organic compounds and seven purgeable organic compounds."}
+    details:
+      scope: Monitoring only - the rule sets no health limit. EPA specifies the contaminants, analytical methods, approved laboratories, sampling schedule and reporting. Results are published through EPA's UCMR data finder and feed the Contaminant Candidate List and regulatory determination process, which is how PFAS moved from monitoring to regulation.
+      applicability: Under the UCMR 6 proposal, and subject to the availability of appropriations, all community and non-transient non-community systems serving 3,300 or more people and a representative sample of smaller systems would monitor. Systems that detect a UCMR contaminant must tell customers through the Consumer Confidence Report. A detection is not a violation, but utilities should be ready to explain what a result means.
+      relevant_controls: [water-quality-surveillance, public-notification-coordination, log-management]
+    sources: [epa-ucmr, epa-ucmr5, fr-ucmr6-proposal-2026, ecfr]
+    related: ["BELONGS_TO regulation:npdwr", "regulation:pfas-npdwr", "regulation:consumer-confidence-report-rule", "family:emerging-contaminants", "family:pfas", "safety:sampling-and-laboratory-quality", "facility:water-quality-laboratory", "technology:lims", "category:laboratories", "course:data-literacy-for-water"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ Wastewater and clean water
+  - slug: npdes-program
+    name: National Pollutant Discharge Elimination System (NPDES) Permit Program
+    category: Wastewater and clean water regulation
+    summary: The Clean Water Act permit program. Any facility that discharges pollutants from a pipe or other point source into surface water needs a permit that sets limits, monitoring and reporting.
+    issuing_authority: U.S. Environmental Protection Agency and authorised states, tribes and territories
+    jurisdiction: United States (federal, largely state-administered)
+    doc_type: program
+    publication_date: "1972"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force (Clean Water Act section 402; 40 CFR Parts 122-125). A proposed rule titled Updates to the National Pollutant Discharge Elimination System Definitions and Exclusions was published on 4 September 2026; its content and outcome were not reviewed for this entry, and no final rule was found on 2026-12-20."
+    official_url: "https://www.epa.gov/npdes"
+    versions:
+      - {label: Program created, date: "1972", change_summary: "Established by the Federal Water Pollution Control Act Amendments of 1972."}
+      - {label: Stormwater added, date: "1987", change_summary: "The Water Quality Act of 1987 brought municipal separate storm sewer systems and industrial stormwater into the permit program in phases."}
+      - {label: Proposed definitions and exclusions update (not final), date: "2026-09-04", change_summary: "Proposed rule affecting 40 CFR Part 122 published in the Federal Register. Listed for awareness only."}
+    details:
+      scope: Permits contain technology-based limits (for municipal plants, secondary treatment) and, where needed, tighter water-quality-based limits to protect the receiving water. They also contain monitoring and discharge monitoring report requirements, standard conditions on operation and maintenance, bypass and upset provisions, noncompliance reporting, and where relevant pretreatment, biosolids, combined sewer overflow and stormwater conditions. Permits are issued for fixed terms of up to five years and continue administratively if a timely renewal application is pending.
+      applicability: Publicly owned treatment works, municipal separate storm sewer systems, industrial dischargers and some drinking water plants. Most states are authorised to issue permits; EPA regions issue them elsewhere. Permit records are public through EPA and state data systems. Standard permit conditions require prompt reporting of noncompliance that may endanger health or the environment, which is the regulatory hook most relevant when a cyber or power event disrupts treatment.
+      relevant_controls: [incident-reporting, anomaly-and-process-alarm-correlation, manual-operation-capability, backup-and-restore, change-management, log-management]
+    sources: [epa-npdes, epa-cwa, federal-register]
+    related: ["BELONGS_TO regulation:clean-water-act", "regulation:secondary-treatment-regulation", "regulation:pretreatment-program", "regulation:biosolids-part-503", "regulation:cso-control-policy", "regulation:state-primacy", "facility:wastewater-treatment-plant", "facility:stormwater-system", "facility:water-resource-recovery-facility", "segment:wastewater", "segment:stormwater", "category:wastewater-utilities", "course:wastewater-treatment-basics"]
+    last_verified: 2026-12-20
+
+  - slug: secondary-treatment-regulation
+    name: Secondary Treatment Regulation (40 CFR Part 133)
+    category: Wastewater and clean water regulation
+    summary: Sets the minimum level of treatment every publicly owned wastewater treatment plant must achieve, expressed as limits on oxygen-demanding organic matter, suspended solids and pH.
+    issuing_authority: U.S. Environmental Protection Agency
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "1973"
+    revision_date: "1984-09-20"
+    effective_date: null
+    legal_status: In force. The numeric standards in 40 CFR 133.102 were confirmed in the eCFR (current to 2026-12-17) on 2026-12-20. No pending amendment to Part 133 was found in the Federal Register.
+    official_url: "https://www.epa.gov/npdes/secondary-treatment-standards"
+    versions:
+      - {label: Original regulation, date: "1973", change_summary: "Defined secondary treatment as required by the 1972 Clean Water Act."}
+      - {label: 1984 revision, date: "1984-09-20", change_summary: "Current form of section 133.102, including the option to use carbonaceous BOD and provisions for treatment equivalent to secondary treatment."}
+    details:
+      scope: "As codified in 40 CFR 133.102: for five-day biochemical oxygen demand (BOD5) and for suspended solids, a 30-day average not exceeding 30 mg/L, a 7-day average not exceeding 45 mg/L and a 30-day average removal of at least 85 percent; and effluent pH within 6.0 to 9.0, with limited exceptions. Where the permitting authority allows carbonaceous BOD5 to be used instead, the corresponding values are 25 mg/L and 40 mg/L. Special provisions exist for trickling filters and waste stabilisation ponds and for certain other circumstances."
+      applicability: Publicly owned treatment works. Secondary treatment is the floor; many permits add stricter water-quality-based limits for nutrients, ammonia, bacteria or toxics. The standards are applied through each plant's NPDES permit rather than directly.
+      relevant_controls: [anomaly-and-process-alarm-correlation, setpoint-and-interlock-protection, manual-operation-capability, change-management]
+    sources: [epa-secondary-treatment, ecfr]
+    related: ["BELONGS_TO regulation:clean-water-act", "regulation:npdes-program", "facility:wastewater-treatment-plant", "facility:water-resource-recovery-facility", "family:nutrients", "family:wastewater-process-chemicals", "course:wastewater-treatment-basics", "segment:wastewater"]
+    last_verified: 2026-12-20
+
+  - slug: biosolids-part-503
+    name: Standards for the Use or Disposal of Sewage Sludge (40 CFR Part 503)
+    category: Wastewater and clean water regulation
+    summary: The federal biosolids rule. It sets pollutant limits, pathogen and vector reduction requirements and management practices for sewage sludge that is applied to land, placed in a surface disposal site or incinerated.
+    issuing_authority: U.S. Environmental Protection Agency
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "1993-02-19"
+    revision_date: null
+    effective_date: null
+    legal_status: In force. No proposed or final amendment to Part 503 was found in the Federal Register search on 2026-12-20. EPA has been assessing PFAS in biosolids; the status of that work was not verified on 2026-12-20.
+    official_url: "https://www.epa.gov/biosolids/biosolids-laws-and-regulations"
+    versions:
+      - {label: Part 503 rule, date: "1993-02-19", change_summary: "Established national standards for land application, surface disposal and incineration of sewage sludge under Clean Water Act section 405."}
+    details:
+      scope: "Three use or disposal routes, each with its own subpart: land application, surface disposal and incineration. For land application the rule sets limits for specified metals, two classes of pathogen reduction (Class A and Class B, with site restrictions for Class B), vector attraction reduction options, agronomic rate and other management practices, and monitoring, recordkeeping and reporting frequencies that scale with the amount produced."
+      applicability: Treatment works that generate sewage sludge, and people who prepare, apply or dispose of it. The rule is largely self-implementing, and many states add their own requirements, some of which now address PFAS. Biosolids sent to a municipal solid waste landfill are regulated under separate landfill rules.
+      relevant_controls: [change-management, log-management, supplier-risk-management, water-quality-surveillance]
+    sources: [epa-biosolids, epa-biosolids-laws, ecfr]
+    related: ["BELONGS_TO regulation:clean-water-act", "regulation:npdes-program", "regulation:pretreatment-program", "facility:biosolids-processing-facility", "facility:water-resource-recovery-facility", "segment:biosolids-and-resource-recovery", "technology:resource-recovery-technologies", "family:metals-and-inorganics", "family:pfas", "safety:hydrogen-sulfide-and-biogas-safety"]
+    last_verified: 2026-12-20
+
+  - slug: pretreatment-program
+    name: National Pretreatment Program (40 CFR Part 403)
+    category: Wastewater and clean water regulation
+    summary: Controls what industries may send down the sewer. Wastewater utilities regulate their industrial users so that discharges do not damage the collection system, upset treatment, pass through untreated or contaminate biosolids.
+    issuing_authority: U.S. Environmental Protection Agency, approval authorities and local control authorities
+    jurisdiction: United States (federal, locally implemented)
+    doc_type: program
+    publication_date: "1978"
+    revision_date: "2005"
+    effective_date: null
+    legal_status: In force. No proposed or final amendment to Part 403 was found in the Federal Register search on 2026-12-20.
+    official_url: "https://www.epa.gov/npdes/national-pretreatment-program"
+    versions:
+      - {label: General Pretreatment Regulations, date: "1978", change_summary: "Established the framework of prohibitions, categorical standards and local programs."}
+      - {label: Pretreatment Streamlining Rule, date: "2005", change_summary: "Updated oversight and reporting requirements and added flexibility for control authorities."}
+    details:
+      scope: "Three layers of standards: general and specific prohibitions that apply to every non-domestic user (for example against discharges that cause fire or explosion hazards, corrosion, obstruction, interference or pass-through); categorical standards for particular industries; and local limits developed by each utility for its own plant. Utilities with approved programs issue permits or other control mechanisms to significant industrial users, inspect and sample them, and enforce."
+      applicability: Publicly owned treatment works above a design flow threshold, or that receive industrial wastewater that could cause problems, must run an approved program; industrial users must comply with the standards regardless. For utility staff the program is also an early-warning relationship - knowing who discharges what is the starting point when an unusual load reaches the plant.
+      relevant_controls: [supplier-risk-management, anomaly-and-process-alarm-correlation, incident-reporting, log-management]
+    sources: [epa-pretreatment, epa-npdes]
+    related: ["BELONGS_TO regulation:clean-water-act", "regulation:npdes-program", "regulation:biosolids-part-503", "facility:wastewater-collection-system", "facility:wastewater-treatment-plant", "safety:wastewater-worker-health", "family:metals-and-inorganics", "sector:chemical", "sector:critical-manufacturing", "course:collection-systems"]
+    last_verified: 2026-12-20
+
+  - slug: cso-control-policy
+    name: Combined Sewer Overflow (CSO) Control Policy
+    category: Wastewater and clean water regulation
+    summary: EPA's national framework for reducing overflows from combined sewers, which carry sewage and stormwater in one pipe and can spill untreated wastewater to rivers during heavy rain.
+    issuing_authority: U.S. Environmental Protection Agency
+    jurisdiction: United States (federal)
+    doc_type: guidance
+    publication_date: "1994-04-19"
+    revision_date: "2000"
+    effective_date: null
+    legal_status: In force. Issued as policy in 1994 and given statutory weight in 2000, when Congress added Clean Water Act section 402(q) requiring permits, orders and decrees for combined sewer overflows to conform to it.
+    official_url: "https://www.epa.gov/npdes/combined-sewer-overflows-csos"
+    versions:
+      - {label: CSO Control Policy, date: "1994-04-19", change_summary: "Set out the nine minimum controls and the long-term control plan approach."}
+      - {label: Wet Weather Water Quality Act, date: "2000", change_summary: "Required CSO permits and enforcement orders to conform to the 1994 policy."}
+    details:
+      scope: "Two tiers. All combined systems implement nine minimum controls, which are low-cost operational measures such as proper operation and maintenance, maximising storage in the collection system and flow to the plant, eliminating dry-weather overflows, public notification and monitoring. Communities then develop a long-term control plan, with public participation, that evaluates alternatives such as storage, sewer separation, treatment and green infrastructure against water quality standards and affordability."
+      applicability: Communities with combined sewer systems, which are concentrated in older cities. Requirements are applied through NPDES permits and, for many large cities, through consent decrees with multi-decade construction schedules. Sanitary sewer overflows from separate systems are a different issue and are generally prohibited discharges.
+      relevant_controls: [public-notification-coordination, anomaly-and-process-alarm-correlation, cyber-informed-capital-planning, manual-operation-capability]
+    sources: [epa-cso, epa-npdes]
+    related: ["BELONGS_TO regulation:clean-water-act", "regulation:npdes-program", "facility:combined-sewer-system", "facility:stormwater-system", "facility:wastewater-collection-system", "safety:sanitary-sewer-overflow-prevention", "guidance:flood-preparedness", "guidance:climate-adaptation", "segment:stormwater", "course:collection-systems"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ Chemical safety and emergency planning
+  - slug: epa-rmp-rule
+    name: EPA Risk Management Program Rule (40 CFR Part 68)
+    category: Chemical safety and emergency planning
+    summary: Requires facilities holding more than a threshold quantity of listed hazardous substances in a process to assess hazards, run an accident prevention program and file a Risk Management Plan. For water utilities it matters mainly where chlorine gas, sulfur dioxide or anhydrous ammonia is stored in bulk.
+    issuing_authority: U.S. Environmental Protection Agency
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "1996-06-20"
+    revision_date: "2024-03-11"
+    effective_date: "2024-05-10"
+    legal_status: "In force. The 2024 Safer Communities by Chemical Accident Prevention amendments remain the operative text. On 24 February 2026 EPA published a proposed rule (Common Sense Approach to Chemical Accident Prevention) that would revise many 2024 provisions; the comment period closed 11 May 2026 and no final rule was found in the Federal Register on 2026-12-20."
+    official_url: "https://www.epa.gov/rmp"
+    versions:
+      - {label: Original rule, date: "1996-06-20", change_summary: "Established 40 CFR Part 68 under Clean Air Act section 112(r)(7)."}
+      - {label: 2017 amendments, date: "2017-01-13", change_summary: "Added provisions on third-party audits, safer technology analysis, incident investigation and information availability; implementation was delayed."}
+      - {label: 2019 reconsideration rule, date: "2019-12-19", change_summary: "Rescinded or modified most of the 2017 prevention and public-information additions."}
+      - {label: 2024 Safer Communities by Chemical Accident Prevention rule, date: "2024-03-11", change_summary: "Restored and expanded prevention, emergency response, employee participation and information-availability provisions; effective 10 May 2024 with phased compliance dates. EPA denied a petition for reconsideration in December 2024."}
+      - {label: 2026 proposed rule (not final), date: "2026-02-24", change_summary: "Proposes changes to provisions on safer technology and alternatives analysis, information availability, third-party audits, employee participation, community notification, natural hazards and power loss, emergency response exercises and others. Proposal only; outcome not known."}
+    details:
+      scope: Stationary sources with more than a threshold quantity of a regulated substance in a process. Covered processes fall into three program levels with increasing requirements. Core elements are a hazard assessment including offsite consequence analysis, a prevention program, an emergency response program coordinated with local responders, and a Risk Management Plan resubmitted at least every five years.
+      applicability: Water and wastewater plants are covered when a listed substance is present above its threshold; historically this has meant plants using chlorine gas in ton containers or rail cars, and some using sulfur dioxide or anhydrous ammonia. Many utilities have moved to sodium hypochlorite or on-site generation partly to leave the program. Because amendments are pending, check EPA's RMP page and the current eCFR text before relying on any specific provision. Threshold quantities are not restated here; consult the list in 40 CFR 68.130. Verified on 2026-12-20 against EPA's RMP page and the Federal Register.
+      relevant_controls: [emergency-response-plan-integration, change-management, setpoint-and-interlock-protection, tabletop-exercises, public-notification-coordination, post-incident-review]
+    sources: [epa-rmp, fr-rmp-sccap-2024, fr-rmp-2026-proposal]
+    related: ["regulation:osha-psm-standard", "regulation:epcra", "chemical:chlorine", "chemical:sulfur-dioxide", "chemical:ammonia", "chemical:sodium-hypochlorite", "safety:chlorine-gas-safety", "safety:chemical-handling-and-storage", "safety:management-of-change", "guidance:chemical-delivery-security", "sector:chemical", "org:epa"]
+    last_verified: 2026-12-20
+
+  - slug: osha-psm-standard
+    name: OSHA Process Safety Management Standard (29 CFR 1910.119)
+    category: Chemical safety and emergency planning
+    summary: A worker-protection standard requiring a management system for processes that hold highly hazardous chemicals above set quantities. It parallels EPA's Risk Management Program and is relevant where utilities store chlorine or other listed chemicals in bulk.
+    issuing_authority: Occupational Safety and Health Administration
+    jurisdiction: United States (federal, with OSHA-approved State Plans)
+    doc_type: regulation
+    publication_date: "1992-02-24"
+    revision_date: null
+    effective_date: "1992-05-26"
+    legal_status: In force. No proposed or final amendment was found in the Federal Register search on 2026-12-20 (the only recent OSHA notice found concerned renewal of the paperwork approval). osha.gov regulation pages could not be fetched automatically, so the text was not re-read on that date.
+    official_url: "https://www.osha.gov/process-safety-management"
+    versions:
+      - {label: Final standard, date: "1992-02-24", change_summary: "Established 14 management-system elements for covered processes, following a series of major industrial accidents."}
+    details:
+      scope: "Fourteen elements: employee participation, process safety information, process hazard analysis, operating procedures, training, contractors, pre-startup safety review, mechanical integrity, hot work permits, management of change, incident investigation, emergency planning and response, compliance audits and trade secrets. Covered chemicals and their threshold quantities are listed in an appendix to the standard and are not restated here."
+      applicability: "Coverage of a water or wastewater utility depends on two things: whether a listed chemical is present above its threshold, and whether the employer is within OSHA's reach. Federal OSHA does not cover state and local government employees, so a municipal utility is subject to the standard only where an OSHA-approved State Plan extends coverage to public-sector workers; investor-owned utilities and private contract operators are covered directly. Even where it does not legally apply, the standard is the common reference for good practice in chlorine and other bulk chemical systems."
+      relevant_controls: [change-management, setpoint-and-interlock-protection, security-awareness-training, emergency-response-plan-integration, post-incident-review, secure-vendor-access]
+    sources: [osha-psm, ecfr]
+    related: ["regulation:epa-rmp-rule", "regulation:epcra", "chemical:chlorine", "chemical:ammonia", "safety:chlorine-gas-safety", "safety:management-of-change", "safety:lockout-tagout", "safety:chemical-handling-and-storage", "safety:confined-space-entry", "course:operator-safety", "category:private-and-investor-owned-utilities"]
+    last_verified: 2026-12-20
+
+  - slug: epcra
+    name: Emergency Planning and Community Right-to-Know Act (EPCRA)
+    category: Chemical safety and emergency planning
+    summary: Requires facilities to tell state and local emergency planners which hazardous chemicals they hold and to report certain releases, so that communities and responders can plan for chemical emergencies.
+    issuing_authority: U.S. Congress (administered by EPA with state and local emergency planning bodies)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1986-10-17"
+    revision_date: "2018-10-23"
+    effective_date: null
+    legal_status: In force. America's Water Infrastructure Act of 2018 amended it to give drinking water agencies and community water systems access to chemical inventory information and notice of releases that could affect source water.
+    official_url: "https://www.epa.gov/epcra"
+    versions:
+      - {label: EPCRA enacted, date: "1986-10-17", change_summary: "Enacted as Title III of the Superfund Amendments and Reauthorization Act, creating state emergency response commissions and local emergency planning committees."}
+      - {label: AWIA amendments, date: "2018-10-23", change_summary: "Required release notifications to reach state drinking water agencies and community water systems, and allowed community water systems to request chemical inventory data for facilities in their source water area."}
+    details:
+      scope: "Four main parts: emergency planning for facilities holding extremely hazardous substances above planning quantities; emergency notification of releases; hazardous chemical inventory reporting (commonly called Tier II) to state and local planners and fire departments; and the Toxics Release Inventory for certain industries."
+      applicability: "Water and wastewater utilities meet EPCRA from both sides. As chemical holders, most plants report treatment chemicals such as chlorine, sodium hypochlorite, acids and caustics on annual inventory forms and plan with their local emergency planning committee. As downstream users of a source water, they can use the 2018 provisions to learn what is stored upstream - the lesson of the 2014 Elk River spill. AWIA section 2013 separately asks systems to coordinate their risk assessments and emergency plans with local emergency planning committees."
+      relevant_controls: [emergency-response-plan-integration, public-notification-coordination, incident-reporting, mutual-aid-agreements, tabletop-exercises]
+    sources: [epa-epcra, epa-awia]
+    related: ["regulation:epa-rmp-rule", "regulation:osha-psm-standard", "regulation:awia-2018-section-2013", "incident:elk-river-chemical-spill-2014", "incident:east-palestine-derailment-2023", "safety:source-water-protection", "safety:chemical-handling-and-storage", "guidance:source-and-intake-protection", "guidance:emergency-response-plans", "sector:chemical", "sector:emergency-services"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ Security and resilience policy
+  - slug: ppd-21-nsm-22
+    name: Presidential Policy Directive 21 and National Security Memorandum 22 (Critical Infrastructure Security and Resilience)
+    category: Security and resilience policy
+    summary: The presidential policy documents that define the 16 critical infrastructure sectors and assign a federal lead agency to each. They name EPA as the Sector Risk Management Agency for Water and Wastewater Systems.
+    issuing_authority: Executive Office of the President
+    jurisdiction: United States (federal executive branch)
+    doc_type: guidance
+    publication_date: "2013-02-12"
+    revision_date: "2024-04-30"
+    effective_date: "2024-04-30"
+    legal_status: "NSM-22 (30 April 2024) replaced PPD-21. Executive Order 14239 (published 21 March 2025) listed NSM-22 among policies to be reviewed and recommended for modification. No revocation or replacement of NSM-22 was found in the Federal Register on 2026-12-20, and a CISA notice published 2 December 2026 still cites it; however, national security memoranda are not always published there, so its current status is not conclusively verified on 2026-12-20."
+    official_url: "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors"
+    versions:
+      - {label: PPD-21, date: "2013-02-12", change_summary: "Identified 16 critical infrastructure sectors and their sector-specific agencies, with EPA responsible for water and wastewater."}
+      - {label: NSM-22, date: "2024-04-30", change_summary: "Replaced PPD-21, kept the 16 sectors, used the statutory term Sector Risk Management Agency, made CISA the national coordinator and called for sector risk assessments and minimum security and resilience requirements."}
+      - {label: Executive Order 14239 review, date: "2025-03-21", change_summary: "Directed a review of critical infrastructure policies, naming NSM-22 among those to be reviewed and recommended for modification. The outcome of that review was not verified."}
+    details:
+      scope: Policy direction to federal departments and agencies. It sets roles (the national coordinator, Sector Risk Management Agencies, sector and government coordinating councils), the list of sectors, and expectations for risk assessment, information sharing and planning. It does not itself place legal duties on utilities.
+      applicability: Indirect for utilities, but it explains the structure they deal with - why EPA rather than another agency leads on water security, how the Water Sector Coordinating Council and Government Coordinating Council fit in, and why cross-sector dependencies on energy, chemicals, communications and transportation are assessed together. Because presidential policy can change with little notice, treat the description of NSM-22 here as the position found on the check date.
+      relevant_controls: [cybersecurity-governance, roles-and-responsibilities, threat-intelligence-sharing, risk-and-resilience-assessment, incident-reporting]
+    sources: [cisa-sectors, cisa-water-sector, fr-eo-14239, epa-water-sector-plan, federal-register]
+    related: ["regulation:circia", "regulation:cisa-cpgs", "regulation:nist-csf-2", "regulation:awia-2018-section-2013", "org:epa", "org:cisa", "org:wscc", "org:gcc-water", "sector:water-and-wastewater", "sector:energy", "sector:chemical", "course:cross-sector-dependencies", "course:water-sector-101"]
+    last_verified: 2026-12-20
+
+  - slug: circia
+    name: Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA)
+    category: Security and resilience law
+    summary: A law that will require covered critical infrastructure entities to report significant cyber incidents and ransom payments to CISA. The reporting duty starts only when CISA's implementing rule is final, and that rule was still at the proposal stage when checked.
+    issuing_authority: U.S. Congress (implemented by the Cybersecurity and Infrastructure Security Agency)
+    jurisdiction: United States (federal)
+    doc_type: proposed_rule
+    publication_date: "2022-03-15"
+    revision_date: "2024-04-04"
+    effective_date: null
+    legal_status: "Statute in force; mandatory reporting not yet in effect. CISA published a proposed rule on 4 April 2024 and in 2026 held additional town hall meetings on refining its scope and burden (notices of 13 February and 26 May 2026). No final rule was found in the Federal Register on 2026-12-20 and 6 CFR Part 226 had not been established."
+    official_url: "https://www.federalregister.gov/documents/2024/04/04/2024-06526/cyber-incident-reporting-for-critical-infrastructure-act-circia-reporting-requirements"
+    versions:
+      - {label: CIRCIA enacted, date: "2022-03-15", change_summary: "Directed CISA to issue regulations requiring covered entities to report covered cyber incidents within 72 hours and ransom payments within 24 hours."}
+      - {label: Notice of proposed rulemaking, date: "2024-04-04", change_summary: "Proposed who is a covered entity, what counts as a covered incident, report contents, and data preservation. The comment period was later extended."}
+      - {label: Town hall meetings, date: "2026-02-13", change_summary: "CISA announced town halls to give stakeholders a limited additional opportunity to comment on scope and burden; the schedule was revised by a notice of 26 May 2026, which set sessions for June 2026."}
+    details:
+      scope: "The statute sets the two reporting clocks - 72 hours after an entity reasonably believes a covered cyber incident has occurred and 24 hours after a ransom payment is made - and provides protections for reported information. The 2024 proposal described sector-based criteria under which water and wastewater systems above a size threshold would be covered; those criteria are proposals and may change, so they are not restated here as requirements."
+      applicability: Until a final rule takes effect, reporting cyber incidents to CISA is voluntary, and EPA, CISA and the FBI encourage it. Utilities can prepare now without waiting for the rule by deciding who is authorised to report, keeping contact details current, making sure logs and evidence are preserved during response, and aligning the incident response plan with state breach-notification duties, primacy agency expectations and any cyber insurance conditions. Verified on 2026-12-20 through the Federal Register; cisa.gov could not be fetched automatically.
+      relevant_controls: [incident-reporting, incident-response-plan, log-management, roles-and-responsibilities, threat-intelligence-sharing, tabletop-exercises]
+    sources: [fr-circia-nprm-2024, fr-circia-townhalls-2026, federal-register]
+    related: ["regulation:ppd-21-nsm-22", "regulation:cisa-cpgs", "control:incident-reporting", "control:incident-response-plan", "threat:ransomware", "threat:remote-access-compromise", "org:cisa", "org:waterisac", "incident:american-water-2024", "incident:arkansas-city-2024", "course:incident-response-for-utilities", "sector:water-and-wastewater"]
+    last_verified: 2026-12-20
+
+  - slug: epa-cybersecurity-sanitary-survey-memo
+    name: EPA Memorandum on Addressing Public Water System Cybersecurity in Sanitary Surveys (withdrawn)
+    category: Security and resilience policy
+    summary: A March 2023 EPA interpretive memorandum that would have required states to evaluate cybersecurity when they inspect public water systems. It was challenged in court and EPA withdrew it in October 2023, so it creates no obligations.
+    issuing_authority: U.S. Environmental Protection Agency
+    jurisdiction: United States (federal)
+    doc_type: guidance
+    publication_date: "2023-03-03"
+    revision_date: "2023-10-11"
+    effective_date: null
+    legal_status: "Withdrawn. EPA's page states that on 11 October 2023 it issued a memorandum withdrawing the 3 March 2023 interpretive memorandum, due to litigation. Confirmed on EPA's Cybersecurity in Sanitary Surveys page on 2026-12-20. No replacement mandatory federal cybersecurity requirement for public water systems was found in the Federal Register on that date."
+    official_url: "https://www.epa.gov/waterresilience/cybersecurity-sanitary-surveys"
+    versions:
+      - {label: Interpretive memorandum issued, date: "2023-03-03", change_summary: "Interpreted existing sanitary survey regulations as requiring states to review the cybersecurity of operational technology used by a public water system, through the survey or an alternate process."}
+      - {label: Court stay, date: "2023", change_summary: "Following a challenge by several states and water associations, the U.S. Court of Appeals for the Eighth Circuit stayed the memorandum while the case proceeded."}
+      - {label: Withdrawn, date: "2023-10-11", change_summary: "EPA withdrew the memorandum, stating that improving water sector cybersecurity remains a high priority and encouraging states to review cybersecurity voluntarily."}
+    details:
+      scope: The memorandum read the phrase covering equipment and operations in the sanitary survey rules to include the security of industrial control systems. It offered states several ways to do the evaluation, including self-assessment by the utility or third-party assessment, and came with an EPA checklist.
+      applicability: None as a requirement. It remains worth knowing for three reasons. It marks the limit, so far, of using existing drinking water rules to mandate cybersecurity. It explains why federal water cybersecurity today rests on AWIA risk assessments, voluntary guidance and free assessment services rather than on inspection. And the checklist approach it introduced lives on in EPA's voluntary cybersecurity assessment tools, which utilities can still use. Some states have adopted their own cybersecurity requirements for water systems; check with the primacy agency.
+      relevant_controls: [cybersecurity-governance, small-system-security-program, asset-inventory, default-password-elimination, multi-factor-authentication, internet-exposure-reduction, risk-and-resilience-assessment]
+    sources: [epa-cyber-sanitary-surveys, epa-water-cyber]
+    related: ["regulation:awia-2018-section-2013", "regulation:ground-water-rule", "regulation:state-primacy", "regulation:cisa-cpgs", "regulation:awwa-cybersecurity-guidance", "org:epa", "org:awwa", "org:nrwa", "org:asdwa", "course:cyber-hygiene-for-small-systems", "course:water-cyber-threat-landscape", "category:regulators-and-primacy-agencies"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ Funding
+  - slug: iija-water-provisions
+    name: Infrastructure Investment and Jobs Act (Bipartisan Infrastructure Law), water provisions
+    category: Infrastructure funding
+    summary: The 2021 infrastructure law, which EPA describes as the largest single federal investment in water. Most of its water money flows through the State Revolving Funds over fiscal years 2022 to 2026, with dedicated amounts for lead service line replacement and emerging contaminants such as PFAS.
+    issuing_authority: U.S. Congress (water funding administered mainly by EPA and the states)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2021-11-15"
+    revision_date: null
+    effective_date: "2021-11-15"
+    legal_status: "In force. Its supplemental water appropriations were provided for fiscal years 2022 through 2026, so fiscal year 2026 is the final year of new funding under the Act unless Congress acts further. Whether any extension or successor funding has been enacted was not verified on 2026-12-20. Figures below are from EPA's Water Infrastructure Investments page as read on that date."
+    official_url: "https://www.epa.gov/infrastructure/water-infrastructure-investments"
+    versions:
+      - {label: Signed into law, date: "2021-11-15", change_summary: "Public Law 117-58 provided supplemental appropriations to EPA water programs and reauthorised a number of drinking water and wastewater programs."}
+    details:
+      scope: "EPA states that the Act delivers more than $50 billion to EPA for drinking water, wastewater and stormwater infrastructure. Amounts listed by EPA: $11.7 billion to the Drinking Water State Revolving Fund; $15 billion to the Drinking Water SRF for lead service line replacement; $4 billion to the Drinking Water SRF for emerging contaminants; $5 billion in grants to address emerging contaminants in small or disadvantaged communities; $11.7 billion to the Clean Water State Revolving Fund; and $1 billion to the Clean Water SRF for emerging contaminants. EPA also lists $1.7 billion for geographic programs and $267 million for the National Estuary Program and related programs. These are national totals over the life of the Act, not annual figures."
+      applicability: Utilities do not apply to EPA for most of this money; they apply to their state SRF program, which ranks projects on an intended use plan. The Act required a large share of the supplemental funds to be given as grants or forgivable loans, largely to disadvantaged communities, which matters most to small systems. Build America, Buy America domestic-preference requirements attach to funded projects. SRF-eligible work can include cybersecurity and resilience improvements. With fiscal year 2026 the last year of supplemental funding, the practical questions now are whether state funds still hold uncommitted money and what follows.
+      relevant_controls: [cyber-informed-capital-planning, cybersecurity-governance, supplier-risk-management, small-system-security-program]
+    sources: [epa-iija-water, epa-srf, congress-gov]
+    related: ["regulation:srf-programs", "regulation:wifia", "regulation:lead-and-copper-rule", "regulation:pfas-npdwr", "regulation:safe-drinking-water-act", "regulation:clean-water-act", "guidance:financial-resilience", "guidance:asset-management", "category:financing-institutions", "category:rural-and-small-systems", "course:water-infrastructure-finance", "org:epa-office-of-water"]
+    last_verified: 2026-12-20
+
+  - slug: srf-programs
+    name: Clean Water and Drinking Water State Revolving Fund Programs
+    category: Infrastructure funding
+    summary: The main federal financing channel for water infrastructure. EPA gives annual grants to each state, the state adds a match, and the state fund makes low-interest loans to utilities; repayments are lent out again.
+    issuing_authority: U.S. Environmental Protection Agency and state SRF agencies
+    jurisdiction: United States (federal-state partnership)
+    doc_type: program
+    publication_date: "1987"
+    revision_date: "2021-11-15"
+    effective_date: null
+    legal_status: In operation. Funding depends on annual appropriations and, for fiscal years 2022-2026, on supplemental appropriations under the Infrastructure Investment and Jobs Act. Current-year appropriation levels were not verified on 2026-12-20.
+    official_url: "https://www.epa.gov/dwsrf"
+    versions:
+      - {label: Clean Water SRF created, date: "1987", change_summary: "The Water Quality Act of 1987 replaced the construction grants program with revolving loan funds for wastewater and water quality projects."}
+      - {label: Drinking Water SRF created, date: "1996", change_summary: "The 1996 Safe Drinking Water Act amendments created a parallel fund for public water systems, with set-asides for state programs and technical assistance."}
+      - {label: AWIA changes, date: "2018-10-23", change_summary: "America's Water Infrastructure Act adjusted Drinking Water SRF provisions, including on additional subsidy and loan terms."}
+      - {label: IIJA supplemental funding, date: "2021-11-15", change_summary: "Added general, lead service line and emerging contaminant funding through both SRFs for fiscal years 2022-2026."}
+    details:
+      scope: The Clean Water SRF finances wastewater treatment, collection systems, stormwater, nonpoint source, water reuse and energy and water efficiency projects. The Drinking Water SRF finances treatment, transmission and distribution, source, storage, consolidation and system creation, and lets states set aside a share for technical assistance, operator certification, capacity development and source water protection. States can offer extended terms, below-market rates and additional subsidy such as principal forgiveness.
+      applicability: Publicly owned wastewater systems, and both publicly and privately owned community water systems and non-profit non-community systems for the Drinking Water SRF; exact eligibility is set by each state. Projects must meet federal cross-cutting requirements. EPA's water cybersecurity pages list both SRFs as funding options for cybersecurity improvements, and security and resilience measures identified in an AWIA assessment can be built into project scopes.
+      relevant_controls: [cyber-informed-capital-planning, small-system-security-program, cybersecurity-governance, supplier-risk-management]
+    sources: [epa-srf, epa-cwsrf, epa-water-cyber]
+    related: ["regulation:iija-water-provisions", "regulation:wifia", "BELONGS_TO regulation:safe-drinking-water-act", "regulation:clean-water-act", "regulation:state-primacy", "guidance:financial-resilience", "guidance:asset-management", "guidance:small-system-resilience", "category:financing-institutions", "org:epa-office-of-water", "org:rcap", "course:water-infrastructure-finance"]
+    last_verified: 2026-12-20
+
+  - slug: wifia
+    name: Water Infrastructure Finance and Innovation Act (WIFIA) Program
+    category: Infrastructure funding
+    summary: A federal credit program run by EPA that offers long-term, low-cost loans for large water and wastewater projects, complementing the State Revolving Funds.
+    issuing_authority: U.S. Congress (administered by EPA)
+    jurisdiction: United States (federal)
+    doc_type: program
+    publication_date: "2014"
+    revision_date: null
+    effective_date: null
+    legal_status: In operation. EPA's WIFIA page on 2026-12-20 showed the program accepting letters of interest and announcing recent loan closings. Current appropriations and any statutory changes were not verified on that date.
+    official_url: "https://www.epa.gov/wifia"
+    versions:
+      - {label: WIFIA enacted, date: "2014", change_summary: "Established by the Water Resources Reform and Development Act of 2014 as a federal loan and loan guarantee program for water infrastructure."}
+      - {label: AWIA reauthorisation, date: "2018-10-23", change_summary: "America's Water Infrastructure Act reauthorised the program and allowed state SRF programs to borrow from it."}
+    details:
+      scope: Direct federal loans for eligible drinking water, wastewater, stormwater, reuse, desalination and related projects. Typical features are a long repayment period after substantial completion, an interest rate tied to U.S. Treasury rates, the ability to defer repayment during construction, and a cap on the share of project cost that WIFIA can finance, so that borrowers combine it with bonds, SRF loans or cash.
+      applicability: Aimed at larger projects, with a lower minimum project size for small communities. Borrowers can be public utilities, private entities, partnerships and state SRF programs. Projects must be creditworthy and meet federal requirements such as environmental review and domestic-preference rules. Borrowers apply by letter of interest and are invited to apply after EPA review.
+      relevant_controls: [cyber-informed-capital-planning, cybersecurity-governance, supplier-risk-management]
+    sources: [epa-wifia]
+    related: ["regulation:srf-programs", "regulation:iija-water-provisions", "guidance:financial-resilience", "guidance:asset-management", "category:financing-institutions", "category:engineering-and-construction", "segment:water-reuse", "segment:desalination", "course:water-infrastructure-finance", "org:epa-office-of-water"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ Cybersecurity frameworks and guidance
+  - slug: nist-csf-2
+    name: NIST Cybersecurity Framework 2.0
+    category: Cybersecurity frameworks and guidance
+    summary: A voluntary framework that organises cybersecurity outcomes under six functions - Govern, Identify, Protect, Detect, Respond and Recover. It gives utilities of any size a common language for assessing and improving their program.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (voluntary; used internationally)
+    doc_type: voluntary_standard
+    publication_date: "2014-02-12"
+    revision_date: "2024-02-26"
+    effective_date: null
+    legal_status: Voluntary. Version 2.0 (26 February 2024) is the current version; NIST's framework page on 2026-12-20 continued to present CSF 2.0 along with newer quick-start guides and community profiles.
+    official_url: "https://www.nist.gov/cyberframework"
+    versions:
+      - {label: Version 1.0, date: "2014-02-12", change_summary: "First framework for improving critical infrastructure cybersecurity, with five functions."}
+      - {label: Version 1.1, date: "2018-04-16", change_summary: "Added supply chain risk management and self-assessment guidance."}
+      - {label: Version 2.0, date: "2024-02-26", change_summary: "Added the Govern function, widened the audience from critical infrastructure to all organisations and expanded supply chain and implementation resources."}
+    details:
+      scope: "The framework has three parts: the Core (functions, categories and subcategories describing outcomes), Organisational Profiles (a current and a target state) and Tiers (how rigorous risk governance is). It describes what to achieve and leaves the how to other standards, which it maps to through informative references. This Atlas groups its security controls by the six CSF 2.0 functions."
+      applicability: Any utility. It is not a regulation and has no certification, but it is the reference used by the AWWA cybersecurity guidance, by CISA's Cybersecurity Performance Goals and by many state programs, insurers and auditors. A small system can start with a handful of outcomes under each function; a large one can build a full profile and track progress against it.
+      relevant_controls: [cybersecurity-governance, risk-register, asset-inventory, security-policy, supplier-risk-management, incident-response-plan, recovery-planning, roles-and-responsibilities]
+    sources: [nist-csf-2, nist-csf-2-document]
+    related: ["regulation:nist-sp-800-82", "regulation:cisa-cpgs", "regulation:awwa-cybersecurity-guidance", "regulation:isa-iec-62443", "regulation:waterisac-fundamentals", "control:cybersecurity-governance", "control:risk-register", "control:asset-inventory", "org:nist", "course:cyber-hygiene-for-small-systems", "course:ot-and-scada-for-water"]
+    last_verified: 2026-12-20
+
+  - slug: nist-sp-800-82
+    name: "NIST SP 800-82 Rev. 3: Guide to Operational Technology (OT) Security"
+    category: Cybersecurity frameworks and guidance
+    summary: NIST's guide to securing the control systems that run physical processes. It explains how operational technology differs from office IT and recommends architectures and safeguards that respect safety, reliability and availability.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (voluntary; used internationally)
+    doc_type: guidance
+    publication_date: "2011"
+    revision_date: "2023-09"
+    effective_date: null
+    legal_status: "Voluntary guidance. Revision 3 (September 2023) is the current final version. NIST's publication page carries a planning note dated 21 September 2026 pointing to an initial public draft of Revision 4, with comments due by 30 November 2026; Revision 4 was not final when checked on 2026-12-20."
+    official_url: "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+    versions:
+      - {label: Revision 2, date: "2015-06-03", change_summary: "Guide to Industrial Control Systems (ICS) Security, superseded by Revision 3."}
+      - {label: Revision 3, date: "2023-09", change_summary: "Retitled to cover operational technology broadly, aligned with the Cybersecurity Framework and SP 800-53 Rev. 5, and updated threats, architectures and the OT overlay of security controls."}
+      - {label: Revision 4 initial public draft (not final), date: "2026-09-21", change_summary: "Draft released for public comment, with comments due by 30 November 2026."}
+    details:
+      scope: An overview of OT systems and typical topologies (supervisory control and data acquisition, distributed control systems, programmable logic controllers), common threats and vulnerabilities, guidance on building an OT cybersecurity program and risk management process, defence-in-depth architecture including network segmentation and a demilitarised zone between business and control networks, and an overlay that tailors the SP 800-53 control catalogue to OT.
+      applicability: Useful to any utility with automated treatment or pumping, and to the integrators and consultants who design those systems. It is longer and more technical than the sector-specific guides, so smaller utilities often reach it through the AWWA guidance, WaterISAC fundamentals or CISA resources, which draw on it. Its central message for water is that security measures must never be allowed to compromise safe control of the process.
+      relevant_controls: [network-segmentation, it-ot-dmz, secure-remote-access, asset-inventory, ot-network-monitoring, patch-management, application-allowlisting, backup-and-restore, manual-operation-capability, network-architecture-documentation]
+    sources: [nist-sp-800-82r3]
+    related: ["regulation:nist-csf-2", "regulation:isa-iec-62443", "regulation:cisa-cpgs", "regulation:awwa-cybersecurity-guidance", "technology:scada", "technology:plc", "technology:dcs", "technology:industrial-firewalls-and-data-diodes", "technology:zero-trust-for-ot", "control:network-segmentation", "control:it-ot-dmz", "threat:legacy-and-unsupported-systems", "org:nist", "course:network-segmentation-and-remote-access"]
+    last_verified: 2026-12-20
+
+  - slug: cisa-cpgs
+    name: CISA Cross-Sector Cybersecurity Performance Goals (CPGs)
+    category: Cybersecurity frameworks and guidance
+    summary: A short, prioritised list of baseline cybersecurity practices for critical infrastructure, written for organisations with limited resources and covering both IT and operational technology.
+    issuing_authority: Cybersecurity and Infrastructure Security Agency
+    jurisdiction: United States (voluntary)
+    doc_type: guidance
+    publication_date: "2022-10"
+    revision_date: "2023-03"
+    effective_date: null
+    legal_status: "Voluntary. First published in October 2022 and reorganised in March 2023 (version 1.0.1) to align with the NIST Cybersecurity Framework functions. cisa.gov refuses automated requests, so the current version number and any later update could not be confirmed - version status not verified on 2026-12-20. Check CISA's CPG page for the current edition."
+    official_url: "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals"
+    versions:
+      - {label: Version 1.0, date: "2022-10", change_summary: "Initial release of the cross-sector goals, developed with NIST and industry input."}
+      - {label: Version 1.0.1, date: "2023-03", change_summary: "Reordered and renumbered the goals under the Cybersecurity Framework functions and adjusted some goals after feedback."}
+    details:
+      scope: Each goal names the outcome, the risk it addresses, the recommended action and how it maps to the NIST Cybersecurity Framework, with indicative cost, impact and complexity. Topics include account security (changing default passwords, multi-factor authentication, separating user and privileged accounts), device security and asset inventory, data security and logging, governance and training, vulnerability management including removing exploitable services from the internet, supply chain, and response and recovery including backups and incident reporting.
+      applicability: Any utility, and particularly small and medium systems that need a place to start. The goals are not requirements, but EPA's water cybersecurity checklist and free assessment services are built around this kind of baseline, and they are a reasonable benchmark for a board or council asking whether the basics are in place. They are a floor, not a complete program.
+      relevant_controls: [default-password-elimination, multi-factor-authentication, asset-inventory, internet-exposure-reduction, vulnerability-management, backup-and-restore, log-management, security-awareness-training, incident-response-plan, incident-reporting, network-segmentation, account-lifecycle-management]
+    sources: [cisa-cpg, cisa-water-cyber, epa-water-cyber]
+    related: ["regulation:nist-csf-2", "regulation:nist-sp-800-82", "regulation:waterisac-fundamentals", "regulation:awwa-cybersecurity-guidance", "regulation:ppd-21-nsm-22", "regulation:epa-cybersecurity-sanitary-survey-memo", "control:small-system-security-program", "control:default-password-elimination", "control:multi-factor-authentication", "threat:default-and-weak-credentials", "threat:internet-exposed-control-systems", "org:cisa", "incident:aliquippa-unitronics-2023", "course:cyber-hygiene-for-small-systems"]
+    last_verified: 2026-12-20
+
+  - slug: awwa-cybersecurity-guidance
+    name: AWWA Cybersecurity Guidance and Assessment Tool
+    category: Cybersecurity frameworks and guidance
+    summary: The water sector's own cybersecurity guide and self-assessment tool. A utility answers questions about how it uses technology and receives a prioritised list of recommended controls mapped to recognised frameworks.
+    issuing_authority: American Water Works Association
+    jurisdiction: United States (voluntary; sector-developed)
+    doc_type: guidance
+    publication_date: null
+    revision_date: null
+    effective_date: null
+    legal_status: Voluntary. Maintained and periodically updated by AWWA; the current edition and release date were not verified on 2026-12-20. AWWA presents the tool as a way to address the cybersecurity element of AWIA risk and resilience assessments and emergency response plans.
+    official_url: "https://www.awwa.org/resource/cybersecurity-guidance/"
+    versions:
+      - {label: Current edition, date: null, change_summary: "AWWA has revised the guidance and tool several times to follow changes in the NIST Cybersecurity Framework and in federal law. See AWWA's page for the edition in use."}
+    details:
+      scope: A guidance document describing recommended practices by category (such as governance, access control, network architecture, operations security, incident response and recovery) and an online assessment tool. The tool is use-case driven - the utility describes its control system, remote access, communications and business systems, and the tool returns the controls that matter for that configuration with a priority ranking. It also offers a small-systems pathway.
+      applicability: Drinking water and wastewater utilities of any size. AWWA makes the tool available online; check its page for current access terms. Output from the tool is a reasonable input to the cyber section of an AWIA risk and resilience assessment, to capital planning and to conversations with insurers. Like any self-assessment, its value depends on honest answers and follow-through.
+      relevant_controls: [cybersecurity-governance, risk-and-resilience-assessment, asset-inventory, network-segmentation, secure-remote-access, least-privilege, incident-response-plan, recovery-planning, small-system-security-program, crown-jewel-analysis]
+    sources: [awwa-cyber, awwa]
+    related: ["regulation:awia-2018-section-2013", "regulation:nist-csf-2", "regulation:cisa-cpgs", "regulation:awwa-j100", "regulation:awwa-g430", "regulation:waterisac-fundamentals", "regulation:epa-cybersecurity-sanitary-survey-memo", "control:risk-and-resilience-assessment", "control:small-system-security-program", "org:awwa", "course:awia-risk-and-resilience", "course:cyber-hygiene-for-small-systems"]
+    last_verified: 2026-12-20
+
+  - slug: waterisac-fundamentals
+    name: WaterISAC Cybersecurity Fundamentals for Water and Wastewater Utilities
+    category: Cybersecurity frameworks and guidance
+    summary: A practical best-practice guide from the sector's information sharing and analysis centre, organised as a short list of fundamentals that utilities can work through in order of need.
+    issuing_authority: WaterISAC (Water Information Sharing and Analysis Center)
+    jurisdiction: United States (voluntary; sector-developed)
+    doc_type: guidance
+    publication_date: null
+    revision_date: "2025-05"
+    effective_date: null
+    legal_status: "Voluntary. WaterISAC's page states that the fundamentals were updated in 2024 to a set of 12 and released as a single consolidated document in May 2025, replacing the earlier 15 Fundamentals guide. Confirmed on WaterISAC's page on 2026-12-20."
+    official_url: "https://www.waterisac.org/fundamentals"
+    versions:
+      - {label: 15 Cybersecurity Fundamentals, date: null, change_summary: "Earlier edition, now archived by WaterISAC."}
+      - {label: 12 Cybersecurity Fundamentals (2024 update), date: "2024", change_summary: "Fundamentals revised and released progressively during 2024."}
+      - {label: Consolidated document, date: "2025-05", change_summary: "All 12 fundamentals published as one document, with a separate small systems guidance compendium."}
+    details:
+      scope: Each fundamental explains why a practice matters for a utility and lists recommended actions and further resources. The topics are the familiar foundations - knowing your assets, assessing risk, reducing exposure of control systems, controlling access, protecting against and planning for incidents, managing vendors and supply chain, building a security culture and taking part in information sharing. The current edition includes guidance written specifically for small systems.
+      applicability: Any water or wastewater utility. It is intentionally less formal than a standard and reads as advice from peers. It pairs well with the AWWA tool - the tool identifies gaps and the fundamentals explain what to do about them. WaterISAC also distributes threat advisories to members, which is the information-sharing practice the guide itself recommends.
+      relevant_controls: [asset-inventory, risk-and-resilience-assessment, internet-exposure-reduction, network-segmentation, least-privilege, multi-factor-authentication, incident-response-plan, supplier-risk-management, security-awareness-training, threat-intelligence-sharing, vulnerability-management, backup-and-restore]
+    sources: [waterisac-fundamentals, waterisac]
+    related: ["regulation:awwa-cybersecurity-guidance", "regulation:cisa-cpgs", "regulation:nist-csf-2", "control:threat-intelligence-sharing", "control:security-awareness-training", "control:small-system-security-program", "org:waterisac", "category:information-sharing-organizations", "threat:ransomware", "threat:phishing-and-social-engineering", "incident:volt-typhoon-advisories", "course:water-cyber-threat-landscape"]
+    last_verified: 2026-12-20
+
+  - slug: isa-iec-62443
+    name: ISA/IEC 62443 Series (Security for Industrial Automation and Control Systems)
+    category: Voluntary standards
+    summary: The international family of standards for securing industrial control systems. It sets requirements for asset owners, system integrators and product suppliers, and introduces the widely used ideas of zones, conduits and security levels.
+    issuing_authority: International Society of Automation and International Electrotechnical Commission
+    jurisdiction: International (voluntary consensus standards)
+    doc_type: voluntary_standard
+    publication_date: null
+    revision_date: null
+    effective_date: null
+    legal_status: Voluntary. A multi-part series whose parts are published and revised individually; the current edition of each part was not verified on 2026-12-20. Summarised here, not reproduced.
+    official_url: "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+    versions:
+      - {label: Multi-part series, date: null, change_summary: "Parts are grouped into general concepts, policies and procedures for asset owners and service providers, system-level requirements, and component and product-development requirements. Check ISA or IEC for the current edition of each part."}
+    details:
+      scope: "The series divides responsibility among three roles. Asset owners (the utility) establish a security program and assess risk. Integrators and service providers design and maintain systems to meet it. Product suppliers build components using a secure development lifecycle. Its best-known concepts are dividing a system into zones of similar security need connected by controlled conduits, and expressing how much protection a zone needs as a target security level."
+      applicability: Most relevant to utilities that are procuring or upgrading control systems, and to their engineers and vendors. Referring to the series in a specification is a practical way to ask suppliers for secure-by-design products and to ask integrators for a segmented architecture, without the utility having to write technical requirements from scratch. Full adoption is demanding; many utilities use the concepts while following the lighter sector guides for day-to-day practice.
+      relevant_controls: [network-segmentation, it-ot-dmz, supplier-risk-management, secure-configuration, secure-vendor-access, least-privilege, patch-management, network-architecture-documentation, change-management]
+    sources: [isa-62443]
+    related: ["regulation:nist-sp-800-82", "regulation:nist-csf-2", "technology:scada", "technology:plc", "technology:safety-and-interlock-systems", "technology:industrial-protocols", "technology:industrial-firewalls-and-data-diodes", "control:network-segmentation", "control:supplier-risk-management", "threat:supply-chain-compromise", "category:equipment-and-technology-suppliers", "course:ot-and-scada-for-water"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ Voluntary sector standards
+  - slug: awwa-j100
+    name: ANSI/AWWA J100 Risk and Resilience Management of Water and Wastewater Systems
+    category: Voluntary standards
+    summary: A consensus standard that sets out a step-by-step method for assessing risk and resilience at a water or wastewater utility across malevolent acts, natural hazards and dependency failures.
+    issuing_authority: American Water Works Association (American National Standard)
+    jurisdiction: United States (voluntary consensus standard)
+    doc_type: voluntary_standard
+    publication_date: "2010"
+    revision_date: "2021"
+    effective_date: null
+    legal_status: Voluntary. The edition known to the authors is J100-21, which followed the original 2010 edition; whether a later edition has been issued was not verified on 2026-12-20. Summarised here, not reproduced.
+    official_url: "https://www.awwa.org/"
+    versions:
+      - {label: First edition, date: "2010", change_summary: "Established the risk analysis and management method for the water sector, building on the RAMCAP approach."}
+      - {label: J100-21, date: "2021", change_summary: "Revised edition issued after America's Water Infrastructure Act made risk and resilience assessments a recurring requirement."}
+    details:
+      scope: "A structured sequence: characterise the assets that matter to the mission; identify the threats and hazards that could affect them; estimate consequences, vulnerability and likelihood for each asset-threat pair; calculate risk and resilience; and evaluate options for reducing risk by comparing benefits and costs. The method covers physical and cyber threats, natural hazards, and loss of key suppliers, employees or utilities such as power."
+      applicability: Any water or wastewater utility. The law does not prescribe a method for AWIA assessments, and EPA's AWIA page has a section on third-party standards; J100 is the one most commonly used by larger systems, often through EPA's free Vulnerability Self-Assessment Tool. Smaller systems usually use EPA's simpler checklist. A J100 assessment produces a ranked list of risks that can feed directly into the capital plan and the emergency response plan.
+      relevant_controls: [risk-and-resilience-assessment, crown-jewel-analysis, risk-register, asset-inventory, cyber-informed-capital-planning, recovery-planning, emergency-response-plan-integration]
+    sources: [awwa-j100, epa-awia]
+    related: ["regulation:awia-2018-section-2013", "regulation:awwa-g430", "regulation:awwa-g440", "regulation:awwa-cybersecurity-guidance", "control:risk-and-resilience-assessment", "control:crown-jewel-analysis", "guidance:all-hazards-risk-assessment", "guidance:asset-management", "guidance:redundancy-and-interconnections", "org:awwa", "course:awia-risk-and-resilience"]
+    last_verified: 2026-12-20
+
+  - slug: awwa-g430
+    name: ANSI/AWWA G430 Security Practices for Operation and Management
+    category: Voluntary standards
+    summary: A management standard describing the elements of a protective security program for a water or wastewater utility, from leadership commitment through to access control and preparedness.
+    issuing_authority: American Water Works Association (American National Standard)
+    jurisdiction: United States (voluntary consensus standard)
+    doc_type: voluntary_standard
+    publication_date: null
+    revision_date: null
+    effective_date: null
+    legal_status: Voluntary. Part of AWWA's utility management (G-series) standards. The current edition and date were not verified on 2026-12-20. Summarised here, not reproduced.
+    official_url: "https://www.awwa.org/"
+    versions:
+      - {label: Current edition, date: null, change_summary: "Reviewed periodically under AWWA's standards process. Check AWWA for the edition in force."}
+    details:
+      scope: The standard sets minimum expectations for a security program rather than technical specifications. Its elements include an explicit commitment to security by leadership, a security culture, defined roles and employee expectations, an up-to-date assessment of vulnerabilities, dedicated resources, access control and intrusion detection, control of contamination and chemical risks, protection of information and continuity, design and construction practices, threat-level-based protocols, emergency response and recovery plans, and internal and external communications.
+      applicability: Any utility. It is written so that a general manager or board can use it as a checklist of whether a program exists and is being maintained, and it complements J100 (which analyses risk) and G440 (which covers emergency preparedness). It does not describe security designs for particular facilities, and this Atlas does not either.
+      relevant_controls: [cybersecurity-governance, security-policy, roles-and-responsibilities, physical-access-to-control-systems, security-awareness-training, risk-and-resilience-assessment, emergency-response-plan-integration]
+    sources: [awwa-g430, awwa]
+    related: ["regulation:awwa-j100", "regulation:awwa-g440", "regulation:awia-2018-section-2013", "regulation:bioterrorism-act-2002", "guidance:security-culture", "guidance:perimeter-and-access-control", "guidance:treatment-plant-security", "guidance:visitor-and-contractor-management", "control:security-policy", "threat:insider-threat", "org:awwa", "course:physical-security-for-water"]
+    last_verified: 2026-12-20
+
+  - slug: awwa-g440
+    name: ANSI/AWWA G440 Emergency Preparedness Practices
+    category: Voluntary standards
+    summary: A management standard describing what a water or wastewater utility's emergency preparedness program should contain, including hazard evaluation, response planning, communications, training and exercises.
+    issuing_authority: American Water Works Association (American National Standard)
+    jurisdiction: United States (voluntary consensus standard)
+    doc_type: voluntary_standard
+    publication_date: null
+    revision_date: null
+    effective_date: null
+    legal_status: Voluntary. Part of AWWA's utility management (G-series) standards. The current edition and date were not verified on 2026-12-20. Summarised here, not reproduced.
+    official_url: "https://www.awwa.org/"
+    versions:
+      - {label: Current edition, date: null, change_summary: "Reviewed periodically under AWWA's standards process. Check AWWA for the edition in force."}
+    details:
+      scope: The standard describes the components of an emergency preparedness program - identifying hazards and their likely effects, assessing what the utility would need to keep operating, mitigation, a written emergency response plan with defined roles consistent with the incident command system, internal and public communications, mutual aid arrangements, training, exercises and regular review. AWWA's related manual of practice on emergency planning gives more detailed how-to guidance.
+      applicability: Any utility. It gives structure to the emergency response plan that AWIA section 2013 requires of larger community water systems and is equally usable by wastewater utilities and small systems that fall outside that mandate. Plans are only as good as their last exercise, so the standard's emphasis on training and review is the part most often neglected.
+      relevant_controls: [emergency-response-plan-integration, incident-response-plan, tabletop-exercises, mutual-aid-agreements, public-notification-coordination, recovery-planning, post-incident-review, manual-operation-capability]
+    sources: [awwa-g440, awwa, epa-warn]
+    related: ["regulation:awwa-j100", "regulation:awwa-g430", "regulation:awia-2018-section-2013", "guidance:emergency-response-plans", "guidance:incident-command-system", "guidance:training-and-exercises", "guidance:mutual-aid-networks", "guidance:business-continuity", "control:tabletop-exercises", "org:awwa", "org:fema", "incident:texas-winter-storm-2021", "incident:hurricane-helene-asheville-2024", "course:emergency-preparedness-and-mutual-aid"]
+    last_verified: 2026-12-20
+
+  - slug: nsf-ansi-60-61
+    name: NSF/ANSI/CAN 60 and 61 (Drinking Water Treatment Chemicals and System Components - Health Effects)
+    category: Voluntary standards
+    summary: Two product standards that limit the contaminants a treatment chemical (Standard 60) or a material in contact with drinking water (Standard 61) may add to the water. Most states require certified products.
+    issuing_authority: NSF (American National Standards; also National Standards of Canada)
+    jurisdiction: United States and Canada (voluntary standards widely adopted by state and provincial regulation)
+    doc_type: voluntary_standard
+    publication_date: null
+    revision_date: null
+    effective_date: null
+    legal_status: Voluntary consensus standards, updated regularly. They are not federal regulations, but most state drinking water programs require products to be certified to them, which makes them mandatory in practice. Current edition years were not verified on 2026-12-20. Summarised here, not reproduced.
+    official_url: "https://www.nsf.org/knowledge-library/nsf-ansi-standard-61-drinking-water-system-components-health-effects"
+    versions:
+      - {label: Current editions, date: null, change_summary: "Both standards are maintained under continuous revision by a joint committee. Check NSF for the edition in force."}
+    details:
+      scope: Standard 60 covers chemicals added to water during treatment, such as coagulants, disinfectants, pH adjusters, corrosion inhibitors and fluoridation chemicals. It evaluates the product and its impurities at a maximum use level. Standard 61 covers materials and products that touch drinking water, such as pipes, fittings, coatings, gaskets, valves, meters, treatment media and faucets, by testing what leaches from them. Certification is performed by accredited third-party bodies and includes periodic audits and retesting.
+      applicability: Utilities, design engineers and purchasers. Specifying certified chemicals and components is a basic safeguard for water quality and a simple supply chain control - when a usual supplier cannot deliver, any substitute product should carry the same certification for the same use. Certification addresses health effects, not performance or durability, which are covered by other product standards.
+      relevant_controls: [supplier-risk-management, change-management, water-quality-surveillance]
+    sources: [nsf-ansi-60-61]
+    related: ["regulation:npdwr", "regulation:lead-and-copper-rule", "regulation:state-primacy", "regulation:ten-states-standards", "material:treatment-chemicals", "material:pipe-and-fittings", "material:membranes-and-filter-media", "safety:chemical-handling-and-storage", "guidance:supply-chain-resilience", "guidance:chemical-delivery-security", "category:chemical-suppliers", "org:nsf"]
+    last_verified: 2026-12-20
+
+  - slug: who-drinking-water-guidelines
+    name: WHO Guidelines for Drinking-water Quality
+    category: International guidance
+    summary: The World Health Organization's international reference for drinking water safety. It provides health-based guideline values and promotes water safety plans - managing risk from catchment to consumer rather than relying on end-product testing.
+    issuing_authority: World Health Organization
+    jurisdiction: International (advisory)
+    doc_type: guidance
+    publication_date: "2011"
+    revision_date: "2022"
+    effective_date: null
+    legal_status: Advisory. The current publication is the fourth edition incorporating the first and second addenda (2022), confirmed on WHO's publication page on 2026-12-20. The guidelines are not binding in the United States, where EPA's regulations apply.
+    official_url: "https://www.who.int/publications/i/item/9789240045064"
+    versions:
+      - {label: Fourth edition, date: "2011", change_summary: "Consolidated the framework for safe drinking water built on health-based targets, water safety plans and independent surveillance."}
+      - {label: Fourth edition incorporating the first and second addenda, date: "2022", change_summary: "Updated guidance for a number of chemicals and added explanation to support application of the framework."}
+    details:
+      scope: "A framework with three parts: health-based targets set by a national authority, water safety plans prepared by the supplier, and independent surveillance. Supporting chapters give guideline values and background for microbial, chemical and radiological hazards and discuss acceptability (taste, odour, appearance). Guideline values are a basis for national standards, to be adapted to local circumstances, not limits to be applied directly."
+      applicability: Useful to U.S. readers as context and as a method. Water safety plans are the international counterpart of the multiple-barrier approach and share its logic with risk and resilience assessment - identify what could go wrong at each step, put controls in place, monitor that the controls are working and plan for when they fail. Where a WHO guideline value and an EPA standard differ, the EPA or state standard is what applies to a U.S. public water system.
+      relevant_controls: [risk-and-resilience-assessment, water-quality-surveillance, change-management, post-incident-review]
+    sources: [who-gdwq-2022, who-drinking-water]
+    related: ["regulation:npdwr", "regulation:safe-drinking-water-act", "safety:water-safety-plans", "safety:multiple-barrier-approach", "safety:source-water-protection", "safety:legionella-and-premise-plumbing", "org:who", "org:iwa", "family:microbial-contaminants", "course:water-quality-and-public-health", "incident:walkerton-2000"]
+    last_verified: 2026-12-20
+
+  - slug: ten-states-standards
+    name: Ten States Standards (Recommended Standards for Water Works and for Wastewater Facilities)
+    category: Design standards
+    summary: Engineering design guides published by the Great Lakes - Upper Mississippi River Board of state and provincial public health and environmental managers. Many states use them when reviewing plans for water and wastewater facilities.
+    issuing_authority: Great Lakes - Upper Mississippi River Board of State and Provincial Public Health and Environmental Managers
+    jurisdiction: Member states and province of the Board; adopted or referenced by other states
+    doc_type: voluntary_standard
+    publication_date: null
+    revision_date: "2026"
+    effective_date: null
+    legal_status: "Recommended standards, binding only where a state adopts or references them. Current editions listed on the host page (Minnesota Department of Health) on 2026-12-20: Recommended Standards for Water Works, 2022 edition; Recommended Standards for Wastewater Facilities, 2026 edition, with the 2014 wastewater edition now listed as archived."
+    official_url: "https://www.health.state.mn.us/communities/environment/water/tenstates/standards.html"
+    versions:
+      - {label: Recommended Standards for Water Works (2022 edition), date: "2022", change_summary: "Current water works edition; the 2012 and 2007 editions are archived."}
+      - {label: Recommended Standards for Wastewater Facilities (2014 edition), date: "2014", change_summary: "Previous wastewater edition, now archived."}
+      - {label: Recommended Standards for Wastewater Facilities (2026 edition), date: "2026", change_summary: "Current wastewater edition as listed by the host page."}
+    details:
+      scope: The water works volume covers submission of plans, source development, treatment processes, chemical application, pumping, finished water storage and distribution, along with policy statements on newer technologies. The wastewater volume covers engineering reports, sewers, pumping stations, treatment processes, disinfection and sludge handling. Both set out what a reviewing authority generally expects in terms of capacity, redundancy, reliability and safe design, including provisions for standby power and for safe chemical handling.
+      applicability: Design engineers and state plan reviewers, and utility staff who need to understand why a design looks the way it does. Each state decides whether to adopt, adapt or merely consult the standards, so the state's own design criteria govern. Their redundancy and reliability expectations are a long-standing source of resilience in the sector, and plan review is a natural point at which to ask how a new facility's control system will be secured.
+      relevant_controls: [cyber-informed-capital-planning, manual-operation-capability, change-management, network-architecture-documentation, setpoint-and-interlock-protection]
+    sources: [glumrb-ten-states-standards]
+    related: ["regulation:state-primacy", "regulation:nsf-ansi-60-61", "regulation:npdwr", "regulation:npdes-program", "facility:conventional-water-treatment-plant", "facility:wastewater-treatment-plant", "facility:pumping-and-booster-station", "facility:lift-station", "guidance:redundancy-and-interconnections", "guidance:backup-power-resilience", "safety:chemical-handling-and-storage", "category:engineering-and-construction", "category:regulators-and-primacy-agencies"]
+    last_verified: 2026-12-20
+
+  - slug: state-primacy
+    name: State Primacy (SDWA) and Authorised State Programs (CWA)
+    category: State implementation
+    summary: The arrangement under which states, rather than EPA, run the drinking water and wastewater permit programs day to day. A state that adopts rules at least as strict as the federal ones and shows it can enforce them is given primary responsibility.
+    issuing_authority: U.S. Environmental Protection Agency and state, territorial and tribal agencies
+    jurisdiction: United States (federal-state)
+    doc_type: program
+    publication_date: "1974"
+    revision_date: null
+    effective_date: null
+    legal_status: In operation. Under the Safe Drinking Water Act (section 1413; 40 CFR Part 142) states obtain primacy for the public water system supervision program and must revise their programs to adopt each new federal rule; under the Clean Water Act (section 402(b); 40 CFR Part 123) states are authorised to issue NPDES permits. EPA continues to publish individual state program revision approvals in the Federal Register (examples seen for 2026). The list of states holding each authority was not re-verified on 2026-12-20; see EPA's pages.
+    official_url: "https://www.epa.gov/dwreginfo/primacy-enforcement-responsibility-public-water-systems"
+    versions:
+      - {label: SDWA primacy, date: "1974", change_summary: "The Safe Drinking Water Act allowed states to take primary enforcement responsibility for public water systems."}
+      - {label: CWA state authorisation, date: "1972", change_summary: "The Clean Water Act allowed EPA to authorise states to run the NPDES permit program, with later additions for pretreatment, federal facilities, general permits and biosolids."}
+    details:
+      scope: A primacy agency adopts regulations, reviews plans, conducts sanitary surveys, certifies laboratories and operators, tracks monitoring results, issues violations and takes enforcement action, and reports data to EPA. An authorised NPDES state writes and enforces discharge permits. EPA keeps oversight, provides grant funding, can enforce directly, and implements the programs itself where no state or tribe is authorised, including on most tribal lands.
+      applicability: For a utility, the state agency is the regulator it actually deals with, and the state rule is the one that applies. States may be stricter than EPA and often are - examples include state PFAS limits, state design criteria, operator certification rules and, in some states, cybersecurity requirements for water systems. When a federal rule changes, states are given time to adopt it, with extensions available, so there can be a period when federal and state texts differ; ask the state which governs. This is also why national statistics in this Atlas are reported no finer than state level.
+      relevant_controls: [cybersecurity-governance, roles-and-responsibilities, incident-reporting, public-notification-coordination, water-quality-surveillance]
+    sources: [epa-pws-primacy, epa-npdes-state-authority, epa-sdwa, federal-register]
+    related: ["BELONGS_TO regulation:safe-drinking-water-act", "regulation:clean-water-act", "regulation:npdes-program", "regulation:npdwr", "regulation:ten-states-standards", "regulation:srf-programs", "regulation:epa-cybersecurity-sanitary-survey-memo", "category:regulators-and-primacy-agencies", "category:tribal-systems", "org:asdwa", "org:epa-office-of-water", "safety:operator-certification", "course:regulations-sdwa-and-cwa"]
+    last_verified: 2026-12-20

@@ -1,0 +1,1536 @@
+table: technologies
+items:
+  - slug: scada
+    name: Supervisory control and data acquisition (SCADA)
+    category: Control systems
+    summary: SCADA is the system that lets a small team watch and control a utility spread over a wide area, including treatment plants, wells, pump stations, tanks and lift stations, from one or a few control rooms. It gathers readings from remote sites, shows them to operators and passes commands back.
+    details:
+      layer: ot
+      what_it_does: Collects measurements such as level, flow, pressure and chlorine residual from controllers at each site over telemetry links, displays and alarms them centrally, records history and lets authorised operators start and stop equipment or change setpoints.
+      why_it_matters: Water and wastewater systems are geographically dispersed and many sites are unstaffed. SCADA is what makes continuous operation with a small workforce possible, and losing it means sending people to sites and operating by hand.
+      role_in_manufacturing: The supervisory layer of almost every utility. It coordinates pumping and storage across the distribution system, supervises treatment processes and collection system lift stations, and feeds data to historians, reports and planning tools.
+      related_systems:
+        - Programmable logic controllers and remote terminal units at each site
+        - Human-machine interfaces used by operators
+        - Telemetry networks that carry the data
+        - Historians, reporting tools and computerised maintenance systems that use SCADA data
+      safety_considerations: SCADA should supervise, while local controllers, hard-wired interlocks and physical limits keep each site safe on their own. Sites need defined behaviour for loss of communication, and operators need the procedures and skills to run without the central system.
+      defensive_practices:
+        - Keep an inventory of SCADA servers, workstations, controllers and communication paths
+        - Separate the SCADA network from the business network through a demilitarised zone
+        - Remove direct internet exposure and secure all remote access with multifactor authentication
+        - Use individual operator accounts with role-based permissions
+        - Keep offline, tested backups of SCADA configuration, HMI projects and controller logic
+        - Practise manual operation
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security
+        - AWWA Cybersecurity Guidance and Assessment Tool
+        - EPA Cybersecurity for the Water Sector resources
+        - ISA/IEC 62443 series
+    sources: [nist-sp-800-82r3, awwa-cyber, epa-water-cyber, isa-62443]
+    related:
+      - technology:plc
+      - technology:rtu
+      - technology:hmi
+      - technology:telemetry-networks
+      - technology:historian
+      - facility:utility-control-center
+      - course:ot-and-scada-for-water
+      - threat:remote-access-compromise
+      - "PROTECTED_BY control:network-segmentation"
+      - "PROTECTED_BY control:it-ot-dmz"
+      - "PROTECTED_BY control:asset-inventory"
+      - "PROTECTED_BY control:manual-operation-capability"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+      - "GUIDED_BY regulation:awwa-cybersecurity-guidance"
+    last_verified: 2026-12-20
+
+  - slug: plc
+    name: Programmable logic controller (PLC)
+    category: Control systems
+    summary: A PLC is a rugged industrial computer that runs the control logic for a piece of the process, such as a filter, a chemical feed system or a pump station. It reads sensors, decides what to do according to its program and operates pumps, valves and other equipment.
+    details:
+      layer: ot
+      what_it_does: Executes a stored program in a continuous cycle, reading inputs from instruments and switches, applying logic, timing and control calculations, and setting outputs to motors, valves and feed equipment. It exchanges data with operator screens and SCADA.
+      why_it_matters: The PLC is where control actually happens. Whatever an operator or a central system requests, the PLC's program and its built-in limits determine what the equipment does.
+      role_in_manufacturing: Automates unit processes in treatment plants (filtration and backwash sequences, chemical dosing, disinfection, aeration, solids handling) and runs standalone sites such as booster stations, wells and lift stations.
+      related_systems:
+        - Field instruments, motor starters and variable frequency drives
+        - Human-machine interfaces and SCADA servers
+        - Engineering workstations used to program and maintain the controller
+        - Hard-wired interlocks that back up the program
+      safety_considerations: Program changes can alter how a process behaves in ways that are not obvious, so they belong under management of change with testing. Critical protective actions should also exist as hard-wired or independent functions and not only as lines of PLC code.
+      defensive_practices:
+        - Never connect a PLC directly to the internet
+        - Change default passwords and use the controller's access protection features
+        - Use the physical mode or key switch, where fitted, to prevent remote program changes during normal running
+        - Keep verified offline copies of each program and compare them with what is running
+        - Restrict which workstations can communicate with controllers
+        - Track firmware versions and supplier advisories
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - CISA Industrial Control Systems advisories and water sector resources
+        - IEC 61131 series on programmable controllers
+    sources: [nist-sp-800-82r3, isa-62443, cisa-ics, cisa-water-cyber]
+    related:
+      - technology:scada
+      - technology:hmi
+      - technology:rtu
+      - technology:engineering-workstation
+      - technology:industrial-protocols
+      - technology:chemical-feed-control
+      - incident:aliquippa-unitronics-2023
+      - threat:internet-exposed-control-systems
+      - threat:default-and-weak-credentials
+      - "PROTECTED_BY control:internet-exposure-reduction"
+      - "PROTECTED_BY control:default-password-elimination"
+      - "PROTECTED_BY control:setpoint-and-interlock-protection"
+      - "PROTECTED_BY control:change-management"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-20
+
+  - slug: rtu
+    name: Remote terminal unit (RTU)
+    category: Control systems
+    summary: An RTU is a controller designed for remote, often unstaffed sites such as tanks, wells and lift stations. It gathers local signals, performs simple control and reports to the central SCADA system over long-distance communication links.
+    details:
+      layer: ot
+      what_it_does: Reads local instruments and equipment status, stores data when communication is interrupted, runs local control such as starting a pump on level, and exchanges data and commands with SCADA using telemetry protocols suited to slow or intermittent links.
+      why_it_matters: Much of a utility's infrastructure lies outside the treatment plant fence. RTUs give visibility of those sites and keep them operating locally when the link to the control room is lost.
+      role_in_manufacturing: Monitors and controls distribution storage, booster stations, pressure zones, well fields, lift stations and remote monitoring points. In modern equipment the distinction between an RTU and a PLC has largely blurred.
+      related_systems:
+        - Telemetry networks (licensed and unlicensed radio, cellular, fibre, leased lines)
+        - SCADA master stations
+        - Local instruments, pump controls and intrusion switches
+        - Site power supplies and batteries
+      safety_considerations: Each remote site needs sensible stand-alone behaviour, including local high and low level protection that does not depend on the telemetry link. Site enclosures also need physical protection, because access to the cabinet is access to the controller.
+      defensive_practices:
+        - Keep RTUs off the public internet and use private network options for cellular links
+        - Change default credentials and disable unused ports and services
+        - Use authenticated or encrypted telemetry where the equipment supports it
+        - Lock and alarm enclosures at remote sites
+        - Alarm on communication loss and on configuration changes
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - AWWA Cybersecurity Guidance and Assessment Tool
+        - ISA/IEC 62443 series
+    sources: [nist-sp-800-82r3, awwa-cyber, isa-62443]
+    related:
+      - technology:scada
+      - technology:plc
+      - technology:telemetry-networks
+      - technology:industrial-protocols
+      - facility:lift-station
+      - facility:pumping-and-booster-station
+      - facility:treated-water-storage
+      - guidance:remote-site-security
+      - threat:denial-of-service
+      - "PROTECTED_BY control:internet-exposure-reduction"
+      - "PROTECTED_BY control:physical-access-to-control-systems"
+      - "PROTECTED_BY control:data-encryption-in-transit"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-20
+
+  - slug: hmi
+    name: Human-machine interface (HMI)
+    category: Control systems
+    summary: An HMI is the screen through which operators see the process and act on it. It may be a panel on a cabinet door, a workstation in a control room or a web page, and it shows graphics, trends and alarms and accepts commands and setpoint changes.
+    details:
+      layer: ot
+      what_it_does: Presents live process values, equipment status, alarms and trends in graphical form and passes operator commands to controllers. Larger systems run the HMI as client software connected to SCADA servers.
+      why_it_matters: The HMI is the operator's window on the plant. Whoever can use it can usually change how the process runs, so it is both the most important operating tool and one of the most sensitive points of access.
+      role_in_manufacturing: Used in plant control rooms, at local panels beside equipment and on tablets or remote sessions used by on-call staff, for everything from starting pumps to adjusting chemical dose setpoints and acknowledging alarms.
+      related_systems:
+        - PLCs and RTUs that the HMI reads from and writes to
+        - SCADA servers and alarm systems
+        - Remote access tools that carry HMI sessions off site
+        - Operating systems and workstations that host HMI software
+      safety_considerations: Good alarm design and clear graphics help operators notice abnormal conditions quickly. Setpoint entry should be bounded by engineering limits, and important limits should be enforced in the controller, not only on the screen.
+      defensive_practices:
+        - Give each operator an individual login with only the permissions the role needs
+        - Do not use HMI workstations for email or web browsing
+        - Avoid exposing HMIs to the internet and protect any remote HMI session with multifactor authentication
+        - Apply engineering limits to setpoints and log every change
+        - Harden the workstation, remove unneeded software and control USB ports
+        - Lock screens in unattended locations
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA-101 on human-machine interfaces for process automation and ISA-18.2 on alarm management
+        - CISA and EPA water sector cybersecurity resources
+    sources: [nist-sp-800-82r3, cisa-water-cyber, epa-water-cyber]
+    related:
+      - technology:scada
+      - technology:plc
+      - technology:remote-access-technologies
+      - technology:engineering-workstation
+      - incident:oldsmar-2021
+      - threat:remote-access-compromise
+      - threat:process-manipulation
+      - "PROTECTED_BY control:least-privilege"
+      - "PROTECTED_BY control:secure-remote-access"
+      - "PROTECTED_BY control:setpoint-and-interlock-protection"
+      - "PROTECTED_BY control:secure-configuration"
+      - "PROTECTED_BY control:removable-media-control"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-20
+
+  - slug: dcs
+    name: Distributed control system (DCS)
+    category: Control systems
+    summary: A distributed control system is an integrated control platform in which controllers, operator stations and engineering tools come from one supplier and are designed to work as a whole. In the water sector it is found mainly at large treatment plants, while most utilities use PLC-based SCADA instead.
+    details:
+      layer: ot
+      what_it_does: Runs continuous control of many process loops across a large plant using redundant controllers and networks, with a common database, operator interface, alarm system and engineering environment.
+      why_it_matters: Large plants have thousands of signals and closely coupled processes. An integrated platform offers consistency and built-in redundancy, at the price of dependence on one supplier and long, costly upgrade cycles.
+      role_in_manufacturing: Controls large drinking water and wastewater treatment plants, including aeration, solids processing and energy recovery systems, often alongside PLC packages supplied with individual equipment and a wide-area SCADA system for remote sites.
+      related_systems:
+        - Packaged PLC systems supplied with equipment such as blowers, centrifuges and ultraviolet reactors
+        - Wide-area SCADA for sites outside the plant
+        - Historians and plant information systems
+        - Safety and interlock systems
+      safety_considerations: Because so much of the plant depends on one platform, redundancy, tested failover and controlled upgrades are essential. Changes are made under management of change and protective functions are kept independent of normal control.
+      defensive_practices:
+        - Follow the supplier's security reference architecture and hardening guidance
+        - Separate the DCS from business networks and limit connections to packaged systems
+        - Control engineering access and log configuration changes
+        - Plan platform upgrades before components pass out of support
+        - Keep tested backups of the whole system configuration
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - AWWA Cybersecurity Guidance and Assessment Tool
+    sources: [nist-sp-800-82r3, isa-62443, awwa-cyber]
+    related:
+      - technology:scada
+      - technology:plc
+      - technology:hmi
+      - technology:historian
+      - technology:safety-and-interlock-systems
+      - facility:wastewater-treatment-plant
+      - facility:conventional-water-treatment-plant
+      - threat:legacy-and-unsupported-systems
+      - "PROTECTED_BY control:network-segmentation"
+      - "PROTECTED_BY control:change-management"
+      - "PROTECTED_BY control:backup-and-restore"
+      - "PROTECTED_BY control:cyber-informed-capital-planning"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-20
+
+  - slug: historian
+    name: Process data historian
+    category: Operations software
+    summary: A historian is a database built to store large volumes of time-stamped process data, such as flows, levels, pressures and water quality readings, for months or years. It is the utility's operational memory.
+    details:
+      layer: ot
+      what_it_does: Collects values from SCADA and control systems at regular intervals or on change, compresses and stores them, and serves them to trend displays, reports, dashboards and analysis tools.
+      why_it_matters: Trends reveal slow changes that alarms miss, and historical records support compliance reporting, troubleshooting, energy management and planning. After an incident the historian is often the main evidence of what the process did.
+      role_in_manufacturing: Supplies data for regulatory and operating reports, process optimisation, asset management, hydraulic model calibration and incident reconstruction. It is commonly the main bridge through which business users see operational data.
+      related_systems:
+        - SCADA and DCS data sources
+        - Reporting and compliance tools
+        - Laboratory information management systems
+        - Analytics, digital twin and machine learning applications
+      safety_considerations: Decisions based on historical data are only as good as the data. Instrument calibration, time synchronisation and protection against unauthorised edits all matter.
+      defensive_practices:
+        - Place a replica historian in a demilitarised zone so business users never connect directly to the control network
+        - Make data flow one way, out of the control system, wherever possible
+        - Restrict write and administrative access
+        - Back up historian data and configuration to a separated location
+        - Keep the historian platform patched, since it is a frequent IT/OT crossing point
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series (zones and conduits)
+        - AWWA Cybersecurity Guidance and Assessment Tool
+    sources: [nist-sp-800-82r3, isa-62443, awwa-cyber]
+    related:
+      - technology:scada
+      - technology:lims
+      - technology:industrial-firewalls-and-data-diodes
+      - technology:digital-twins
+      - technology:ai-and-machine-learning
+      - course:data-literacy-for-water
+      - threat:data-integrity-and-telemetry-tampering
+      - "PROTECTED_BY control:it-ot-dmz"
+      - "PROTECTED_BY control:backup-and-restore"
+      - "PROTECTED_BY control:least-privilege"
+      - "PROTECTED_BY control:log-management"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-20
+
+  - slug: telemetry-networks
+    name: Telemetry networks
+    category: Networks and connectivity
+    summary: Telemetry networks are the communication links that connect remote sites to the control room. Utilities use a mix of licensed and unlicensed radio, cellular service, fibre, leased lines, microwave and occasionally satellite, chosen by terrain, distance, cost and reliability.
+    details:
+      layer: ot
+      what_it_does: Carries measurements and status from remote controllers to SCADA and commands in the other direction, often over long distances and with limited bandwidth.
+      why_it_matters: Without telemetry the control room is blind to the distribution and collection systems. Communication failures are among the most frequent operational problems in SCADA, and the links often cross space the utility does not control.
+      role_in_manufacturing: Links tanks, booster stations, wells, lift stations, pressure monitoring points and interconnections to central operations, enabling coordinated control such as filling a tank from a pump station some distance away.
+      related_systems:
+        - RTUs and PLCs at each site
+        - SCADA master stations and communication servers
+        - Carrier networks and utility-owned radio towers
+        - Site power and battery systems
+      safety_considerations: Sites should move to a safe, predictable local mode when communication is lost, and operators should be alerted to stale data. Critical sites warrant a second communication path.
+      defensive_practices:
+        - Document every link, its technology and its owner
+        - Use private network services for cellular connections and avoid public addresses
+        - Enable authentication and encryption features on radios and gateways and change default keys and passwords
+        - Keep telemetry separate from business and public networks
+        - Monitor link health and alarm on communication failure
+        - Physically protect antennas, cabinets and communication huts
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - AWWA Cybersecurity Guidance and Assessment Tool
+        - WaterISAC Cybersecurity Fundamentals for Water and Wastewater Utilities
+    sources: [nist-sp-800-82r3, awwa-cyber, waterisac]
+    related:
+      - technology:rtu
+      - technology:scada
+      - technology:industrial-protocols
+      - technology:smart-water-networks
+      - sector:communications
+      - guidance:remote-site-security
+      - threat:denial-of-service
+      - threat:data-integrity-and-telemetry-tampering
+      - threat:cloud-and-telemetry-misconfiguration
+      - "PROTECTED_BY control:data-encryption-in-transit"
+      - "PROTECTED_BY control:network-architecture-documentation"
+      - "PROTECTED_BY control:ot-network-monitoring"
+      - "PROTECTED_BY control:internet-exposure-reduction"
+      - "GUIDED_BY regulation:waterisac-fundamentals"
+    last_verified: 2026-12-20
+
+  - slug: industrial-protocols
+    name: Industrial communication protocols
+    category: Networks and connectivity
+    summary: Industrial protocols are the languages control devices use to exchange data. Common examples in water utilities are Modbus, DNP3, EtherNet/IP, PROFINET and OPC UA. Many older protocols were designed for closed networks and carry no built-in way to check who is sending a message.
+    details:
+      layer: ot
+      what_it_does: Defines how controllers, instruments, drives and software read values, write commands and report events. Some protocols suit plant networks, others are built for slow, unreliable wide-area telemetry links.
+      why_it_matters: Protocol choice affects interoperability, reliability and security. Because several widely used protocols lack authentication in their basic form, a device that can reach the network can often issue commands, which is why network design carries so much of the security burden.
+      role_in_manufacturing: Connects PLCs to drives and analysers inside plants, RTUs to SCADA across the service area, and control systems to historians and business applications.
+      related_systems:
+        - PLCs, RTUs, drives and smart instruments
+        - SCADA communication servers and protocol gateways
+        - Industrial firewalls that understand these protocols
+        - Network monitoring tools
+      safety_considerations: Protocol gateways and converters are small devices that are easy to overlook yet sit directly in the control path. They need the same configuration control and protection as controllers.
+      defensive_practices:
+        - Know which protocols are in use and which devices are expected to talk to each other
+        - Use secure variants, such as DNP3 Secure Authentication or OPC UA security modes, where equipment supports them
+        - Restrict protocol traffic between zones with firewalls that can filter by function
+        - Block control protocols at the boundary with business networks and the internet
+        - Monitor for unexpected devices or commands
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - "IEEE 1815 (DNP3) and IEC 62541 (OPC UA) specifications"
+        - MITRE ATT&CK for Industrial Control Systems, as a defensive reference
+    sources: [nist-sp-800-82r3, isa-62443, mitre-attack-ics]
+    related:
+      - technology:plc
+      - technology:rtu
+      - technology:telemetry-networks
+      - technology:industrial-firewalls-and-data-diodes
+      - technology:scada
+      - threat:legacy-and-unsupported-systems
+      - threat:data-integrity-and-telemetry-tampering
+      - "PROTECTED_BY control:network-segmentation"
+      - "PROTECTED_BY control:ot-network-monitoring"
+      - "PROTECTED_BY control:data-encryption-in-transit"
+      - "PROTECTED_BY control:secure-configuration"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-20
+
+  - slug: engineering-workstation
+    name: Engineering workstation
+    category: Control systems
+    summary: An engineering workstation is the computer, often a laptop, that holds the software used to program controllers, configure operator screens and set up instruments and drives. It can change how the whole control system behaves, which makes it one of the most sensitive assets a utility owns.
+    details:
+      layer: ot
+      what_it_does: Runs vendor programming and configuration tools, stores project files and connects to controllers to download logic, change parameters, update firmware and troubleshoot.
+      why_it_matters: Whoever controls the engineering workstation can alter control logic. In many utilities this machine belongs to, or is shared with, an outside integrator, so its security depends on other organisations as well.
+      role_in_manufacturing: Used for commissioning new equipment, making process changes, diagnosing faults and restoring controllers after failure. Its stored project files are the master record of how the system is meant to work.
+      related_systems:
+        - PLCs, RTUs, HMIs, drives and smart instruments
+        - Project file repositories and backups
+        - Vendor licence and update services
+        - Remote access tools used by integrators
+      safety_considerations: Online changes to a running process carry real operational risk. They should follow management of change, be made by competent people and be tested, with a way to roll back.
+      defensive_practices:
+        - Dedicate the workstation to engineering work, with no email or general web use
+        - Prefer utility-owned and utility-managed machines, and check any vendor laptop before it connects
+        - Keep it powered off or disconnected when not in use, and physically secured
+        - Protect it with strong individual authentication and full-disk encryption
+        - Store versioned, offline copies of all project files under the utility's control
+        - Control removable media and software installation
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - AWWA Cybersecurity Guidance and Assessment Tool
+    sources: [nist-sp-800-82r3, isa-62443, awwa-cyber]
+    related:
+      - technology:plc
+      - technology:hmi
+      - technology:remote-access-technologies
+      - safety:management-of-change
+      - threat:third-party-and-vendor-risk
+      - threat:removable-media-and-transient-devices
+      - threat:insider-threat
+      - "PROTECTED_BY control:change-management"
+      - "PROTECTED_BY control:secure-vendor-access"
+      - "PROTECTED_BY control:removable-media-control"
+      - "PROTECTED_BY control:application-allowlisting"
+      - "PROTECTED_BY control:backup-and-restore"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-20
+
+  - slug: safety-and-interlock-systems
+    name: Safety and interlock systems
+    category: Safety systems
+    summary: Safety and interlock systems are the automatic protections that stop or prevent a hazardous condition regardless of what the normal control system or an operator requests. In water utilities they range from simple hard-wired switches to engineered shutdown systems on chemical and biogas equipment.
+    details:
+      layer: safety
+      what_it_does: Detects a defined unsafe condition, such as a gas leak, a tank about to overflow, loss of flow past a chemical injection point or excessive pressure, and takes a fixed protective action such as stopping a feed pump, closing a valve or shutting down a burner.
+      why_it_matters: These functions are the last automatic barrier between an abnormal condition and harm to workers, the public or equipment. Because they act independently, they also limit what a mistaken or unauthorised command can do.
+      role_in_manufacturing: Protects chlorine and other chemical systems, chemical feed lines, boilers and digester gas systems, pumps and pipelines against surge, and storage against overflow. Many are simple relay or switch-based circuits, which is a strength.
+      related_systems:
+        - Gas detectors, level and flow switches and pressure relief devices
+        - Chemical feed and disinfection systems
+        - The normal control system, from which protective functions are kept separate
+        - Emergency ventilation, scrubbers and alarms
+      safety_considerations: Protective functions must be tested on a schedule, bypasses must be authorised and time-limited, and changes must be reviewed. A protection that lives only in the same PLC and network as normal control offers less independence than a hard-wired one.
+      defensive_practices:
+        - Keep protective functions independent of the control network wherever practical
+        - Prevent interlock settings from being changed through routine operator accounts or remote sessions
+        - Manage bypasses formally and make them visible to operators
+        - Test and document every safety function periodically
+        - Include safety systems in the asset inventory and in management of change
+      standards_and_resources:
+        - "IEC 61511 / ISA-84 on safety instrumented systems for the process industries"
+        - OSHA Process Safety Management and EPA Risk Management Program requirements, where a covered chemical is held above the threshold quantity
+        - NIST SP 800-82 Rev. 3
+        - Recommended Standards for Water Works (Ten States Standards)
+    sources: [nist-sp-800-82r3, osha-psm, epa-rmp, isa-62443]
+    related:
+      - technology:plc
+      - technology:chemical-feed-control
+      - technology:dcs
+      - safety:chlorine-gas-safety
+      - safety:chemical-handling-and-storage
+      - safety:hydrogen-sulfide-and-biogas-safety
+      - safety:management-of-change
+      - threat:process-manipulation
+      - "PROTECTED_BY control:setpoint-and-interlock-protection"
+      - "PROTECTED_BY control:change-management"
+      - "PROTECTED_BY control:physical-access-to-control-systems"
+      - "REGULATED_BY regulation:epa-rmp-rule"
+      - "REGULATED_BY regulation:osha-psm-standard"
+    last_verified: 2026-12-20
+
+  - slug: online-water-quality-analyzers
+    name: Online water quality analysers
+    category: Instrumentation
+    summary: Online analysers are instruments that measure water quality continuously in the plant or in the network, without waiting for a laboratory. Typical measurements are chlorine residual, turbidity, pH, conductivity, temperature, dissolved oxygen, ammonia and nitrate.
+    details:
+      layer: ot
+      what_it_does: Draws or contacts a continuous sample, measures one or more parameters with optical or electrochemical sensors, and sends the reading to the control system for display, alarm, recording and, in many cases, automatic control of treatment.
+      why_it_matters: Water quality can change within minutes. Continuous measurement gives early warning, supports compliance monitoring where rules require it, and provides an independent check on whether treatment is doing what the control system says.
+      role_in_manufacturing: Monitors filtered water turbidity and disinfectant residual in drinking water plants, guides chemical dosing, tracks residual in the distribution system, and controls aeration and nutrient removal in wastewater treatment.
+      related_systems:
+        - Chemical feed control loops
+        - SCADA alarms and historians
+        - Laboratory grab sampling used to verify analysers
+        - Distribution system monitoring stations
+      safety_considerations: An analyser that drifts or fouls can mislead operators or drive an automatic loop the wrong way. Routine cleaning, calibration and verification against laboratory methods are essential, and loops should have limits and alarms that catch a failed sensor.
+      defensive_practices:
+        - Verify analysers against grab samples on a schedule and record the results
+        - Alarm on frozen, out-of-range or implausible readings
+        - Keep some measurement independent of the control network, such as handheld instruments and local displays
+        - Control access to analyser configuration and calibration settings
+        - Record analysers and their communication modules in the asset inventory
+      standards_and_resources:
+        - EPA approved analytical methods and monitoring requirements under the National Primary Drinking Water Regulations
+        - EPA guidance on online water quality monitoring in distribution systems
+        - Standard Methods for the Examination of Water and Wastewater
+    sources: [epa-dwreginfo, epa-water-resilience, awwa]
+    related:
+      - technology:chemical-feed-control
+      - technology:scada
+      - technology:lims
+      - technology:real-time-water-quality-sensing
+      - safety:turbidity-and-filtration-performance
+      - safety:disinfection-and-ct
+      - safety:sampling-and-laboratory-quality
+      - threat:data-integrity-and-telemetry-tampering
+      - "PROTECTED_BY control:water-quality-surveillance"
+      - "PROTECTED_BY control:anomaly-and-process-alarm-correlation"
+      - "REGULATED_BY regulation:surface-water-treatment-rules"
+      - "REGULATED_BY regulation:npdwr"
+    last_verified: 2026-12-20
+
+  - slug: chemical-feed-control
+    name: Chemical feed control systems
+    category: Process and power equipment
+    summary: Chemical feed control systems meter treatment chemicals, such as disinfectants, coagulants, pH adjusters, corrosion inhibitors and fluoride, into the water in proportion to flow and to measured water quality. They combine metering pumps or feeders, instruments and control logic.
+    details:
+      layer: ot
+      what_it_does: Calculates the required feed rate from plant flow and a target dose, often trimmed by an analyser reading, and adjusts metering pumps or feeders accordingly. It also monitors storage levels, feed line conditions and equipment faults.
+      why_it_matters: Correct dosing is central to safe water and to compliant effluent. Too little can leave water inadequately treated, and too much can also create a hazard, so feed systems are designed with several independent safeguards.
+      role_in_manufacturing: Used at almost every stage of drinking water treatment and for disinfection, dechlorination, nutrient removal, odour control and solids conditioning in wastewater treatment.
+      related_systems:
+        - Metering pumps, feeders and day tanks
+        - Flow meters and online analysers
+        - PLC logic and HMI setpoint screens
+        - Interlocks that stop feed when there is no flow
+      safety_considerations: Good design limits the consequence of any single fault. Common safeguards include pumps sized so that maximum output is bounded, day tanks that hold a limited quantity, flow-proving interlocks, downstream analysers with alarms, and engineering limits on setpoints. Chemical storage and handling carry their own worker safety requirements.
+      defensive_practices:
+        - Enforce dose setpoint limits in the controller, not only on the operator screen
+        - Keep flow-proving and high-level protections hard-wired and independent
+        - Alarm on setpoint changes and on analyser readings outside the expected band
+        - Restrict who can change feed logic, and apply management of change
+        - Verify dosing through independent measurement and routine sampling
+        - Maintain the ability to dose under local manual control
+      standards_and_resources:
+        - Recommended Standards for Water Works (Ten States Standards)
+        - "NSF/ANSI/CAN 60 on drinking water treatment chemicals"
+        - EPA Cybersecurity for the Water Sector resources
+        - NIST SP 800-82 Rev. 3
+    sources: [nsf-ansi-60-61, epa-water-cyber, nist-sp-800-82r3, awwa]
+    related:
+      - technology:plc
+      - technology:online-water-quality-analyzers
+      - technology:safety-and-interlock-systems
+      - technology:hmi
+      - family:disinfectants
+      - family:coagulants-and-flocculants
+      - family:ph-and-corrosion-control
+      - safety:chemical-handling-and-storage
+      - safety:disinfection-and-ct
+      - material:treatment-chemicals
+      - incident:oldsmar-2021
+      - threat:process-manipulation
+      - "PROTECTED_BY control:setpoint-and-interlock-protection"
+      - "PROTECTED_BY control:water-quality-surveillance"
+      - "PROTECTED_BY control:manual-operation-capability"
+      - "GUIDED_BY regulation:ten-states-standards"
+      - "GUIDED_BY regulation:nsf-ansi-60-61"
+    last_verified: 2026-12-20
+
+  - slug: variable-frequency-drives
+    name: Variable frequency drives (VFDs)
+    category: Process and power equipment
+    summary: A variable frequency drive controls the speed of an electric motor by changing the frequency of the power supplied to it. In water utilities VFDs let pumps and blowers match output to demand instead of running at full speed or not at all.
+    details:
+      layer: ot
+      what_it_does: Converts incoming power to a variable frequency and voltage so that a motor can run at any required speed, with controlled starting and stopping. Modern drives also report energy use and motor condition over a network.
+      why_it_matters: Pumping and aeration account for most of the electricity a utility uses. Speed control saves energy, smooths pressure and flow, and reduces mechanical stress and pressure surges.
+      role_in_manufacturing: Used on raw water and high service pumps, booster stations, lift stations, aeration blowers, chemical feed pumps and return sludge pumps.
+      related_systems:
+        - Motors, pumps and blowers
+        - PLCs that send speed references
+        - Power distribution, harmonic filters and backup generators
+        - Energy management systems
+      safety_considerations: Drive parameters such as speed limits and ramp times protect pumps and pipelines from damage and surge. Electrical work on drives requires lockout and awareness of stored energy.
+      defensive_practices:
+        - Treat networked drives as control system assets and include them in the inventory
+        - Change default drive passwords and disable unused network services and web pages
+        - Keep parameter backups for every drive
+        - Set minimum and maximum speed limits in the drive itself
+        - Restrict which devices can write to drives over the network
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - U.S. Department of Energy motor and pump system efficiency resources
+    sources: [nist-sp-800-82r3, isa-62443, applied-insight-editorial]
+    related:
+      - technology:plc
+      - technology:backup-power-and-energy-management
+      - technology:industrial-protocols
+      - material:pumps-and-motors
+      - material:electricity
+      - facility:pumping-and-booster-station
+      - safety:pressure-management
+      - safety:lockout-tagout
+      - "PROTECTED_BY control:asset-inventory"
+      - "PROTECTED_BY control:default-password-elimination"
+      - "PROTECTED_BY control:secure-configuration"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-20
+
+  - slug: ami-smart-metering
+    name: Advanced metering infrastructure (AMI)
+    category: Instrumentation
+    summary: Advanced metering infrastructure is a network of customer water meters that report consumption automatically and frequently, usually hourly or more often, to the utility. It replaces manual or drive-by meter reading and gives both the utility and customers a much more detailed picture of water use.
+    details:
+      layer: cross
+      what_it_does: Meters with communication modules send readings over a fixed radio, cellular or other network to a head-end system, which passes validated data to meter data management, billing and customer portals. Some systems also support remote shut-off valves and pressure or temperature sensing.
+      why_it_matters: Frequent readings allow accurate bills, quick detection of customer-side leaks, better understanding of demand and of water loss, and fewer site visits. The system also holds detailed customer data and can form a large, widely distributed network.
+      role_in_manufacturing: Supports billing, conservation programmes, water loss control and distribution system analysis. It sits between the business and operational sides of the utility.
+      related_systems:
+        - Customer information and billing systems
+        - Meter data management and customer portals
+        - Hydraulic models and district metering analysis
+        - Hosted services operated by the metering supplier
+      safety_considerations: Where meters include remote shut-off, the ability to interrupt service needs clear rules, authorisation and safeguards for vulnerable customers and fire protection connections.
+      defensive_practices:
+        - Protect consumption data as personal information
+        - Require encryption and device authentication in procurement specifications
+        - Limit and log use of remote disconnect functions
+        - Keep the metering network separate from the control system network
+        - Clarify security responsibilities with the metering supplier and any hosting provider
+      standards_and_resources:
+        - AWWA manuals and standards on water meters and metering practice
+        - NIST Cybersecurity Framework 2.0
+        - EPA WaterSense resources on water efficiency
+    sources: [awwa, nist-csf-2, epa-watersense]
+    related:
+      - technology:billing-and-cis
+      - technology:smart-water-networks
+      - technology:advanced-leak-detection
+      - technology:cloud-and-managed-services
+      - course:water-use-and-conservation
+      - org:badger-meter
+      - threat:cloud-and-telemetry-misconfiguration
+      - threat:supply-chain-compromise
+      - "PROTECTED_BY control:data-encryption-in-transit"
+      - "PROTECTED_BY control:supplier-risk-management"
+      - "PROTECTED_BY control:network-segmentation"
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-20
+
+  - slug: lims
+    name: Laboratory information management system (LIMS)
+    category: Operations software
+    summary: A laboratory information management system tracks water samples from collection to reported result. It records where and when each sample was taken, which tests were run, the results, the quality control checks and who approved them.
+    details:
+      layer: enterprise_it
+      what_it_does: Schedules sampling, logs samples and chain of custody, captures results from analysts and instruments, applies quality control rules, flags results against limits and produces reports for operators and regulators.
+      why_it_matters: Compliance with drinking water and discharge requirements is demonstrated largely through laboratory data. A LIMS makes that data traceable and defensible, and gets results to operators faster.
+      role_in_manufacturing: Manages compliance monitoring for microbial, chemical and physical parameters, process control testing and special investigations, for in-house and contract laboratories.
+      related_systems:
+        - Laboratory instruments
+        - SCADA historians and operations reports
+        - State and federal reporting systems
+        - Contract laboratory portals
+      safety_considerations: Wrong, delayed or lost results can lead to missed public health signals or to unnecessary public notices. Review and approval steps and audit trails protect against both error and tampering.
+      defensive_practices:
+        - Use individual accounts and role-based permissions, with separate approval authority
+        - Keep audit trails enabled and review them
+        - Back up laboratory data and test restoration
+        - Keep laboratory instrument computers patched or isolated
+        - Have a paper fallback for sample tracking and reporting
+      standards_and_resources:
+        - EPA drinking water laboratory certification programme requirements
+        - "ISO/IEC 17025 on the competence of testing and calibration laboratories"
+        - Standard Methods for the Examination of Water and Wastewater
+    sources: [epa-dwreginfo, awwa, applied-insight-editorial]
+    related:
+      - technology:historian
+      - technology:online-water-quality-analyzers
+      - technology:enterprise-it
+      - facility:water-quality-laboratory
+      - safety:sampling-and-laboratory-quality
+      - category:laboratories
+      - material:laboratory-supplies
+      - threat:data-integrity-and-telemetry-tampering
+      - "PROTECTED_BY control:least-privilege"
+      - "PROTECTED_BY control:backup-and-restore"
+      - "PROTECTED_BY control:log-management"
+      - "REGULATED_BY regulation:npdwr"
+      - "REGULATED_BY regulation:revised-total-coliform-rule"
+    last_verified: 2026-12-20
+
+  - slug: cmms
+    name: Computerised maintenance management system (CMMS)
+    category: Operations software
+    summary: A computerised maintenance management system is the software a utility uses to list its assets, plan preventive maintenance, issue work orders and record what was done. It is the working tool of an asset management programme.
+    details:
+      layer: enterprise_it
+      what_it_does: Holds an asset register with condition and history, generates scheduled maintenance tasks, tracks work orders, labour, parts and cost, and reports on backlog and reliability.
+      why_it_matters: Utilities own long-lived assets, many of them buried. Planned maintenance is cheaper and safer than repair after failure, and good records support budgeting, rate cases and funding applications.
+      role_in_manufacturing: Organises maintenance of pumps, valves, hydrants, pipes, treatment equipment, instruments and vehicles, usually linked to GIS for location and often to SCADA for run-hours and alarms.
+      related_systems:
+        - Geographic information systems
+        - SCADA and historians (run-time and condition data)
+        - Inventory, purchasing and finance systems
+        - Mobile devices used by field crews
+      safety_considerations: Work orders are a natural place to embed safety steps such as lockout, confined space permits and return-to-service checks. Maintenance records for instruments and safety devices show that protections are being tested.
+      defensive_practices:
+        - Use the asset register as a foundation for the control system asset inventory
+        - Protect the system with individual accounts and multifactor authentication, especially if hosted
+        - Manage mobile devices used by field crews
+        - Back up data and keep a manual work order fallback
+        - Limit detailed asset location data to those who need it
+      standards_and_resources:
+        - ISO 55000 series on asset management
+        - EPA asset management resources for water and wastewater utilities
+        - AWWA and WEF asset management guidance
+    sources: [iso-55000, awwa, wef, applied-insight-editorial]
+    related:
+      - technology:gis
+      - technology:scada
+      - technology:enterprise-it
+      - guidance:asset-management
+      - course:asset-management-basics
+      - safety:lockout-tagout
+      - material:replacement-parts-and-spares
+      - "PROTECTED_BY control:asset-inventory"
+      - "PROTECTED_BY control:backup-and-restore"
+      - "PROTECTED_BY control:multi-factor-authentication"
+      - "PROTECTED_BY control:cyber-informed-capital-planning"
+    last_verified: 2026-12-20
+
+  - slug: gis
+    name: Geographic information system (GIS)
+    category: Operations software
+    summary: A geographic information system stores and displays the utility's assets on a map, including pipes, valves, hydrants, manholes, pump stations and service areas, together with data about each one. It is the utility's authoritative record of what it owns and where.
+    details:
+      layer: enterprise_it
+      what_it_does: Maintains spatial data and attributes such as material, diameter and installation year, and supports mapping, analysis, field data collection and integration with other systems.
+      why_it_matters: Most water infrastructure is underground and out of sight. Accurate maps are needed to isolate a main break, plan replacement, respond to emergencies and answer regulatory requirements such as service line inventories.
+      role_in_manufacturing: Underpins asset management, capital planning, hydraulic modelling, customer notification by area, field operations and emergency response.
+      related_systems:
+        - Computerised maintenance management systems
+        - Hydraulic models
+        - Customer information systems
+        - Field mobile applications and public-facing maps
+      safety_considerations: Reliable maps help crews locate and isolate assets quickly and avoid striking other utilities. Outdated records slow emergency response.
+      defensive_practices:
+        - Classify detailed infrastructure maps as sensitive and share them deliberately
+        - Review what public web maps and open data portals reveal
+        - Control editing rights and keep version history
+        - Protect hosted mapping accounts with multifactor authentication
+        - Keep offline or printed map sets for emergencies
+      standards_and_resources:
+        - ISO 55000 series on asset management
+        - AWWA asset management and distribution system guidance
+        - ANSI/AWWA G430 Security Practices for Operation and Management (information protection)
+    sources: [iso-55000, awwa, awwa-g430]
+    related:
+      - technology:cmms
+      - technology:hydraulic-modeling
+      - technology:billing-and-cis
+      - technology:satellite-and-remote-sensing
+      - facility:transmission-and-distribution-network
+      - facility:wastewater-collection-system
+      - guidance:asset-management
+      - "PROTECTED_BY control:least-privilege"
+      - "PROTECTED_BY control:security-policy"
+      - "PROTECTED_BY control:backup-and-restore"
+      - "GUIDED_BY regulation:awwa-g430"
+    last_verified: 2026-12-20
+
+  - slug: hydraulic-modeling
+    name: Hydraulic and water quality modelling
+    category: Operations software
+    summary: Hydraulic modelling uses software to calculate flows, pressures and, optionally, water quality throughout a pipe network or sewer system. It lets engineers test ideas on a computer before building or operating anything.
+    details:
+      layer: enterprise_it
+      what_it_does: Represents pipes, pumps, valves, tanks and demands mathematically and solves for flow and pressure over time. Extensions estimate water age and disinfectant decay in drinking water systems, and rainfall response and overflow in sewer and stormwater systems.
+      why_it_matters: Models support decisions that are expensive or risky to test in the field, such as sizing new mains, planning shutdowns, checking fire flow, managing water age and preparing for emergencies.
+      role_in_manufacturing: Used in master planning, capital project design, operational planning, energy optimisation, flushing programmes and emergency scenario analysis. EPANET, a public-domain drinking water network model published by EPA, and EPA's Storm Water Management Model are widely used engines.
+      related_systems:
+        - GIS (network geometry)
+        - SCADA historians (calibration data)
+        - AMI and billing data (demands)
+        - Digital twins built on calibrated models
+      safety_considerations: A model is only as good as its data and calibration. Results should inform, not replace, operator judgement and field verification, particularly for pressure and water quality decisions.
+      defensive_practices:
+        - Treat calibrated models as sensitive information, since they describe how the system behaves
+        - Control who holds copies, including consultants, and set expectations in contracts
+        - Keep models away from public repositories and unsecured file sharing
+        - Feed models from a historian replica instead of a live control system connection
+      standards_and_resources:
+        - EPA EPANET and Storm Water Management Model software and documentation
+        - AWWA manuals on distribution system modelling
+        - ANSI/AWWA J100 for using models in risk and resilience analysis
+    sources: [epa-water-resilience, awwa, awwa-j100]
+    related:
+      - technology:gis
+      - technology:historian
+      - technology:digital-twins
+      - technology:smart-water-networks
+      - facility:transmission-and-distribution-network
+      - facility:stormwater-system
+      - safety:pressure-management
+      - safety:distribution-system-integrity
+      - course:distribution-systems
+      - "PROTECTED_BY control:security-policy"
+      - "PROTECTED_BY control:supplier-risk-management"
+      - "GUIDED_BY regulation:awwa-j100"
+    last_verified: 2026-12-20
+
+  - slug: billing-and-cis
+    name: Billing and customer information systems (CIS)
+    category: Enterprise systems
+    summary: The customer information system holds customer accounts, turns meter readings into bills, takes payments and supports customer service. It is how a utility collects the revenue that pays for everything else.
+    details:
+      layer: enterprise_it
+      what_it_does: Maintains accounts and service addresses, applies rate structures to consumption, issues bills, processes payments through several channels, manages collections and assistance programmes, and provides customer portals and notifications.
+      why_it_matters: Most utilities are funded mainly by rates. A billing outage does not stop water flowing, but it interrupts cash flow and customer contact, and it is the system most often disrupted when a cyber incident hits the business network.
+      role_in_manufacturing: Supports revenue, customer communication including service notices, conservation messaging, affordability programmes and demand data for planning.
+      related_systems:
+        - AMI and meter data management
+        - Payment processors and banks
+        - GIS and work order systems
+        - Customer portals, telephone systems and notification tools
+      safety_considerations: Customer contact data is needed to issue public notices quickly. An alternative way to reach customers should exist if the system is unavailable.
+      defensive_practices:
+        - Protect personal and payment data and meet payment card security requirements, commonly by using a compliant processor
+        - Require multifactor authentication for staff and offer it to customers
+        - Keep billing systems on the business network, separate from control systems
+        - Back up data and test restoration, and plan how to operate during an outage
+        - Review hosting and payment providers' security commitments
+      standards_and_resources:
+        - NIST Cybersecurity Framework 2.0
+        - PCI Data Security Standard for payment card handling
+        - "ISO/IEC 27001 on information security management"
+    sources: [nist-csf-2, iso-27001, applied-insight-editorial]
+    related:
+      - technology:ami-smart-metering
+      - technology:enterprise-it
+      - technology:cloud-and-managed-services
+      - incident:american-water-2024
+      - guidance:financial-resilience
+      - guidance:boil-water-and-public-notification
+      - course:water-infrastructure-finance
+      - threat:ransomware
+      - threat:business-email-compromise
+      - "PROTECTED_BY control:backup-and-restore"
+      - "PROTECTED_BY control:multi-factor-authentication"
+      - "PROTECTED_BY control:network-segmentation"
+      - "PROTECTED_BY control:recovery-planning"
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-20
+
+  - slug: enterprise-it
+    name: Enterprise IT systems
+    category: Enterprise systems
+    summary: Enterprise IT is the ordinary business computing of a utility, covering email, file storage, finance, human resources, office computers, phones and the networks that connect them. In a municipal utility much of it may be run by the city or county IT department.
+    details:
+      layer: enterprise_it
+      what_it_does: Provides communication, document handling, accounting, payroll, purchasing, identity and access services and internet connectivity for staff.
+      why_it_matters: Most cyber incidents begin on the business side, through email or internet-facing services. How well enterprise IT is run, and how well it is separated from control systems, largely decides whether an everyday intrusion becomes an operational problem.
+      role_in_manufacturing: Supports every administrative function and supplies shared services, such as user directories and network infrastructure, that operational systems sometimes rely on, a dependence worth minimising.
+      related_systems:
+        - Email and collaboration services
+        - Identity directories and remote access services
+        - Finance, payroll and procurement applications
+        - The demilitarised zone between business and control networks
+      safety_considerations: Operations should be able to continue safely if business IT is lost. Emergency contact lists, procedures and key drawings should be available without the business network.
+      defensive_practices:
+        - Require multifactor authentication for email, remote access and administrators
+        - Patch internet-facing systems promptly, prioritising known exploited vulnerabilities
+        - Keep control systems from depending on business directories or shared credentials
+        - Maintain offline backups and test restoration
+        - Train staff and make reporting easy
+        - Agree responsibilities in writing where a parent municipality or provider runs IT
+      standards_and_resources:
+        - NIST Cybersecurity Framework 2.0
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - "ISO/IEC 27001 on information security management"
+        - NIST SP 800-53 Rev. 5
+    sources: [nist-csf-2, cisa-cpg, iso-27001, nist-sp-800-53]
+    related:
+      - technology:billing-and-cis
+      - technology:cloud-and-managed-services
+      - technology:remote-access-technologies
+      - technology:industrial-firewalls-and-data-diodes
+      - sector:information-technology
+      - course:cyber-hygiene-for-small-systems
+      - threat:ransomware
+      - threat:phishing-and-social-engineering
+      - threat:business-email-compromise
+      - "PROTECTED_BY control:multi-factor-authentication"
+      - "PROTECTED_BY control:patch-management"
+      - "PROTECTED_BY control:security-awareness-training"
+      - "PROTECTED_BY control:endpoint-detection"
+      - "PROTECTED_BY control:it-ot-dmz"
+      - "GUIDED_BY regulation:cisa-cpgs"
+    last_verified: 2026-12-20
+
+  - slug: cloud-and-managed-services
+    name: Cloud and managed services
+    category: Enterprise systems
+    summary: Cloud and managed services are computing and expertise delivered by an outside provider over a network, from hosted email and billing to cloud-based SCADA, remote monitoring dashboards and outsourced IT or security support. They are especially common at small utilities without in-house specialists.
+    details:
+      layer: cross
+      what_it_does: Runs applications, stores data or operates systems on the provider's infrastructure, with the utility reaching them over the internet or a private link. Managed service providers may also administer the utility's own networks and devices.
+      why_it_matters: Hosted services can give a small utility capabilities and security practices it could not staff itself. They also create dependence on the provider and on connectivity, and leave important configuration and account decisions with the utility.
+      role_in_manufacturing: Used for billing, customer portals, metering data, maintenance and mapping software, laboratory data, compliance reporting and, increasingly, remote monitoring and alarm notification for treatment and pumping.
+      related_systems:
+        - Internet and cellular connectivity
+        - Site gateways that send data to the service
+        - Identity and account management
+        - Contracts and service level agreements
+      safety_considerations: Local automatic control and protective functions should work without the hosted service. If a hosted service can send commands as well as display data, that capability needs the same safeguards as any remote access.
+      defensive_practices:
+        - Understand the shared responsibility split and record it in the contract
+        - Require multifactor authentication and individual accounts for every user
+        - Separate view-only roles from control-capable roles
+        - Review configuration and sharing settings regularly and enable audit logging
+        - Ask providers about incident notification, data location, backup and exit arrangements
+        - Plan how to operate during a provider or connectivity outage
+      standards_and_resources:
+        - NIST Cybersecurity Framework 2.0
+        - NIST SP 800-82 Rev. 3
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - AWWA Cybersecurity Guidance and Assessment Tool
+    sources: [nist-csf-2, nist-sp-800-82r3, cisa-cpg, awwa-cyber]
+    related:
+      - technology:enterprise-it
+      - technology:billing-and-cis
+      - technology:ami-smart-metering
+      - technology:remote-access-technologies
+      - category:rural-and-small-systems
+      - guidance:small-system-resilience
+      - threat:cloud-and-telemetry-misconfiguration
+      - threat:third-party-and-vendor-risk
+      - threat:supply-chain-compromise
+      - "PROTECTED_BY control:supplier-risk-management"
+      - "PROTECTED_BY control:secure-configuration"
+      - "PROTECTED_BY control:multi-factor-authentication"
+      - "PROTECTED_BY control:least-privilege"
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-20
+
+  - slug: remote-access-technologies
+    name: Remote access technologies
+    category: Networks and connectivity
+    summary: Remote access technologies let authorised people reach utility systems from somewhere else. They include virtual private networks, remote desktop tools, jump hosts, vendor support portals and mobile apps that show SCADA screens.
+    details:
+      layer: cross
+      what_it_does: Creates a connection from an outside device to an internal system so that an on-call operator can check alarms, an engineer can troubleshoot or a vendor can provide support without travelling to site.
+      why_it_matters: Remote access saves time and helps thinly staffed utilities cover nights and weekends. It is also, by definition, a doorway from outside, and poorly secured remote access has featured in several publicly reported water sector incidents.
+      role_in_manufacturing: Used for after-hours monitoring, alarm response, integrator and vendor support, and access to business applications by field and home-based staff.
+      related_systems:
+        - Firewalls, virtual private network gateways and jump hosts
+        - Identity and multifactor authentication services
+        - HMI and SCADA servers
+        - Vendor support platforms
+      safety_considerations: The process must remain safe whatever happens on a remote session. View-only access is preferable where it suffices, and engineered limits and independent interlocks should bound what any remote user can do.
+      defensive_practices:
+        - Maintain a single approved remote access design and remove everything else
+        - Require multifactor authentication and individual accounts
+        - Terminate remote sessions in a demilitarised zone, not on control equipment
+        - Enable vendor access only when requested and disable it afterwards
+        - Log sessions and review them
+        - Keep gateways and remote access software patched, as they are frequent targets
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - CISA and EPA water sector cybersecurity resources
+        - ISA/IEC 62443 series
+    sources: [nist-sp-800-82r3, cisa-cpg, cisa-water-cyber, epa-water-cyber]
+    related:
+      - technology:hmi
+      - technology:scada
+      - technology:industrial-firewalls-and-data-diodes
+      - technology:engineering-workstation
+      - technology:zero-trust-for-ot
+      - incident:oldsmar-2021
+      - course:network-segmentation-and-remote-access
+      - threat:remote-access-compromise
+      - threat:third-party-and-vendor-risk
+      - "PROTECTED_BY control:secure-remote-access"
+      - "PROTECTED_BY control:multi-factor-authentication"
+      - "PROTECTED_BY control:secure-vendor-access"
+      - "PROTECTED_BY control:it-ot-dmz"
+      - "PROTECTED_BY control:log-management"
+      - "GUIDED_BY regulation:cisa-cpgs"
+    last_verified: 2026-12-20
+
+  - slug: industrial-firewalls-and-data-diodes
+    name: Industrial firewalls and data diodes
+    category: Networks and connectivity
+    summary: Industrial firewalls and data diodes control what traffic may pass between networks. A firewall allows only connections that match its rules, and a data diode is hardware that physically permits data to flow in one direction only.
+    details:
+      layer: cross
+      what_it_does: Firewalls inspect traffic and permit or block it by source, destination, service and, in industrial models, by the specific protocol command. Data diodes pass data out of a protected network, for example to a historian replica, while making a return path physically impossible.
+      why_it_matters: Separation between business and control networks, and between zones inside the control system, is the main architectural defence for control systems that cannot easily be patched or that use protocols without authentication.
+      role_in_manufacturing: Forms the boundary and demilitarised zone between enterprise IT and SCADA, separates plant control zones and remote sites, and protects one-way export of operational data for reporting and analysis.
+      related_systems:
+        - Network switches and routers
+        - Demilitarised zone servers such as historian replicas and jump hosts
+        - Remote access gateways
+        - Network monitoring sensors
+      safety_considerations: Rules must allow the communication the process needs. Changes to firewall rules in a live control system should be planned and tested, because a wrong rule can interrupt control or monitoring.
+      defensive_practices:
+        - Start from deny-by-default and permit only documented, necessary flows
+        - Review rules periodically and remove temporary ones
+        - Do not allow direct connections from the business network or internet to controllers
+        - Consider one-way transfer for data that only needs to leave the control system
+        - Manage and patch the firewalls themselves and protect their administration interfaces
+        - Keep an accurate network diagram that matches the rules
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series (zones and conduits)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+    sources: [nist-sp-800-82r3, isa-62443, cisa-cpg]
+    related:
+      - technology:scada
+      - technology:historian
+      - technology:remote-access-technologies
+      - technology:industrial-protocols
+      - technology:enterprise-it
+      - technology:zero-trust-for-ot
+      - course:network-segmentation-and-remote-access
+      - threat:legacy-and-unsupported-systems
+      - threat:ransomware
+      - "PROTECTED_BY control:network-segmentation"
+      - "PROTECTED_BY control:it-ot-dmz"
+      - "PROTECTED_BY control:network-architecture-documentation"
+      - "PROTECTED_BY control:change-management"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-20
+
+  - slug: backup-power-and-energy-management
+    name: Backup power and energy management
+    category: Process and power equipment
+    summary: Backup power and energy management covers the generators, transfer switches, batteries, uninterruptible power supplies and on-site generation that keep a utility running when grid power fails, together with the systems used to monitor and reduce energy use.
+    details:
+      layer: ot
+      what_it_does: Detects loss of utility power, starts standby generation and transfers load, keeps control and communication equipment alive on batteries through the changeover, and monitors electrical demand so that pumping and aeration can be scheduled efficiently.
+      why_it_matters: Water and wastewater service depends on electricity for pumping, treatment and control. Extended outages caused by storms, wildfire or extreme cold have repeatedly led to loss of pressure, boil water notices and sewage overflows.
+      role_in_manufacturing: Protects treatment plants, key pump stations, lift stations and control centres. Wastewater facilities with anaerobic digesters may also generate electricity and heat from biogas, and some utilities use solar generation and battery storage.
+      related_systems:
+        - Standby generators, fuel storage and automatic transfer switches
+        - Uninterruptible power supplies for control and telemetry equipment
+        - Electrical switchgear and protection relays
+        - SCADA load management and energy monitoring
+      safety_considerations: Generators need regular testing under load, secure fuel supply and safe ventilation. Transfer switching must prevent backfeeding the grid. Fuel storage and electrical work carry their own safety requirements.
+      defensive_practices:
+        - Include generator controllers, transfer switches and power monitoring devices in the control system inventory
+        - Keep networked power equipment off the internet and change default passwords
+        - Test backup power under realistic load and confirm that control systems ride through the transfer
+        - Plan fuel supply and refuelling priority with emergency management partners
+        - Size uninterruptible power supplies so that monitoring and communication outlast expected switching delays
+      standards_and_resources:
+        - EPA Power Resilience Guide for Water and Wastewater Utilities
+        - ANSI/AWWA G440 Emergency Preparedness Practices
+        - Recommended Standards for Water Works and for Wastewater Facilities (Ten States Standards)
+        - NFPA 110 on emergency and standby power systems
+    sources: [epa-water-resilience, awwa-g440, applied-insight-editorial]
+    related:
+      - technology:variable-frequency-drives
+      - technology:scada
+      - technology:resource-recovery-technologies
+      - guidance:power-outage-preparedness
+      - guidance:backup-power-resilience
+      - material:electricity
+      - material:fuel-for-backup-power
+      - sector:energy
+      - incident:texas-winter-storm-2021
+      - course:cross-sector-dependencies
+      - "PROTECTED_BY control:asset-inventory"
+      - "PROTECTED_BY control:recovery-planning"
+      - "PROTECTED_BY control:emergency-response-plan-integration"
+      - "GUIDED_BY regulation:awwa-g440"
+      - "GUIDED_BY regulation:ten-states-standards"
+    last_verified: 2026-12-20
+
+  - slug: digital-twins
+    name: Digital twins
+    category: Emerging technologies
+    summary: A digital twin is a computer model of a water system or treatment process that is kept up to date with live or recent operating data. It lets staff see how the system is behaving now and test what would happen under different conditions.
+    details:
+      layer: cross
+      what_it_does: Combines a hydraulic or process model with data from SCADA, metering, GIS and maintenance systems so that the model tracks the real system. Users can run scenarios such as a pump outage, a main break or a demand spike, and compare model predictions with measurements.
+      why_it_matters: Twins can improve planning, energy use and emergency preparedness and help preserve operational knowledge. Their value depends heavily on data quality and on sustained effort to keep the model calibrated.
+      role_in_manufacturing: Applied to distribution network operations, treatment process optimisation, collection system and overflow management, operator training and capital planning. Adoption is uneven and concentrated in larger utilities.
+      related_systems:
+        - Hydraulic and process models
+        - SCADA historians
+        - GIS and asset data
+        - Cloud analytics platforms
+      safety_considerations: A twin advises; it does not replace instruments, alarms or operator judgement. Model output should be checked against field data before it informs decisions about pressure, disinfection or overflow control.
+      defensive_practices:
+        - Supply the twin from a historian replica outside the control network, with one-way data flow
+        - Keep any path from the twin back to live control under strict engineering and change control
+        - Protect the model and its data as sensitive information about how the system behaves
+        - Assess the security of the hosting platform and vendor
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - Water Research Foundation and AWWA publications on digital twins and intelligent water systems
+        - EPA EPANET documentation
+    sources: [nist-sp-800-82r3, water-research-foundation, awwa, applied-insight-editorial]
+    related:
+      - technology:hydraulic-modeling
+      - technology:historian
+      - technology:ai-and-machine-learning
+      - technology:smart-water-networks
+      - technology:gis
+      - course:data-literacy-for-water
+      - org:water-research-foundation
+      - "PROTECTED_BY control:it-ot-dmz"
+      - "PROTECTED_BY control:supplier-risk-management"
+      - "PROTECTED_BY control:change-management"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-20
+
+  - slug: ai-and-machine-learning
+    name: Artificial intelligence and machine learning
+    category: Emerging technologies
+    summary: Artificial intelligence and machine learning are methods that find patterns in data and use them to predict, classify or recommend. Utilities are applying them to demand forecasting, pipe failure prediction, process optimisation, anomaly detection and customer service.
+    details:
+      layer: cross
+      what_it_does: Learns from historical operating, asset and customer data to forecast demand or inflow, estimate which pipes are most likely to fail, recommend chemical dose or aeration settings, flag unusual sensor or network behaviour, and assist staff in searching documents and answering enquiries.
+      why_it_matters: Used well, these tools can stretch limited staff and budgets and surface problems earlier. Used carelessly, they can give confident answers from poor data, and they add software, data flows and suppliers that need to be governed.
+      role_in_manufacturing: Mostly advisory. Typical uses are prioritising main replacement, optimising pumping schedules and aeration energy, predicting equipment failure, detecting leaks and water quality anomalies, and supporting operators with decision aids.
+      related_systems:
+        - Historians, AMI and maintenance data
+        - Digital twins and hydraulic models
+        - Cloud analytics platforms
+        - Advanced process control
+      safety_considerations: Recommendations that affect treatment should be bounded by engineered limits and subject to operator review. Models can degrade as conditions change, so performance needs monitoring, and staff must retain the skill to operate without them.
+      defensive_practices:
+        - Keep humans in the decision loop for anything affecting water quality or public health
+        - Enforce hard limits in the control layer instead of relying on the model
+        - Introduce applications under management of change
+        - Protect training data and models from unauthorised modification
+        - Do not put sensitive operational or customer data into public AI services
+        - Ask suppliers how models are tested, updated and secured
+      standards_and_resources:
+        - NIST AI Risk Management Framework
+        - NIST SP 800-82 Rev. 3
+        - Water Research Foundation research on data analytics and intelligent water systems
+    sources: [nist-sp-800-82r3, water-research-foundation, applied-insight-editorial]
+    related:
+      - technology:digital-twins
+      - technology:historian
+      - technology:advanced-leak-detection
+      - technology:real-time-water-quality-sensing
+      - technology:smart-water-networks
+      - safety:management-of-change
+      - course:data-literacy-for-water
+      - "PROTECTED_BY control:setpoint-and-interlock-protection"
+      - "PROTECTED_BY control:change-management"
+      - "PROTECTED_BY control:supplier-risk-management"
+      - "PROTECTED_BY control:security-policy"
+    last_verified: 2026-12-20
+
+  - slug: advanced-leak-detection
+    name: Advanced leak detection
+    category: Emerging technologies
+    summary: Advanced leak detection uses acoustic sensors, pressure monitoring, metering data, in-pipe inspection tools and analytics to find leaks and weakening pipes earlier and more precisely than traditional surveys.
+    details:
+      layer: cross
+      what_it_does: Listens for the sound of escaping water with fixed or portable acoustic loggers, analyses pressure transients and night flows in metered districts, inspects large mains from inside with free-swimming or tethered tools, and applies analytics to pinpoint likely leak locations.
+      why_it_matters: Water lost from pipes has already been treated and pumped, so leakage wastes water, energy and money. Finding leaks before they become breaks also reduces service interruptions, property damage and the risk of contamination entering a depressurised main.
+      role_in_manufacturing: Supports water loss control programmes, district metered area management, condition assessment and replacement planning for transmission and distribution mains.
+      related_systems:
+        - AMI and district meters
+        - Pressure monitoring and hydraulic models
+        - GIS and maintenance systems
+        - Satellite and aerial survey services
+      safety_considerations: Repairs must follow procedures for disinfection and for maintaining positive pressure so that fixing a leak does not introduce contamination.
+      defensive_practices:
+        - Treat networked loggers and their hosted platforms as part of the utility's connected estate, with inventory and supplier review
+        - Keep leak detection networks separate from control networks
+        - Protect detailed pipe condition data as sensitive
+      standards_and_resources:
+        - AWWA Manual M36, Water Audits and Loss Control Programs
+        - EPA WaterSense and water efficiency resources
+        - Water Research Foundation research on leak detection and condition assessment
+    sources: [awwa, epa-watersense, water-research-foundation]
+    related:
+      - technology:ami-smart-metering
+      - technology:smart-water-networks
+      - technology:hydraulic-modeling
+      - technology:satellite-and-remote-sensing
+      - technology:ai-and-machine-learning
+      - safety:distribution-system-integrity
+      - safety:pressure-management
+      - facility:transmission-and-distribution-network
+      - guidance:asset-management
+      - material:pipe-and-fittings
+      - course:water-use-and-conservation
+      - "PROTECTED_BY control:asset-inventory"
+      - "PROTECTED_BY control:supplier-risk-management"
+    last_verified: 2026-12-20
+
+  - slug: real-time-water-quality-sensing
+    name: Real-time water quality sensing
+    category: Emerging technologies
+    summary: Real-time water quality sensing extends continuous measurement beyond the treatment plant, using compact multi-parameter probes, optical sensors and event detection software placed at source waters and throughout the distribution system.
+    details:
+      layer: ot
+      what_it_does: Measures indicators such as chlorine residual, turbidity, conductivity, pH, temperature, ultraviolet absorbance and algal pigments at many points, and uses software to recognise departures from the normal pattern that may signal a water quality problem.
+      why_it_matters: Conventional compliance sampling gives a snapshot at a few places and times. Continuous sensing can reveal source water changes, loss of disinfectant residual, intrusion or treatment upsets sooner, giving operators time to respond.
+      role_in_manufacturing: Used for source water early warning, such as spills and harmful algal blooms, for distribution system surveillance, for managing water age and nitrification, and as one component of the surveillance and response systems promoted by EPA.
+      related_systems:
+        - Online analysers in the plant
+        - Telemetry and hosted data platforms
+        - Laboratory confirmation sampling
+        - Consequence management and public notification procedures
+      safety_considerations: Sensors indicate that something has changed but seldom identify the cause. Alerts need a defined investigation procedure with confirmatory sampling, and sensors need maintenance to avoid false alarms that erode trust.
+      defensive_practices:
+        - Protect sensor data integrity through authenticated telemetry where available
+        - Cross-check sensors against each other and against grab samples
+        - Keep hosted sensor platforms under multifactor authentication
+        - Combine water quality alerts with security, customer complaint and public health information
+      standards_and_resources:
+        - EPA Water Quality Surveillance and Response System resources
+        - EPA guidance on online source water quality monitoring
+        - Water Research Foundation research on distribution system monitoring
+    sources: [epa-water-resilience, epa-source-water, water-research-foundation]
+    related:
+      - technology:online-water-quality-analyzers
+      - technology:smart-water-networks
+      - technology:ai-and-machine-learning
+      - guidance:contamination-warning-and-response
+      - guidance:source-and-intake-protection
+      - safety:source-water-protection
+      - safety:distribution-system-integrity
+      - incident:elk-river-chemical-spill-2014
+      - incident:toledo-microcystin-2014
+      - family:algal-toxins
+      - threat:data-integrity-and-telemetry-tampering
+      - "PROTECTED_BY control:water-quality-surveillance"
+      - "PROTECTED_BY control:data-encryption-in-transit"
+      - "PROTECTED_BY control:anomaly-and-process-alarm-correlation"
+    last_verified: 2026-12-20
+
+  - slug: advanced-oxidation-and-membranes
+    name: Advanced oxidation and membrane treatment
+    category: Emerging technologies
+    summary: Membranes remove contaminants by passing water through very fine barriers, and advanced oxidation destroys organic contaminants using highly reactive species generated by combinations such as ultraviolet light with hydrogen peroxide, or ozone with hydrogen peroxide. Together they are the core of many advanced treatment plants.
+    details:
+      layer: ot
+      what_it_does: Microfiltration and ultrafiltration membranes remove particles and microorganisms. Nanofiltration and reverse osmosis remove dissolved salts and many dissolved organic compounds. Advanced oxidation breaks down trace organic chemicals that pass through or resist other processes.
+      why_it_matters: These processes address contaminants and source waters that conventional treatment handles poorly, and they make desalination and potable reuse possible. They use more energy than conventional treatment and produce concentrate or residual streams that must be managed.
+      role_in_manufacturing: Used in membrane filtration plants, brackish and seawater desalination, potable reuse treatment trains, and treatment of groundwater contaminated by synthetic organic chemicals.
+      related_systems:
+        - Pretreatment, cleaning and chemical conditioning systems
+        - Membrane integrity testing and online monitoring
+        - Ultraviolet reactors and oxidant feed systems
+        - Concentrate and residuals handling
+      safety_considerations: Membrane integrity must be verified routinely because a damaged membrane may not be obvious. Oxidants and cleaning chemicals need careful handling and storage, and oxidation processes need control to limit unwanted by-products such as bromate when ozone is used with bromide-containing water.
+      defensive_practices:
+        - Include packaged membrane and ultraviolet control systems in the asset inventory and network design
+        - Protect integrity test and monitoring data, which demonstrates that treatment barriers are working
+        - Control vendor remote access to packaged systems
+        - Apply management of change to control logic and setpoints
+      standards_and_resources:
+        - EPA Membrane Filtration Guidance Manual and Ultraviolet Disinfection Guidance Manual
+        - AWWA manuals on membrane processes
+        - Water Research Foundation research on advanced treatment
+    sources: [epa-dwreginfo, awwa, water-research-foundation]
+    related:
+      - technology:potable-reuse-technologies
+      - technology:pfas-treatment-technologies
+      - technology:chemical-feed-control
+      - facility:membrane-and-advanced-treatment-plant
+      - facility:desalination-plant
+      - segment:desalination
+      - material:membranes-and-filter-media
+      - family:oxidants
+      - chemical:ozone
+      - chemical:hydrogen-peroxide
+      - chemical:bromate
+      - chemical:1-4-dioxane
+      - "PROTECTED_BY control:secure-vendor-access"
+      - "PROTECTED_BY control:change-management"
+      - "REGULATED_BY regulation:surface-water-treatment-rules"
+    last_verified: 2026-12-20
+
+  - slug: potable-reuse-technologies
+    name: Potable reuse technologies
+    category: Emerging technologies
+    summary: Potable reuse purifies treated municipal wastewater to drinking water quality. In indirect potable reuse the purified water passes through an environmental buffer such as an aquifer or reservoir before being treated again for supply, and in direct potable reuse it goes to a drinking water plant or distribution system without such a buffer.
+    details:
+      layer: ot
+      what_it_does: Applies several treatment barriers in series, commonly membrane filtration, reverse osmosis and ultraviolet advanced oxidation, or alternatively ozone, biologically active filtration and granular activated carbon, with intensive monitoring of each barrier.
+      why_it_matters: Reuse offers a local, drought-resistant supply for regions with limited water resources. Public acceptance and demonstrable reliability are as important as the treatment itself.
+      role_in_manufacturing: Used for groundwater recharge, reservoir augmentation and, in a small but growing number of places, direct supply. Requirements are set mainly by states. There are no federal regulations written specifically for potable reuse, and the Safe Drinking Water Act and Clean Water Act still apply.
+      related_systems:
+        - Wastewater treatment and source control programmes
+        - Membrane and advanced oxidation processes
+        - Online monitoring of each treatment barrier
+        - Aquifer recharge or blending facilities
+      safety_considerations: Safety rests on multiple independent barriers, continuous verification that each is performing, automatic diversion when it is not, and highly trained operators. Industrial pretreatment and source control reduce what reaches the plant.
+      defensive_practices:
+        - Protect the monitoring and automatic diversion functions that verify barrier performance
+        - Keep critical control points and their limits under strict change control
+        - Segment advanced treatment control systems and secure remote access
+        - Exercise response to loss of monitoring or control, including diversion and shutdown
+      standards_and_resources:
+        - EPA Water Reuse resources, including the Guidelines for Water Reuse and the Water Reuse Action Plan
+        - State potable reuse regulations
+        - WateReuse Association and Water Research Foundation publications
+        - WHO guidance on potable reuse
+    sources: [epa-water-reuse, water-research-foundation, who-drinking-water]
+    related:
+      - technology:advanced-oxidation-and-membranes
+      - technology:real-time-water-quality-sensing
+      - segment:water-reuse
+      - facility:water-reuse-facility
+      - material:reclaimed-water
+      - safety:multiple-barrier-approach
+      - org:wateruse
+      - course:water-reuse-and-future-supply
+      - guidance:drought-contingency
+      - "PROTECTED_BY control:setpoint-and-interlock-protection"
+      - "PROTECTED_BY control:water-quality-surveillance"
+      - "PROTECTED_BY control:network-segmentation"
+      - "REGULATED_BY regulation:state-primacy"
+      - "REGULATED_BY regulation:safe-drinking-water-act"
+      - "REGULATED_BY regulation:clean-water-act"
+    last_verified: 2026-12-20
+
+  - slug: resource-recovery-technologies
+    name: Resource recovery technologies
+    category: Emerging technologies
+    summary: Resource recovery technologies treat wastewater as a source of energy, nutrients and reusable water instead of only a waste to be disposed of. This is the idea behind the term water resource recovery facility.
+    details:
+      layer: ot
+      what_it_does: Anaerobic digestion converts solids into biogas that can fuel boilers and engines or be upgraded to renewable natural gas. Other processes recover phosphorus as a fertiliser product, capture heat from wastewater, produce biosolids suitable for land application, and reclaim water for reuse.
+      why_it_matters: Recovery can offset energy costs, reduce greenhouse gas emissions, lower the volume of solids to be managed and, in the case of phosphorus recovery, reduce maintenance problems in the plant.
+      role_in_manufacturing: Applied mainly at medium and large wastewater plants, sometimes accepting food waste or fats, oils and grease to increase gas production. Economics depend on scale, energy prices and local outlets for products.
+      related_systems:
+        - Anaerobic digesters and gas handling systems
+        - Combined heat and power engines and boilers
+        - Solids dewatering and nutrient recovery reactors
+        - Electrical interconnection and energy management
+      safety_considerations: Biogas is flammable and contains hydrogen sulfide, so digester and gas systems require gas detection, ventilation, flame control and hazardous area practices. The presence of PFAS in biosolids is an active regulatory and research topic that may affect land application.
+      defensive_practices:
+        - Include gas handling and engine control packages in the asset inventory and network segmentation
+        - Keep gas safety functions independent of normal control and protect their settings
+        - Control vendor remote access to packaged energy systems
+        - Coordinate grid interconnection security with the electric utility
+      standards_and_resources:
+        - EPA biosolids programme resources
+        - Water Environment Federation publications on resource recovery
+        - NFPA 820 on fire protection in wastewater treatment and collection facilities
+    sources: [epa-biosolids, wef, water-research-foundation]
+    related:
+      - technology:backup-power-and-energy-management
+      - technology:safety-and-interlock-systems
+      - segment:biosolids-and-resource-recovery
+      - facility:water-resource-recovery-facility
+      - facility:biosolids-processing-facility
+      - safety:hydrogen-sulfide-and-biogas-safety
+      - chemical:methane
+      - chemical:phosphorus
+      - family:nutrients
+      - org:wef
+      - sector:energy
+      - "PROTECTED_BY control:network-segmentation"
+      - "PROTECTED_BY control:secure-vendor-access"
+      - "REGULATED_BY regulation:biosolids-part-503"
+    last_verified: 2026-12-20
+
+  - slug: pfas-treatment-technologies
+    name: PFAS treatment technologies
+    category: Emerging technologies
+    summary: PFAS treatment technologies remove per- and polyfluoroalkyl substances from drinking water. The established options are granular activated carbon, anion exchange resin and high-pressure membranes (nanofiltration and reverse osmosis), and methods that destroy PFAS are under development.
+    details:
+      layer: ot
+      what_it_does: Granular activated carbon and ion exchange resins capture PFAS on the media as water passes through, until the media is exhausted and must be replaced or regenerated. Nanofiltration and reverse osmosis reject PFAS into a concentrate stream. All three move PFAS out of the water without destroying it, so the spent media or concentrate still has to be managed.
+      why_it_matters: PFAS are persistent and have been detected in many water sources. EPA identified granular activated carbon, anion exchange, nanofiltration and reverse osmosis as best available technologies in its 2024 national drinking water regulation for certain PFAS. EPA announced in 2025 that it intended to change parts of that regulation and its compliance timetable, so readers should check the current status with EPA before relying on any specific limit or date.
+      role_in_manufacturing: Added to groundwater and surface water treatment plants, usually after existing treatment. Selection depends on which PFAS are present, other water chemistry, space, cost and residuals handling, and is normally confirmed by pilot testing.
+      related_systems:
+        - Pretreatment to protect media or membranes
+        - Media change-out and residuals handling
+        - Laboratory analysis using EPA drinking water methods for PFAS
+        - Blending and source management
+      safety_considerations: Treatment performance must be tracked through sampling so that media is changed before breakthrough. Changes in water chemistry after new treatment, particularly with membranes, may require adjustment of corrosion control.
+      defensive_practices:
+        - Protect laboratory and monitoring records that show treatment performance
+        - Include new treatment control packages in the asset inventory and network design from the start
+        - Build cybersecurity requirements into the procurement of new treatment systems
+      standards_and_resources:
+        - EPA PFAS resources and the PFAS National Primary Drinking Water Regulation
+        - EPA Drinking Water Treatability Database
+        - EPA interim guidance on destruction and disposal of PFAS
+        - Water Research Foundation PFAS research
+    sources: [epa-pfas, epa-dwreginfo, water-research-foundation]
+    related:
+      - technology:advanced-oxidation-and-membranes
+      - technology:lims
+      - family:pfas
+      - family:adsorbents-and-media
+      - chemical:pfoa
+      - chemical:pfos
+      - chemical:pfhxs
+      - chemical:genx-hfpo-da
+      - chemical:activated-carbon
+      - material:activated-carbon-supply
+      - material:membranes-and-filter-media
+      - safety:corrosion-control
+      - course:lead-and-pfas
+      - "PROTECTED_BY control:cyber-informed-capital-planning"
+      - "REGULATED_BY regulation:pfas-npdwr"
+      - "REGULATED_BY regulation:ucmr"
+    last_verified: 2026-12-20
+
+  - slug: wastewater-based-epidemiology
+    name: Wastewater-based epidemiology
+    category: Emerging technologies
+    summary: Wastewater-based epidemiology, also called wastewater surveillance, tests sewage for traces of pathogens or other health markers to track trends across a whole community. Because people shed many pathogens whether or not they feel ill or seek testing, it can give public health agencies an early, anonymous signal.
+    details:
+      layer: cross
+      what_it_does: Utilities collect samples of untreated wastewater at treatment plants or at points in the sewer network. Laboratories measure genetic material from targets such as the viruses that cause COVID-19 and influenza, and public health agencies interpret the trends alongside clinical data.
+      why_it_matters: It covers everyone connected to the sewer in one sample, does not depend on access to health care or testing behaviour, and can detect rising or falling trends early. In the United States the Centers for Disease Control and Prevention coordinates this work through the National Wastewater Surveillance System.
+      role_in_manufacturing: A public health service to which wastewater utilities contribute by providing routine samples and flow data. It gives treatment plants a new role as community health observatories.
+      related_systems:
+        - Automatic samplers at treatment plant influent
+        - Public health and commercial laboratories
+        - Data platforms and dashboards run by health agencies
+        - Sewershed maps
+      safety_considerations: Sampling raw wastewater exposes workers to the usual biological hazards and requires standard protective practices. Results describe community trends and are not a measure of risk from the water or wastewater service itself.
+      defensive_practices:
+        - Report at community scale and avoid sampling small populations in ways that could identify individuals
+        - Agree data sharing and publication terms with health agencies in writing
+        - Protect sewershed boundary data and sampling schedules appropriately
+      standards_and_resources:
+        - CDC National Wastewater Surveillance System
+        - Water Environment Federation resources on wastewater surveillance
+        - Water Research Foundation research on wastewater surveillance methods
+    sources: [cdc-nwss, wef, water-research-foundation]
+    related:
+      - technology:lims
+      - org:cdc
+      - org:wef
+      - sector:healthcare-and-public-health
+      - facility:wastewater-treatment-plant
+      - facility:wastewater-collection-system
+      - safety:wastewater-worker-health
+      - family:microbial-contaminants
+      - segment:wastewater
+      - guidance:pandemic-and-workforce-continuity
+      - course:water-quality-and-public-health
+      - "PROTECTED_BY control:security-policy"
+    last_verified: 2026-12-20
+
+  - slug: smart-water-networks
+    name: Smart water networks
+    category: Emerging technologies
+    summary: A smart water network is a distribution or collection system fitted with many connected sensors, including pressure, flow, acoustic, level and water quality devices, whose data is combined and analysed so that the utility can see and manage the network in near real time.
+    details:
+      layer: cross
+      what_it_does: Low-power sensors, often battery operated and communicating over cellular or low-power wide-area networks, report to a data platform that integrates them with SCADA, metering, GIS and models to detect bursts, leaks, pressure transients, sewer blockages and overflows.
+      why_it_matters: Networks are the largest and least instrumented part of most utilities. Better visibility helps reduce water loss, energy use, main breaks and sewer overflows and improves response to customers.
+      role_in_manufacturing: Supports pressure management, district metering, real-time control of sewers to reduce overflows, event detection and prioritisation of maintenance.
+      related_systems:
+        - AMI and district meters
+        - Telemetry and Internet of Things communication services
+        - Hydraulic models and digital twins
+        - Cloud data platforms
+      safety_considerations: Automated network control, such as pressure reduction or sewer flow diversion, needs fail-safe behaviour and minimum service constraints, including pressure for fire fighting.
+      defensive_practices:
+        - Inventory every connected device and the service it reports to
+        - Keep sensing networks logically separate from control networks, and treat any link between them as a controlled conduit
+        - Require device authentication, encryption and an update mechanism in procurement
+        - Manage hosted platform accounts with multifactor authentication and least privilege
+        - Plan for device end of life and supplier change
+      standards_and_resources:
+        - NIST Cybersecurity Framework 2.0
+        - NIST guidance on Internet of Things device cybersecurity
+        - AWWA and Water Research Foundation publications on intelligent water systems
+    sources: [nist-csf-2, awwa, water-research-foundation, applied-insight-editorial]
+    related:
+      - technology:ami-smart-metering
+      - technology:advanced-leak-detection
+      - technology:real-time-water-quality-sensing
+      - technology:telemetry-networks
+      - technology:digital-twins
+      - technology:cloud-and-managed-services
+      - facility:transmission-and-distribution-network
+      - facility:combined-sewer-system
+      - safety:pressure-management
+      - safety:sanitary-sewer-overflow-prevention
+      - threat:cloud-and-telemetry-misconfiguration
+      - "PROTECTED_BY control:asset-inventory"
+      - "PROTECTED_BY control:network-segmentation"
+      - "PROTECTED_BY control:supplier-risk-management"
+      - "PROTECTED_BY control:data-encryption-in-transit"
+    last_verified: 2026-12-20
+
+  - slug: zero-trust-for-ot
+    name: Zero trust for operational technology
+    category: Emerging technologies
+    summary: Zero trust is a security approach in which no user or device is trusted simply because it is inside the network. Each request for access is checked against identity, device and context. Applying it to control systems is an evolving practice that must respect the limits of industrial equipment.
+    details:
+      layer: cross
+      what_it_does: Replaces broad network-level trust with specific, verified access. In practice this means strong identity for people and devices, fine-grained segmentation, access granted per session to a particular system, and continuous monitoring.
+      why_it_matters: Many intrusions spread because one foothold inside a network gives wide reach. Zero trust principles reduce that reach. Many controllers and protocols cannot authenticate users or encrypt traffic themselves, so the checks are usually enforced around them, at gateways and zone boundaries.
+      role_in_manufacturing: Most relevant to remote and vendor access, to the boundary between business and control networks, and to new installations. For existing plants it is a direction of travel built on segmentation and access control, not a product to install.
+      related_systems:
+        - Identity and multifactor authentication services
+        - Remote access gateways and jump hosts
+        - Industrial firewalls and micro-segmentation
+        - Network monitoring and asset discovery
+      safety_considerations: Access checks must never prevent an operator from taking urgent action on the process. Local control, emergency access procedures and availability requirements need to be designed in and tested.
+      defensive_practices:
+        - Start with an accurate asset inventory and data flow map
+        - Apply zero trust first to remote access and privileged access
+        - Enforce policy at zone boundaries for devices that cannot authenticate
+        - Keep emergency local access that does not depend on central identity services
+        - Introduce changes gradually under management of change
+      standards_and_resources:
+        - NIST SP 800-207, Zero Trust Architecture
+        - CISA Zero Trust Maturity Model
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+    sources: [nist-sp-800-82r3, isa-62443, cisa-ics, applied-insight-editorial]
+    related:
+      - technology:remote-access-technologies
+      - technology:industrial-firewalls-and-data-diodes
+      - technology:scada
+      - technology:enterprise-it
+      - course:network-segmentation-and-remote-access
+      - threat:remote-access-compromise
+      - threat:default-and-weak-credentials
+      - "PROTECTED_BY control:network-segmentation"
+      - "PROTECTED_BY control:least-privilege"
+      - "PROTECTED_BY control:multi-factor-authentication"
+      - "PROTECTED_BY control:asset-inventory"
+      - "PROTECTED_BY control:ot-network-monitoring"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-20
+
+  - slug: satellite-and-remote-sensing
+    name: Satellite and remote sensing
+    category: Emerging technologies
+    summary: Satellite and remote sensing uses instruments on satellites, aircraft and drones to observe water resources and infrastructure over large areas. Applications include tracking snowpack, drought, reservoir extent, harmful algal blooms, land movement and, more recently, likely leak locations.
+    details:
+      layer: cross
+      what_it_does: Measures reflected light, heat, radar signals or gravity changes to estimate quantities such as snow cover, soil moisture, surface water extent, groundwater storage change, algal pigment concentration and ground subsidence. Drones provide close-range imagery for inspecting dams, tanks, intakes and treatment basins.
+      why_it_matters: Remote sensing gives consistent, wide-area information that ground stations cannot, which helps with water supply forecasting, source water protection and prioritising field work. It complements, and does not replace, ground measurement.
+      role_in_manufacturing: Supports water resources planning, drought and flood preparedness, monitoring of source water quality, watershed and wildfire impact assessment, asset inspection and screening for leaks.
+      related_systems:
+        - Stream gauges, snow sensors and groundwater monitoring wells
+        - GIS
+        - Forecasting and hydrological models
+        - Government and commercial imagery services
+      safety_considerations: Satellite-derived estimates carry uncertainty and may be delayed by cloud cover or processing time. Decisions about treatment or public advisories should be confirmed with sampling. Drone flights must follow aviation rules and site safety procedures.
+      defensive_practices:
+        - Be aware that imagery of utility facilities is widely available and plan physical security accordingly
+        - Protect derived datasets that reveal sensitive infrastructure condition
+        - Manage drone data and any cloud processing under the utility's information security policy
+      standards_and_resources:
+        - USGS Water Resources Mission Area and Landsat programme resources
+        - NOAA National Integrated Drought Information System
+        - EPA Cyanobacteria Assessment Network (CyAN) project resources
+    sources: [usgs-water-resources, noaa-drought, epa-source-water]
+    related:
+      - technology:gis
+      - technology:advanced-leak-detection
+      - technology:real-time-water-quality-sensing
+      - segment:water-resources
+      - material:snowpack-and-reservoir-storage
+      - material:surface-water
+      - material:groundwater
+      - org:usgs
+      - guidance:drought-contingency
+      - guidance:wildfire-preparedness
+      - guidance:climate-adaptation
+      - family:algal-toxins
+      - course:climate-and-drought-resilience
+      - "PROTECTED_BY control:security-policy"
+    last_verified: 2026-12-20

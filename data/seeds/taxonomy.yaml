@@ -1,0 +1,357 @@
+# NAICS 2022 codes used by the Water and Wastewater Systems Intelligence Atlas.
+# Core: Utilities (22) down to Water, Sewage and Other Systems (2213). The other branches are supplier, service and
+# regulator industries shown for context; they are not part of the sector's statistical footprint.
+# Codes and titles checked on 2026-12-20 against the official "2-6 digit 2022 Codes" file published at
+# https://www.census.gov/naics/ . Descriptions and examples are editorial summaries, not the official NAICS definitions.
+system: NAICS2022
+source: census-naics
+last_verified: 2026-12-20
+industries:
+  - code: "22"
+    title: "Utilities"
+    level: 2
+    parent: null
+    description: "Establishments that provide electric power, natural gas, steam supply, water supply and sewage removal. The water and wastewater sector's utilities are classified here when they are privately owned; government-owned utilities are usually counted in public administration statistics instead."
+    examples: ["Electric power", "Natural gas distribution", "Water supply", "Sewage treatment"]
+  - code: "221"
+    title: "Utilities"
+    level: 3
+    parent: "22"
+    description: "The single subsector of Utilities. It groups electric power, natural gas distribution, and water, sewage and other systems."
+    examples: ["Electric power generation, transmission and distribution", "Natural gas distribution", "Water, sewage and other systems"]
+  - code: "2213"
+    title: "Water, Sewage and Other Systems"
+    level: 4
+    parent: "221"
+    description: "The statistical home of water utilities: establishments that operate water treatment plants and water supply systems, sewer systems and sewage treatment facilities, and steam or air-conditioning supply. Business statistics for this group describe mostly private and investor-owned operators, because most U.S. water and wastewater utilities are run by local governments."
+    examples: ["Water supply systems", "Sewage treatment plants", "District steam and cooling"]
+  - code: "22131"
+    title: "Water Supply and Irrigation Systems"
+    level: 5
+    parent: "2213"
+    description: "Establishments that operate water treatment plants and water supply systems: pumping stations, aqueducts and distribution mains. The water may be used for drinking, irrigation or other purposes."
+    examples: ["Water treatment plants", "Water distribution systems", "Irrigation systems", "Canal irrigation"]
+  - code: "221310"
+    title: "Water Supply and Irrigation Systems"
+    level: 6
+    parent: "22131"
+    description: "Establishments that operate water treatment plants and water supply systems: pumping stations, aqueducts and distribution mains. The water may be used for drinking, irrigation or other purposes."
+    examples: ["Water treatment plants", "Water distribution systems", "Irrigation systems", "Canal irrigation"]
+  - code: "22132"
+    title: "Sewage Treatment Facilities"
+    level: 5
+    parent: "2213"
+    description: "Establishments that operate sewer systems or sewage treatment facilities that collect, treat and dispose of waste."
+    examples: ["Sewer systems", "Sewage treatment plants", "Sewage disposal plants"]
+  - code: "221320"
+    title: "Sewage Treatment Facilities"
+    level: 6
+    parent: "22132"
+    description: "Establishments that operate sewer systems or sewage treatment facilities that collect, treat and dispose of waste."
+    examples: ["Sewer systems", "Sewage treatment plants", "Sewage disposal plants"]
+  - code: "22133"
+    title: "Steam and Air-Conditioning Supply"
+    level: 5
+    parent: "2213"
+    description: "Establishments that provide steam, heated air or cooled air, often through district systems. Not part of the water and wastewater critical infrastructure sector, but included in NAICS 2213 totals."
+    examples: ["District heating", "District cooling", "Steam supply"]
+  - code: "221330"
+    title: "Steam and Air-Conditioning Supply"
+    level: 6
+    parent: "22133"
+    description: "Establishments that provide steam, heated air or cooled air, often through district systems. Not part of the water and wastewater critical infrastructure sector, but included in NAICS 2213 totals."
+    examples: ["District heating", "District cooling", "Steam supply"]
+  - code: "237"
+    title: "Heavy and Civil Engineering Construction"
+    level: 3
+    parent: null
+    description: "Establishments whose main activity is building engineering projects such as utility systems, highways and bridges. Related to the water sector through the contractors that build and renew its pipes and plants."
+    examples: ["Utility system construction", "Highway, street and bridge construction"]
+  - code: "2371"
+    title: "Utility System Construction"
+    level: 4
+    parent: "237"
+    description: "Establishments that build distribution lines and related structures for utilities such as water, sewer, oil, gas, power and communications."
+    examples: ["Water and sewer line construction", "Oil and gas pipeline construction", "Power and communication line construction"]
+  - code: "23711"
+    title: "Water and Sewer Line and Related Structures Construction"
+    level: 5
+    parent: "2371"
+    description: "Establishments that build water and sewer lines, mains, pumping stations, treatment plants and storage tanks. These are the contractors that deliver much of the sector's capital programme."
+    examples: ["Water main construction", "Sewer line construction", "Treatment plant construction", "Pumping station construction", "Water well drilling", "Storage tank construction"]
+  - code: "237110"
+    title: "Water and Sewer Line and Related Structures Construction"
+    level: 6
+    parent: "23711"
+    description: "Establishments that build water and sewer lines, mains, pumping stations, treatment plants and storage tanks. These are the contractors that deliver much of the sector's capital programme."
+    examples: ["Water main construction", "Sewer line construction", "Treatment plant construction", "Pumping station construction", "Water well drilling", "Storage tank construction"]
+  - code: "562"
+    title: "Waste Management and Remediation Services"
+    level: 3
+    parent: null
+    description: "Establishments that collect, treat and dispose of waste materials. Related to the water sector through septage, sludge and other residuals services."
+    examples: ["Waste collection", "Waste treatment and disposal", "Remediation services"]
+  - code: "5622"
+    title: "Waste Treatment and Disposal"
+    level: 4
+    parent: "562"
+    description: "Establishments that operate treatment and disposal facilities for hazardous and non-hazardous waste."
+    examples: ["Landfills", "Incinerators", "Other nonhazardous waste treatment"]
+  - code: "56221"
+    title: "Waste Treatment and Disposal"
+    level: 5
+    parent: "5622"
+    description: "Establishments that operate treatment and disposal facilities for hazardous and non-hazardous waste."
+    examples: ["Landfills", "Incinerators", "Other nonhazardous waste treatment"]
+  - code: "562219"
+    title: "Other Nonhazardous Waste Treatment and Disposal"
+    level: 6
+    parent: "56221"
+    description: "Establishments that treat or dispose of non-hazardous waste other than by landfill or combustion; some handle sludges and residuals from water and wastewater treatment."
+    examples: ["Compost facilities", "Non-hazardous sludge treatment", "Waste transfer and processing"]
+  - code: "5629"
+    title: "Remediation and Other Waste Management Services"
+    level: 4
+    parent: "562"
+    description: "Establishments that provide remediation and other waste management services."
+    examples: ["Remediation services", "Materials recovery", "Septic tank services"]
+  - code: "56299"
+    title: "All Other Waste Management Services"
+    level: 5
+    parent: "5629"
+    description: "Establishments that provide waste management services not classified elsewhere."
+    examples: ["Septic tank services", "Other miscellaneous waste management"]
+  - code: "562991"
+    title: "Septic Tank and Related Services"
+    level: 6
+    parent: "56299"
+    description: "Establishments that pump, clean and service septic tanks, cesspools and portable toilets: the service industry behind decentralized wastewater treatment."
+    examples: ["Septic tank pumping", "Septic system servicing", "Portable toilet servicing"]
+  - code: "562998"
+    title: "All Other Miscellaneous Waste Management Services"
+    level: 6
+    parent: "56299"
+    description: "Establishments that provide miscellaneous waste management services, including sewer and storm drain cleaning."
+    examples: ["Sewer cleaning and rodding", "Storm basin cleaning", "Catch basin cleaning"]
+  - code: "333"
+    title: "Machinery Manufacturing"
+    level: 3
+    parent: null
+    description: "Establishments that make industrial and commercial machinery. Related to the water sector as the source of pumps and treatment equipment."
+    examples: ["Pumps and compressors", "Commercial and service industry machinery"]
+  - code: "3339"
+    title: "Other General Purpose Machinery Manufacturing"
+    level: 4
+    parent: "333"
+    description: "Establishments that make general purpose machinery such as pumps, compressors and material handling equipment."
+    examples: ["Pumps", "Compressors", "Material handling equipment"]
+  - code: "33391"
+    title: "Pump and Compressor Manufacturing"
+    level: 5
+    parent: "3339"
+    description: "Establishments that make pumps, pumping equipment and compressors."
+    examples: ["Pumps and pumping equipment", "Air and gas compressors"]
+  - code: "333914"
+    title: "Measuring, Dispensing, and Other Pumping Equipment Manufacturing"
+    level: 6
+    parent: "33391"
+    description: "Establishments that make measuring, dispensing and other pumping equipment, including the general purpose pumps used throughout water and wastewater systems."
+    examples: ["Centrifugal pumps", "Submersible pumps", "Metering and dosing pumps", "Pump parts"]
+  - code: "3333"
+    title: "Commercial and Service Industry Machinery Manufacturing"
+    level: 4
+    parent: "333"
+    description: "Establishments that make commercial and service industry machinery."
+    examples: ["Water treatment equipment (commercial)", "Optical instruments", "Other service industry machinery"]
+  - code: "33331"
+    title: "Commercial and Service Industry Machinery Manufacturing"
+    level: 5
+    parent: "3333"
+    description: "Establishments that make commercial and service industry machinery, a class that includes some water treatment and purification equipment."
+    examples: ["Water purification equipment", "Water softening equipment", "Other service industry machinery"]
+  - code: "333310"
+    title: "Commercial and Service Industry Machinery Manufacturing"
+    level: 6
+    parent: "33331"
+    description: "Establishments that make commercial and service industry machinery, a class that includes some water treatment and purification equipment."
+    examples: ["Water purification equipment", "Water softening equipment", "Other service industry machinery"]
+  - code: "334"
+    title: "Computer and Electronic Product Manufacturing"
+    level: 3
+    parent: null
+    description: "Establishments that make computers, communications equipment and measuring and control instruments. Related to the water sector as the source of controllers, analysers and meters."
+    examples: ["Measuring and control instruments", "Communications equipment", "Semiconductors"]
+  - code: "3345"
+    title: "Navigational, Measuring, Electromedical, and Control Instruments Manufacturing"
+    level: 4
+    parent: "334"
+    description: "Establishments that make navigational, measuring, electromedical and control instruments."
+    examples: ["Process control instruments", "Fluid meters", "Laboratory analytical instruments"]
+  - code: "33451"
+    title: "Navigational, Measuring, Electromedical, and Control Instruments Manufacturing"
+    level: 5
+    parent: "3345"
+    description: "Establishments that make navigational, measuring, electromedical and control instruments."
+    examples: ["Process control instruments", "Fluid meters", "Laboratory analytical instruments"]
+  - code: "334513"
+    title: "Instruments and Related Products Manufacturing for Measuring, Displaying, and Controlling Industrial Process Variables"
+    level: 6
+    parent: "33451"
+    description: "Establishments that make instruments that measure, display and control industrial process variables: the controllers, transmitters and analysers found in treatment plants."
+    examples: ["Programmable controllers and process control instruments", "Flow, level and pressure transmitters", "Water quality analysers"]
+  - code: "334514"
+    title: "Totalizing Fluid Meter and Counting Device Manufacturing"
+    level: 6
+    parent: "33451"
+    description: "Establishments that make totalizing fluid meters and counting devices, including the meters that measure customers' water use."
+    examples: ["Water meters", "Gas meters", "Flow totalizers"]
+  - code: "325"
+    title: "Chemical Manufacturing"
+    level: 3
+    parent: null
+    description: "Establishments that transform raw materials by chemical processes. Related to the water sector as the source of treatment chemicals; see the Chemical sector Atlas for detail."
+    examples: ["Basic chemicals", "Water treatment compounds"]
+  - code: "3259"
+    title: "Other Chemical Product and Preparation Manufacturing"
+    level: 4
+    parent: "325"
+    description: "Establishments that make chemical products not classified elsewhere."
+    examples: ["Water treatment compounds", "Other chemical preparations"]
+  - code: "32599"
+    title: "All Other Chemical Product and Preparation Manufacturing"
+    level: 5
+    parent: "3259"
+    description: "Establishments that make miscellaneous chemical products and preparations."
+    examples: ["Water treatment compounds", "Other chemical preparations"]
+  - code: "325998"
+    title: "All Other Miscellaneous Chemical Product and Preparation Manufacturing"
+    level: 6
+    parent: "32599"
+    description: "Establishments that make miscellaneous chemical products and preparations, a class that includes formulated water treatment compounds."
+    examples: ["Water treatment compounds", "Other chemical preparations"]
+  - code: "331"
+    title: "Primary Metal Manufacturing"
+    level: 3
+    parent: null
+    description: "Establishments that smelt and refine metals and make basic metal products. Related to the water sector as a source of pipe."
+    examples: ["Iron and steel pipe", "Foundry products"]
+  - code: "3312"
+    title: "Steel Product Manufacturing from Purchased Steel"
+    level: 4
+    parent: "331"
+    description: "Establishments that make steel products from purchased steel."
+    examples: ["Steel pipe and tube", "Rolled and drawn steel"]
+  - code: "33121"
+    title: "Iron and Steel Pipe and Tube Manufacturing from Purchased Steel"
+    level: 5
+    parent: "3312"
+    description: "Establishments that make iron and steel pipe and tube from purchased steel."
+    examples: ["Steel water pipe", "Steel tube"]
+  - code: "331210"
+    title: "Iron and Steel Pipe and Tube Manufacturing from Purchased Steel"
+    level: 6
+    parent: "33121"
+    description: "Establishments that make iron and steel pipe and tube from purchased steel."
+    examples: ["Steel water pipe", "Steel tube"]
+  - code: "326"
+    title: "Plastics and Rubber Products Manufacturing"
+    level: 3
+    parent: null
+    description: "Establishments that make goods by processing plastics and rubber. Related to the water sector as a source of plastic pipe."
+    examples: ["Plastics pipe and fittings"]
+  - code: "3261"
+    title: "Plastics Product Manufacturing"
+    level: 4
+    parent: "326"
+    description: "Establishments that make plastics products."
+    examples: ["Plastics pipe and fittings", "Plastics packaging", "Other plastics products"]
+  - code: "32612"
+    title: "Plastics Pipe, Pipe Fitting, and Unlaminated Profile Shape Manufacturing"
+    level: 5
+    parent: "3261"
+    description: "Establishments that make plastics pipe, pipe fittings and unlaminated profile shapes."
+    examples: ["PVC pipe", "Polyethylene pipe", "Pipe fittings"]
+  - code: "326122"
+    title: "Plastics Pipe and Pipe Fitting Manufacturing"
+    level: 6
+    parent: "32612"
+    description: "Establishments that make plastics pipe and pipe fittings, widely used in water mains, service lines and sewers."
+    examples: ["PVC pipe", "Polyethylene pipe", "Pipe fittings"]
+  - code: "541"
+    title: "Professional, Scientific, and Technical Services"
+    level: 3
+    parent: null
+    description: "Establishments that provide professional, scientific and technical services. Related to the water sector through engineering, laboratory and research services."
+    examples: ["Engineering services", "Testing laboratories", "Research and development"]
+  - code: "5413"
+    title: "Architectural, Engineering, and Related Services"
+    level: 4
+    parent: "541"
+    description: "Establishments that provide architectural, engineering and related services."
+    examples: ["Engineering services", "Testing laboratories", "Surveying and mapping"]
+  - code: "54133"
+    title: "Engineering Services"
+    level: 5
+    parent: "5413"
+    description: "Establishments that apply engineering principles to the design, development and use of structures, systems and processes, including the consulting engineers who plan and design water and wastewater facilities."
+    examples: ["Civil engineering", "Environmental engineering", "Process and control system design"]
+  - code: "541330"
+    title: "Engineering Services"
+    level: 6
+    parent: "54133"
+    description: "Establishments that apply engineering principles to the design, development and use of structures, systems and processes, including the consulting engineers who plan and design water and wastewater facilities."
+    examples: ["Civil engineering", "Environmental engineering", "Process and control system design"]
+  - code: "54138"
+    title: "Testing Laboratories and Services"
+    level: 5
+    parent: "5413"
+    description: "Establishments that perform physical, chemical and other analytical testing, including commercial laboratories that analyse drinking water and wastewater samples."
+    examples: ["Drinking water testing", "Environmental laboratories", "Materials testing"]
+  - code: "541380"
+    title: "Testing Laboratories and Services"
+    level: 6
+    parent: "54138"
+    description: "Establishments that perform physical, chemical and other analytical testing, including commercial laboratories that analyse drinking water and wastewater samples."
+    examples: ["Drinking water testing", "Environmental laboratories", "Materials testing"]
+  - code: "5417"
+    title: "Scientific Research and Development Services"
+    level: 4
+    parent: "541"
+    description: "Establishments that conduct original investigation to gain new knowledge or apply research findings."
+    examples: ["Physical and engineering sciences research", "Life sciences research"]
+  - code: "54171"
+    title: "Research and Development in the Physical, Engineering, and Life Sciences"
+    level: 5
+    parent: "5417"
+    description: "Establishments that conduct research and experimental development in the physical, engineering and life sciences."
+    examples: ["Water treatment research", "Environmental science research"]
+  - code: "541715"
+    title: "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)"
+    level: 6
+    parent: "54171"
+    description: "Establishments that conduct research and experimental development in the physical, engineering and life sciences other than nanotechnology and biotechnology."
+    examples: ["Water treatment research", "Environmental science research"]
+  - code: "924"
+    title: "Administration of Environmental Quality Programs"
+    level: 3
+    parent: null
+    description: "Government establishments that administer environmental quality programmes. Related to the water sector as its regulators."
+    examples: ["Water quality regulation", "Environmental protection agencies"]
+  - code: "9241"
+    title: "Administration of Environmental Quality Programs"
+    level: 4
+    parent: "924"
+    description: "Government establishments that administer environmental quality programmes."
+    examples: ["Air and water resource programmes", "Conservation programmes"]
+  - code: "92411"
+    title: "Administration of Air and Water Resource and Solid Waste Management Programs"
+    level: 5
+    parent: "9241"
+    description: "Government establishments that administer, regulate and enforce air and water resource and solid waste management programmes, including drinking water and water pollution control programmes."
+    examples: ["State drinking water programmes", "Water pollution control agencies", "Environmental protection agencies"]
+  - code: "924110"
+    title: "Administration of Air and Water Resource and Solid Waste Management Programs"
+    level: 6
+    parent: "92411"
+    description: "Government establishments that administer, regulate and enforce air and water resource and solid waste management programmes, including drinking water and water pollution control programmes."
+    examples: ["State drinking water programmes", "Water pollution control agencies", "Environmental protection agencies"]

@@ -1,0 +1,406 @@
+# Sector-level and category-level relationships only. No utilities, facilities, locations,
+# quantities or operational dependency chains. Link widths in diagrams are NOT quantitative.
+# evidence_status: documented = described in the cited public source;
+#                  widely_accepted = general industry knowledge, not tied to one citation;
+#                  illustrative = simplified teaching example.
+# NOTE on `direction`: the loader keys on the strings `from_chemical` / `to_chemical`, inherited from the
+# Chemical Intelligence Atlas. In this file they mean FROM / TO the Water and Wastewater Systems sector.
+cross_sector:
+  - sector: chemical
+    flows:
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "treatment chemicals", description: "Chemical manufacturers supply the disinfectants, coagulants, pH and corrosion control chemicals, oxidants, polymers and adsorbents that water and wastewater treatment depend on every day."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "process, cooling and utility water", description: "Chemical plants use large volumes of water for cooling, steam, washing and as a process input, drawn from their own intakes or from public systems."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "industrial wastewater treatment", description: "Some chemical facilities discharge pretreated wastewater to public sewers under industrial pretreatment permits."}
+    direct_dependencies: [Treatment plants cannot meet disinfection and clarification requirements without a continuous supply of treatment chemicals, Chemical plants depend on reliable water supply and on permitted wastewater discharge]
+    indirect_dependencies: [Production of chlorine and caustic soda depends on electricity and salt, Carbon dioxide used for pH control is largely a by-product of other industries, Treatment chemical delivery depends on rail and truck transport]
+    economic_significance: Treatment chemicals are a modest share of chemical sector output but one of the larger operating costs of a water utility after labour and energy. A small number of products, especially chlorine-based disinfectants, have no quick substitute.
+    shared_infrastructure: [Rivers, reservoirs and aquifers, Rail and truck delivery, Electric power]
+    resilience_considerations: [Hold enough chemical storage to ride through delivery interruptions, Qualify alternate suppliers and alternate products certified for drinking water use in advance, Share early warning of supply constraints between suppliers and utilities, Protect source waters from upstream chemical storage and spills]
+    cooperation_opportunities: [Advance communication about shortages and force majeure events, Mutual aid among utilities for chemical sharing, Local emergency planning committees, Source water protection planning with upstream facilities]
+    public_research: [epa-water-resilience, cisa-sectors, csb]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-water-sector, epa-water-resilience, nsf-ansi-60-61, cisa-sectors]
+
+  - sector: commercial-facilities
+    flows:
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "potable water, fire protection water and sewer service", description: "Offices, hotels, shopping centres, stadiums and entertainment venues need water for drinking, sanitation, cooling, food service and sprinkler systems, and sewer service to stay open."}
+      - {direction: to_chemical, type: DEPENDS_ON_CATEGORY, exchanged: "customer revenue and demand patterns", description: "Commercial customers are an important part of the rate base, and their daily and seasonal demand shapes how systems are sized and operated."}
+    direct_dependencies: [Public venues cannot legally or safely operate without water and sanitation, Building fire sprinkler systems depend on distribution system pressure]
+    indirect_dependencies: [Building cooling towers and plumbing need good management to control Legionella, Large events create short peaks in water demand and sewer flow]
+    economic_significance: A water outage or boil water notice closes restaurants, hotels and venues quickly, so local commerce is highly sensitive to water service reliability.
+    shared_infrastructure: [Local water mains and sewers, Local power and road networks, Local fire and emergency services]
+    resilience_considerations: [Large buildings should have water management plans and know what to do under a boil water or do-not-use notice, Flushing building plumbing after prolonged low occupancy, Backflow prevention at commercial connections protects the public system]
+    cooperation_opportunities: [Advance notice of planned shutdowns to large customers, Cross-connection control programmes, Water efficiency programmes for commercial buildings]
+    public_research: [cisa-sectors, cdc-drinking-water, epa-watersense]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, cisa-water-sector, applied-insight-editorial]
+
+  - sector: communications
+    flows:
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "voice and data connectivity for telemetry and operations", description: "Utilities use cellular, radio, fibre and leased-line services to bring data from remote wells, tanks and pump stations to the control centre, to dispatch crews and to notify the public."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "water for cooling and facility operation", description: "Switching centres and other communications facilities use water for cooling, fire protection and sanitation."}
+    direct_dependencies: [Remote monitoring and control depend on telecommunications links, Public notification and emergency coordination depend on working communications]
+    indirect_dependencies: [Communications networks depend on electric power and backup fuel, Many control system vendors deliver support over communications networks]
+    economic_significance: Communications is a universal operating input for utilities. Loss of telemetry does not usually stop water production, but it forces staff to visit sites and operate with less information.
+    shared_infrastructure: [Electric power, Rights of way and utility poles, Elevated water tanks that host antennas]
+    resilience_considerations: [Design remote sites to fail safely and keep running on local control when telemetry is lost, Keep alternate means of reaching staff and responders, Protect telemetry links from interference and unauthorised access]
+    cooperation_opportunities: [Priority restoration planning with carriers, Enrolment in government priority telecommunications services, Inclusion of communications loss in exercises]
+    public_research: [cisa-sectors, nist-sp-800-82r3]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-water-sector, epa-water-sector-plan, nist-sp-800-82r3]
+
+  - sector: critical-manufacturing
+    flows:
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "pipe, pumps, motors, valves and electrical equipment", description: "Water systems are built from manufactured pipe, pumps, motors, valves, switchgear, generators and transformers."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "process water and industrial wastewater service", description: "Metal, machinery, electrical equipment and vehicle manufacturers use water in production and discharge wastewater to sewers under pretreatment requirements."}
+    direct_dependencies: [Utilities need replacement equipment and spare parts to repair failures, Manufacturing plants need reliable water supply and wastewater discharge]
+    indirect_dependencies: [Long lead times for large pumps, motors, transformers and electrical gear set the pace of repairs, Domestic content requirements on federally funded projects influence sourcing]
+    economic_significance: Water infrastructure is capital intensive and long lived, so utilities are steady buyers of heavy equipment and pipe; manufacturers in turn are often among a system's largest customers.
+    shared_infrastructure: [Freight rail and trucking, Electric power, Industrial automation technologies and suppliers]
+    resilience_considerations: [Identify equipment with long replacement lead times and plan spares accordingly, Standardise equipment where practical so parts can be shared, Use mutual aid networks to borrow pumps and generators]
+    cooperation_opportunities: [Sharing lessons on operational technology security since both sectors use similar control systems, Supplier continuity planning, Industrial water efficiency and reuse projects]
+    public_research: [cisa-sectors, epa-dwinsa, epa-cwns]
+    confidence: high
+    evidence_status: widely_accepted
+    sources: [cisa-water-sector, cisa-sectors, applied-insight-editorial]
+
+  - sector: dams
+    flows:
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "stored source water and flood protection", description: "Dams and reservoirs store raw water for many surface water systems, regulate river flows for downstream intakes and protect riverside treatment plants from floods."}
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "hydropower", description: "Hydroelectric generation contributes to the regional electricity supply that treatment and pumping rely on."}
+      - {direction: from_chemical, type: DEPENDS_ON_CATEGORY, exchanged: "ownership, operation and funding of water supply dams", description: "Many water utilities own and operate water supply dams themselves and pay for storage in federal reservoirs."}
+    direct_dependencies: [Surface water systems depend on reservoir storage through dry seasons and droughts, Intakes and treatment plants depend on managed river levels]
+    indirect_dependencies: [Reservoir operations balance water supply against flood control, hydropower, recreation and environmental flows, Sediment and algal conditions in reservoirs affect treatment]
+    economic_significance: Reservoir storage is the foundation of water supply reliability in much of the country, especially in the West, and dam safety obligations are a significant cost for utilities that own dams.
+    shared_infrastructure: [Reservoirs and river systems, Inland waterways, Regional power grids]
+    resilience_considerations: [Drought contingency planning tied to reservoir levels, Dam safety inspection and emergency action plans, Planning for intake operation at low reservoir levels, Flood scenarios in treatment plant emergency plans]
+    cooperation_opportunities: [Coordinated reservoir operations among water, power and flood agencies, Watershed protection partnerships, Joint drought and flood exercises]
+    public_research: [usbr, usace, noaa-drought]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-water-sector, usbr, usace, cisa-sectors]
+
+  - sector: defense-industrial-base
+    flows:
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "water and wastewater service for defence production", description: "Defence manufacturers, shipyards and military installations depend on water supply and wastewater service, often from the surrounding public utility."}
+      - {direction: to_chemical, type: DEPENDS_ON_CATEGORY, exchanged: "large-customer demand and installation partnerships", description: "Installations and defence plants can be among a community's largest water customers and sometimes partner with utilities on infrastructure."}
+    direct_dependencies: [Defence production and installations depend on continuous water and wastewater service]
+    indirect_dependencies: [Legacy contamination such as PFAS near some installations affects neighbouring water supplies, Defence suppliers depend on the same local utilities as other manufacturers]
+    economic_significance: Volumes are small nationally, but the consequence of interruption is high for specific missions, which is why installation water resilience receives dedicated attention.
+    shared_infrastructure: [Local water and sewer systems, Electric power, Regional aquifers and watersheds]
+    resilience_considerations: [Joint understanding of how long an installation can operate through a water outage, Coordination on contamination investigation and treatment, Security of utility systems that serve sensitive sites]
+    cooperation_opportunities: [Utility and installation resilience planning, Shared treatment or interconnection projects, Information sharing on threats to utilities serving defence sites]
+    public_research: [cisa-sectors, epa-pfas]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, cisa-water-sector, applied-insight-editorial]
+
+  - sector: emergency-services
+    flows:
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "water for firefighting", description: "Public water systems supply fire hydrants and building sprinkler systems; flow and pressure in the distribution system largely determine firefighting capability in towns and cities."}
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "fire, hazardous materials, law enforcement and emergency management response", description: "Responders support utilities during chemical releases, security incidents and disasters, and emergency managers coordinate resources such as generators and bottled water."}
+    direct_dependencies: [Fire departments depend on hydrant flow and pressure, Utilities depend on responders for chemical emergencies and security incidents, Emergency operations centres depend on utilities for status information]
+    indirect_dependencies: [Emergency shelters and responder facilities need water and sanitation, A large fire can draw down storage and reduce pressure for other users]
+    economic_significance: Fire protection is one of the main reasons distribution systems are sized as they are, and community fire insurance ratings take water supply into account.
+    shared_infrastructure: [Hydrants and distribution mains, Public alerting and 911 systems, Roads, Mutual aid networks]
+    resilience_considerations: [Tell the fire service promptly about pressure loss, main breaks and out-of-service hydrants, Pre-incident planning for treatment chemical hazards, Wildfire planning that covers power loss and system isolation, Joint drills and agreed communication procedures]
+    cooperation_opportunities: [Local emergency planning committees, Utility seats in emergency operations centres, Shared incident command training, Hydrant inspection and flow testing programmes]
+    public_research: [fema-preparedness, fema-nims, epa-epcra]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-water-sector, epa-water-sector-plan, fema-nims, epa-epcra]
+
+  - sector: energy
+    flows:
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "electricity", description: "Electricity runs the pumps, blowers, treatment equipment and control systems of water and wastewater utilities; energy is typically one of their largest operating costs."}
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "fuels", description: "Diesel and natural gas power backup generators, vehicles and some process equipment."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "cooling, process and boiler water", description: "Thermoelectric power plants, refineries and fuel producers use water for cooling and processing, and some use reclaimed water from wastewater plants."}
+    direct_dependencies: [Treatment and pumping stop without electricity unless backup power is available, Backup generators depend on fuel delivery during long outages, Many power plants and refineries depend on water supply for cooling]
+    indirect_dependencies: [Energy prices feed directly into water rates, Drought can constrain both hydropower and power plant cooling, Wastewater plants can generate energy from biogas]
+    economic_significance: The two sectors are tightly coupled, a relationship often called the energy-water nexus. Thermoelectric power is one of the largest categories of water withdrawal in the United States, and water utilities are significant electricity customers.
+    shared_infrastructure: [Electric distribution networks, Reservoirs and rivers, Rights of way, Natural gas distribution]
+    resilience_considerations: [Backup power sized and tested for critical treatment and pumping, Fuel supply contracts and storage for extended outages, Registration of water facilities as critical loads with the power provider, Planning for regional events that affect power and water together]
+    cooperation_opportunities: [Coordinated restoration priorities after regional outages, Demand response and energy efficiency programmes, Biogas and other on-site generation at wastewater plants, Use of reclaimed water for power plant cooling]
+    public_research: [usgs-water-use, epa-water-resilience, cisa-sectors]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-water-sector, epa-water-resilience, usgs-water-use, cisa-sectors]
+
+  - sector: financial-services
+    flows:
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "capital, payments, insurance and credit ratings", description: "Municipal bond markets, banks, state revolving funds and insurers finance long-lived water infrastructure; payment systems collect customer bills."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "water for cooling and facility operation", description: "Data centres and office buildings of financial institutions depend on water for cooling, sanitation and fire protection."}
+    direct_dependencies: [Capital programmes depend on access to bond markets and loan programmes, Customer billing and payroll depend on payment systems]
+    indirect_dependencies: [Credit ratings influence borrowing cost and therefore rates, Cyber insurance requirements influence security investment, Affordability constrains the revenue available for reinvestment]
+    economic_significance: Water utilities are among the most capital-intensive public services, so the cost and availability of long-term financing shapes what can be built and what customers pay.
+    shared_infrastructure: [Communications and information technology networks, Electronic payment systems]
+    resilience_considerations: [Financial reserves and emergency credit to fund disaster recovery before reimbursement arrives, Contingency plans for payment system interruptions, Verification procedures to resist payment fraud and business email compromise]
+    cooperation_opportunities: [State revolving fund and federal credit programmes, Insurer loss-prevention advice, Sharing fraud and cyber threat awareness]
+    public_research: [epa-srf, epa-wifia, cbo-infrastructure]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [epa-srf, epa-wifia, cisa-sectors, applied-insight-editorial]
+
+  - sector: food-and-agriculture
+    flows:
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "potable and process water", description: "Food and beverage processors need water of drinking quality as an ingredient and for washing and sanitation, and restaurants and grocers need it to operate."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "reclaimed water and biosolids", description: "Treated wastewater is reused for irrigation in some regions, and treated biosolids are applied to farmland as a soil amendment under federal and state rules."}
+      - {direction: to_chemical, type: DEPENDS_ON_CATEGORY, exchanged: "watershed conditions and high-strength wastewater", description: "Farming practices affect nutrient, sediment and pesticide levels in source waters, and food processors send high-strength wastewater to public treatment plants."}
+    direct_dependencies: [Food processing cannot operate under a boil water or do-not-use notice without special measures, Wastewater utilities depend on outlets for biosolids, Source water quality depends on land management in the watershed]
+    indirect_dependencies: [Irrigation and municipal supply draw on the same rivers and aquifers, Nutrient runoff drives harmful algal blooms that affect drinking water treatment, Concerns about contaminants in biosolids affect land application]
+    economic_significance: Irrigation is one of the largest categories of water withdrawal in the United States, mostly self-supplied, so agriculture and public supply are linked chiefly through shared water resources rather than through utility sales.
+    shared_infrastructure: [Rivers, reservoirs and aquifers, Irrigation canals and conveyance, Rural roads and power]
+    resilience_considerations: [Drought planning and water allocation arrangements, Source water protection partnerships with farmers, Alternative outlets for biosolids, Notification arrangements for food processors during water quality events]
+    cooperation_opportunities: [Watershed nutrient reduction programmes, Agricultural water reuse projects, Rural water and wastewater funding programmes, Coordination with processors on pretreatment]
+    public_research: [usgs-water-use, epa-biosolids, epa-water-reuse, epa-source-water]
+    confidence: high
+    evidence_status: documented
+    sources: [usgs-water-use, epa-biosolids, epa-water-reuse, epa-source-water]
+
+  - sector: government-services-and-facilities
+    flows:
+      - {direction: to_chemical, type: DEPENDS_ON_CATEGORY, exchanged: "ownership, regulation, permitting and funding", description: "Most water and wastewater systems are owned by local governments, and federal, state and tribal agencies set standards, issue permits, inspect systems and provide grants and loans."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "water and wastewater service for public buildings", description: "Schools, courthouses, offices, prisons and other public facilities depend on water and sanitation to stay open."}
+    direct_dependencies: [Utilities depend on governing boards and councils for rates, budgets and staffing, Utilities depend on regulators for permits and approvals, Schools and public buildings close when water service fails]
+    indirect_dependencies: [Public procurement and civil service rules shape how quickly utilities can buy and hire, Election cycles affect long-term rate and investment decisions]
+    economic_significance: Water service in the United States is predominantly a local government function funded by customer rates, with federal and state programmes providing a smaller share of capital.
+    shared_infrastructure: [Municipal information technology networks and business systems, Public works yards and fleets, Emergency operations centres]
+    resilience_considerations: [Separation of utility control systems from general municipal networks, Continuity of government planning that includes water service, Lead testing and water management in schools and public buildings]
+    cooperation_opportunities: [State and federal technical assistance for small systems, Shared services among neighbouring local governments, Coordinated capital planning with roads and other public works]
+    public_research: [epa-sdwa, epa-cwa, census-govs, gao-water]
+    confidence: high
+    evidence_status: documented
+    sources: [epa-sdwa, epa-cwa, epa-water-sector-plan, census-govs]
+
+  - sector: healthcare-and-public-health
+    flows:
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "safe water and sanitation for patient care", description: "Hospitals, dialysis centres, clinics and nursing homes need a continuous supply of safe water for drinking, hygiene, sterilisation, dialysis, cooling and fire protection, and sewer service to remain open."}
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "disease surveillance and health advice", description: "Public health agencies detect waterborne illness, advise on boil water and do-not-drink notices, and set health-based guidance."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "wastewater samples for public health surveillance", description: "Wastewater utilities provide samples that public health agencies test to track infectious disease trends in communities."}
+    direct_dependencies: [Hospitals may have to divert patients or evacuate when water service is lost, Dialysis and sterilisation need water of consistent quality and advance notice of treatment changes, Utilities depend on health agencies to recognise and investigate waterborne illness]
+    indirect_dependencies: [Community health depends on safe drinking water and sanitation, Building plumbing in healthcare facilities needs management to control Legionella]
+    economic_significance: Safe water is a foundation of public health, and the cost of a waterborne outbreak or a hospital evacuation far exceeds the cost of prevention.
+    shared_infrastructure: [Local water mains and sewers, Laboratories, Public alerting systems]
+    resilience_considerations: [Healthcare facilities need emergency water supply plans, Utilities should know which customers are critical and how to reach them, Agreed procedures for issuing and lifting public notices, Notify dialysis providers before changing disinfectant]
+    cooperation_opportunities: [Joint outbreak investigation protocols, Hospital emergency water supply planning, Wastewater-based disease surveillance programmes, Community fluoridation and lead exposure reduction programmes]
+    public_research: [cdc-drinking-water, cdc-nwss, who-drinking-water]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-water-sector, cdc-drinking-water, cdc-nwss, epa-water-sector-plan]
+
+  - sector: information-technology
+    flows:
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "hardware, software, cloud and managed services", description: "Utilities rely on IT products and services for control systems, business systems, billing, mapping, laboratory and asset management, increasingly delivered as cloud services."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "water for data centre cooling", description: "Data centres use water, in some places reclaimed water, for cooling."}
+    direct_dependencies: [Control systems and business systems depend on vendor software, updates and support, Small systems often depend on outside integrators and managed service providers]
+    indirect_dependencies: [Vulnerabilities in widely used products affect many utilities at once, Remote vendor access creates a path into utility networks, Growth in data centres adds water demand in some regions]
+    economic_significance: Digital technology is a growing share of utility spending and a main route to efficiency, while data centres are becoming notable water customers in some communities.
+    shared_infrastructure: [Communications networks, Electric power, Cloud platforms]
+    resilience_considerations: [Ability to operate manually if digital systems are unavailable, Offline backups of control system configurations, Contract terms on security and incident notification for vendors, Timely patching balanced against operational risk]
+    cooperation_opportunities: [Secure-by-design commitments from control system vendors, Vulnerability disclosure and advisories, Free and low-cost cybersecurity services for small systems, Reclaimed water supply for data centres]
+    public_research: [cisa-water-cyber, epa-water-cyber, nist-sp-800-82r3, nist-csf-2]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-water-cyber, epa-water-cyber, nist-sp-800-82r3, awwa-cyber]
+
+  - sector: nuclear
+    flows:
+      - {direction: from_chemical, type: DEPENDS_ON_CATEGORY, exchanged: "shared water resources for reactor cooling", description: "Nuclear power plants need large and reliable supplies of cooling water, usually self-supplied from rivers, lakes or the sea, drawing on the same water resources as public supply."}
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "electricity and radiological emergency planning", description: "Nuclear generation supplies electricity to the grid that utilities draw on, and emergency planning around plants includes protection of water supplies."}
+    direct_dependencies: [Reactor operation depends on continuous cooling water availability, Water systems inside emergency planning zones take part in radiological emergency planning]
+    indirect_dependencies: [Drought and high water temperatures can limit power plant output, Drinking water standards include limits for radionuclides]
+    economic_significance: The link is mainly through shared water resources and the electricity grid, not through direct sales between the two sectors.
+    shared_infrastructure: [Rivers, lakes and coastal waters, Regional power grids]
+    resilience_considerations: [Drought and low-flow planning on shared rivers, Monitoring and public communication plans for radiological events, Coordination on intake protection]
+    cooperation_opportunities: [Joint participation in radiological emergency exercises, River basin water management, Data sharing on water levels and temperatures]
+    public_research: [usgs-water-use, cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, usgs-water-use, applied-insight-editorial]
+
+  - sector: transportation-systems
+    flows:
+      - {direction: to_chemical, type: SUPPLIES_CATEGORY, exchanged: "delivery of chemicals, fuel, parts and biosolids haulage", description: "Trucks and railways deliver treatment chemicals, fuel and equipment, and carry biosolids and residuals away; crews reach sites by road."}
+      - {direction: from_chemical, type: SUPPLIES_CATEGORY, exchanged: "water and wastewater service for transport facilities", description: "Airports, ports, stations and maintenance depots depend on water, fire protection and sewer service."}
+    direct_dependencies: [Treatment depends on timely chemical deliveries, Crews need road access to reach plants, pump stations and main breaks, Airports and ports cannot operate without water and sanitation]
+    indirect_dependencies: [Water and sewer mains lie under roads so main breaks disrupt traffic and road works disturb pipes, Hazardous materials moving by rail, road and pipeline through watersheds are potential contaminant sources, Road salt affects source water quality]
+    economic_significance: Transport cost and reliability strongly affect delivered chemical prices, and shared corridors mean that road and water infrastructure renewal are best planned together.
+    shared_infrastructure: [Roads, bridges and rights of way, Rail corridors, Stormwater drainage]
+    resilience_considerations: [Chemical and fuel storage to cover periods when roads are impassable, Emergency access arrangements for utility crews during disasters, Spill response planning for transport corridors near intakes]
+    cooperation_opportunities: [Coordinated street and pipe replacement, Priority access for chemical deliveries in emergencies, Joint spill notification arrangements along rivers and rail lines]
+    public_research: [cisa-sectors, epa-source-water]
+    confidence: high
+    evidence_status: widely_accepted
+    sources: [cisa-water-sector, epa-water-resilience, cisa-sectors, applied-insight-editorial]
+
+supply_chain:
+  nodes:
+    # upstream: source waters and purchased inputs
+    - {key: surface-water, label: Surface water, layer: upstream, description: "Rivers, lakes and reservoirs; the source for most large public water systems."}
+    - {key: groundwater, label: Groundwater, layer: upstream, description: "Aquifers reached by wells and springs; the source for most small systems."}
+    - {key: seawater-and-brackish-water, label: Seawater and brackish water, layer: upstream, description: "Saline sources that need desalination before use."}
+    - {key: electricity, label: Electricity, layer: upstream, description: "Power for pumps, blowers, treatment equipment and controls."}
+    - {key: fuel, label: Fuel, layer: upstream, description: "Diesel and natural gas for backup generators, vehicles and some process equipment."}
+    - {key: treatment-chemicals, label: Treatment chemicals, layer: upstream, description: "Disinfectants such as chlorine and hypochlorite, coagulants, pH and corrosion control chemicals, oxidants, polymers and adsorbents."}
+    - {key: carbon-dioxide-and-industrial-gases, label: Carbon dioxide and industrial gases, layer: upstream, description: "Carbon dioxide for pH adjustment and oxygen for ozone generation and aeration."}
+    - {key: pipe-and-fittings, label: "Pipe, valves and fittings", layer: upstream, description: "Iron, plastic, steel and concrete pipe, valves, hydrants, meters and fittings."}
+    - {key: pumps-and-motors, label: "Pumps, motors and electrical equipment", layer: upstream, description: "Pumps, motors, drives, blowers, generators, switchgear and transformers."}
+    - {key: membranes-and-filter-media, label: Membranes and filter media, layer: upstream, description: "Membranes, sand, anthracite, activated carbon and ion exchange resins."}
+    # midstream: utility functions
+    - {key: source-water-supply, label: Source water supply, layer: midstream, description: "Intakes, wells, raw water storage and conveyance to the treatment plant."}
+    - {key: drinking-water-treatment, label: Drinking water treatment, layer: midstream, description: "Removal of particles and contaminants and disinfection to meet drinking water standards."}
+    - {key: treated-water-storage, label: Treated water storage, layer: midstream, description: "Tanks and reservoirs that balance demand, hold fire reserve and maintain pressure."}
+    - {key: water-distribution, label: Water distribution, layer: midstream, description: "Transmission and distribution mains, booster pumping, valves, hydrants and service lines."}
+    - {key: wastewater-collection, label: Wastewater collection, layer: midstream, description: "Sewers and lift stations that carry used water to treatment."}
+    - {key: stormwater-management, label: Stormwater management, layer: midstream, description: "Drains, basins and green infrastructure that manage runoff; combined with sewage in some older cities."}
+    - {key: wastewater-treatment, label: Wastewater treatment, layer: midstream, description: "Physical, biological and chemical treatment of sewage before discharge or reuse."}
+    - {key: biosolids-management, label: Biosolids and residuals management, layer: midstream, description: "Stabilising, dewatering and beneficially using or disposing of treatment solids."}
+    - {key: water-reuse, label: Water reuse, layer: midstream, description: "Further treatment of wastewater effluent for irrigation, industry, groundwater recharge or drinking water supply."}
+    # downstream: customers and receiving environment
+    - {key: residential-customers, label: Residential customers, layer: downstream, description: "Households that use water for drinking, cooking, hygiene and gardens."}
+    - {key: commercial-customers, label: Commercial customers, layer: downstream, description: "Offices, shops, restaurants, hotels and other businesses."}
+    - {key: industrial-customers, label: Industrial customers, layer: downstream, description: "Manufacturers, food processors, power plants and data centres that buy water or discharge to sewers."}
+    - {key: institutional-customers, label: Institutional customers, layer: downstream, description: "Hospitals, schools, universities, prisons and government facilities."}
+    - {key: fire-protection, label: Fire protection, layer: downstream, description: "Hydrants and building sprinkler systems supplied from the distribution system."}
+    - {key: agriculture-and-irrigation, label: Agriculture and irrigation, layer: downstream, description: "Farms, parks and landscapes that use reclaimed water or biosolids."}
+    - {key: receiving-waters, label: Receiving waters and environment, layer: downstream, description: "Rivers, lakes, estuaries, coastal waters and aquifers that receive treated effluent and runoff."}
+    # supporting
+    - {key: instrumentation-and-controls, label: Instrumentation and control systems, layer: supporting, description: "Sensors, analysers, programmable logic controllers, SCADA, telemetry and business software."}
+    - {key: laboratory-services, label: Laboratory services and supplies, layer: supporting, description: "Certified laboratories, sampling, reagents and analytical equipment."}
+    - {key: skilled-workforce, label: Skilled workforce, layer: supporting, description: "Certified operators, maintenance trades, engineers, laboratory staff and contractors."}
+    - {key: transportation-and-logistics, label: Transportation and logistics, layer: supporting, description: "Truck and rail delivery of chemicals, fuel and parts, and haulage of biosolids."}
+    - {key: financing-and-rates, label: Financing and rates, layer: supporting, description: "Customer rates, bonds, state revolving funds, federal loans and grants."}
+    - {key: regulation-and-oversight, label: Regulation and oversight, layer: supporting, description: "Federal, state and tribal standards, permits, inspection and technical assistance."}
+    - {key: mutual-aid-and-emergency-support, label: Mutual aid and emergency support, layer: supporting, description: "Utility-to-utility assistance networks and emergency management resources."}
+
+  links:
+    # upstream -> midstream
+    - {from: surface-water, to: source-water-supply, exchanged: "raw water from rivers, lakes and reservoirs", description: "Intakes withdraw raw surface water, whose quality varies with weather, season and upstream land use.", confidence: high, evidence_status: documented, sources: [usgs-water-use, epa-source-water]}
+    - {from: groundwater, to: source-water-supply, exchanged: "raw water from wells", description: "Wells pump groundwater, which is usually more stable in quality than surface water but can contain natural or man-made contaminants.", confidence: high, evidence_status: documented, sources: [usgs-water-use, epa-source-water]}
+    - {from: seawater-and-brackish-water, to: source-water-supply, exchanged: "saline raw water", description: "Coastal and inland saline sources supply desalination plants where fresh water is scarce.", confidence: high, evidence_status: widely_accepted, sources: [usgs-water-science, usbr]}
+    - {from: electricity, to: source-water-supply, exchanged: "power for intake and well pumps", description: "Raw water pumping is often one of the larger electrical loads of a water system.", confidence: high, evidence_status: widely_accepted, sources: [epa-water-resilience]}
+    - {from: electricity, to: drinking-water-treatment, exchanged: "power for treatment processes", description: "Mixers, filters, ozone and ultraviolet systems, membranes and chemical feed all need electricity.", confidence: high, evidence_status: documented, sources: [epa-water-resilience, cisa-water-sector]}
+    - {from: electricity, to: water-distribution, exchanged: "power for high-service and booster pumps", description: "Pumping treated water into and through the distribution system maintains pressure.", confidence: high, evidence_status: documented, sources: [epa-water-resilience, cisa-water-sector]}
+    - {from: electricity, to: wastewater-collection, exchanged: "power for lift stations", description: "Lift stations pump sewage where gravity flow is not possible; loss of power can lead to overflows.", confidence: high, evidence_status: documented, sources: [epa-water-resilience]}
+    - {from: electricity, to: wastewater-treatment, exchanged: "power for aeration and pumping", description: "Aeration blowers for biological treatment are typically the largest electricity use at a wastewater plant.", confidence: high, evidence_status: widely_accepted, sources: [epa-water-resilience, wef]}
+    - {from: fuel, to: drinking-water-treatment, exchanged: "fuel for backup generators", description: "Generators keep critical treatment running during power outages for as long as fuel lasts.", confidence: high, evidence_status: documented, sources: [epa-water-resilience]}
+    - {from: fuel, to: wastewater-treatment, exchanged: "fuel for backup generators", description: "Backup power keeps treatment and disinfection running during grid outages.", confidence: high, evidence_status: widely_accepted, sources: [epa-water-resilience]}
+    - {from: treatment-chemicals, to: drinking-water-treatment, exchanged: "coagulants, disinfectants and pH and corrosion control chemicals", description: "Conventional treatment depends on a continuous supply of chemicals certified for drinking water use.", confidence: high, evidence_status: documented, sources: [epa-water-resilience, nsf-ansi-60-61]}
+    - {from: treatment-chemicals, to: wastewater-treatment, exchanged: "disinfectants, coagulants, polymers and carbon sources", description: "Wastewater plants use chemicals for phosphorus removal, disinfection, dechlorination and solids conditioning.", confidence: high, evidence_status: documented, sources: [epa-water-resilience, wef]}
+    - {from: treatment-chemicals, to: biosolids-management, exchanged: "polymers and lime", description: "Polymers aid dewatering and lime is used in some stabilisation processes.", confidence: high, evidence_status: widely_accepted, sources: [epa-biosolids]}
+    - {from: carbon-dioxide-and-industrial-gases, to: drinking-water-treatment, exchanged: "carbon dioxide for pH adjustment and oxygen for ozone", description: "Carbon dioxide adjusts pH after softening or before corrosion control; oxygen feeds ozone generators.", confidence: high, evidence_status: documented, sources: [epa-water-resilience]}
+    - {from: pipe-and-fittings, to: water-distribution, exchanged: "mains, valves, hydrants, meters and service lines", description: "Renewing ageing mains and replacing lead service lines are among the sector's largest capital needs.", confidence: high, evidence_status: documented, sources: [epa-dwinsa, asce-report-card]}
+    - {from: pipe-and-fittings, to: wastewater-collection, exchanged: "sewer pipe, manholes and lining materials", description: "Sewer rehabilitation and replacement reduce infiltration and overflows.", confidence: high, evidence_status: documented, sources: [epa-cwns]}
+    - {from: pumps-and-motors, to: drinking-water-treatment, exchanged: "process pumps, drives and electrical gear", description: "Treatment plants depend on pumps, motors, switchgear and standby generators, some with long replacement lead times.", confidence: high, evidence_status: widely_accepted, sources: [epa-water-resilience]}
+    - {from: pumps-and-motors, to: water-distribution, exchanged: "high-service and booster pumps", description: "Distribution pumping maintains pressure and fills storage tanks.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: pumps-and-motors, to: wastewater-treatment, exchanged: "pumps, blowers and drives", description: "Biological treatment relies on blowers and recirculation pumping.", confidence: high, evidence_status: widely_accepted, sources: [wef]}
+    - {from: membranes-and-filter-media, to: drinking-water-treatment, exchanged: "filter media, activated carbon, resins and membranes", description: "Filters and adsorbers need periodic media replacement; new contaminant limits such as those for PFAS raise demand for carbon, resins and membranes.", confidence: high, evidence_status: documented, sources: [epa-pfas, epa-water-resilience]}
+    - {from: membranes-and-filter-media, to: water-reuse, exchanged: "microfiltration and reverse osmosis membranes", description: "Membranes are the core of most advanced reuse treatment trains.", confidence: high, evidence_status: documented, sources: [epa-water-reuse]}
+    # midstream -> midstream (drinking water path)
+    - {from: source-water-supply, to: drinking-water-treatment, exchanged: "raw water", description: "Raw water is conveyed to the plant for treatment.", confidence: high, evidence_status: documented, sources: [epa-sdwa, cisa-water-sector]}
+    - {from: drinking-water-treatment, to: treated-water-storage, exchanged: "treated drinking water", description: "Finished water is held in clearwells and tanks before and within distribution.", confidence: high, evidence_status: documented, sources: [cisa-water-sector]}
+    - {from: drinking-water-treatment, to: water-distribution, exchanged: "treated drinking water", description: "High-service pumps deliver finished water into the transmission and distribution network.", confidence: high, evidence_status: documented, sources: [cisa-water-sector]}
+    - {from: treated-water-storage, to: water-distribution, exchanged: "stored water and pressure", description: "Elevated and ground storage meets peak demand, provides fire reserve and stabilises pressure.", confidence: high, evidence_status: widely_accepted, sources: [awwa]}
+    - {from: drinking-water-treatment, to: biosolids-management, exchanged: "water treatment residuals", description: "Settled solids and filter backwash residuals need handling and disposal.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    # midstream -> downstream (drinking water path)
+    - {from: water-distribution, to: residential-customers, exchanged: "drinking water", description: "Households are the largest group of public water supply customers.", confidence: high, evidence_status: documented, sources: [usgs-water-use, epa-sdwis]}
+    - {from: water-distribution, to: commercial-customers, exchanged: "drinking water", description: "Businesses use public supply for staff, customers, cooling and food service.", confidence: high, evidence_status: documented, sources: [usgs-water-use]}
+    - {from: water-distribution, to: industrial-customers, exchanged: "process and potable water", description: "Many industries buy water from public systems for processing, cooling and staff use.", confidence: high, evidence_status: documented, sources: [usgs-water-use]}
+    - {from: water-distribution, to: institutional-customers, exchanged: "drinking water", description: "Hospitals, schools and public buildings depend on continuous supply of safe water.", confidence: high, evidence_status: documented, sources: [cisa-water-sector, cdc-drinking-water]}
+    - {from: water-distribution, to: fire-protection, exchanged: "fire flow and pressure", description: "Hydrants and sprinkler systems draw on distribution system capacity and storage.", confidence: high, evidence_status: documented, sources: [cisa-water-sector]}
+    # downstream -> midstream (used water returns; listed before reuse links so the diagram keeps them)
+    - {from: residential-customers, to: wastewater-collection, exchanged: "domestic sewage", description: "Most water delivered to homes returns to the sewer; homes without sewers use onsite systems.", confidence: high, evidence_status: documented, sources: [epa-cwns, epa-septic]}
+    - {from: commercial-customers, to: wastewater-collection, exchanged: "commercial wastewater", description: "Restaurants and other businesses discharge to sewers, with controls on fats, oils and grease.", confidence: high, evidence_status: widely_accepted, sources: [epa-npdes]}
+    - {from: industrial-customers, to: wastewater-collection, exchanged: "pretreated industrial wastewater", description: "Industrial users discharge to public sewers under pretreatment requirements that protect the plant and its workers.", confidence: high, evidence_status: documented, sources: [epa-npdes]}
+    - {from: institutional-customers, to: wastewater-collection, exchanged: "institutional wastewater", description: "Hospitals, schools and other institutions discharge to public sewers.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    # midstream -> midstream (wastewater path)
+    - {from: stormwater-management, to: wastewater-collection, exchanged: "runoff in combined sewer areas", description: "In cities with combined sewers, stormwater enters the same pipes as sewage and can cause overflows in wet weather.", confidence: high, evidence_status: documented, sources: [epa-npdes]}
+    - {from: wastewater-collection, to: wastewater-treatment, exchanged: "raw wastewater", description: "Sewers and lift stations deliver wastewater to the treatment plant.", confidence: high, evidence_status: documented, sources: [epa-cwa, cisa-water-sector]}
+    - {from: wastewater-treatment, to: biosolids-management, exchanged: "sludge", description: "Solids removed during treatment are stabilised and dewatered.", confidence: high, evidence_status: documented, sources: [epa-biosolids]}
+    - {from: wastewater-treatment, to: water-reuse, exchanged: "treated effluent", description: "Effluent is the feed water for reuse treatment.", confidence: high, evidence_status: documented, sources: [epa-water-reuse]}
+    # midstream -> downstream (wastewater path)
+    - {from: wastewater-treatment, to: receiving-waters, exchanged: "treated effluent", description: "Effluent is discharged under permits that limit pollutants.", confidence: high, evidence_status: documented, sources: [epa-npdes, epa-cwa]}
+    - {from: stormwater-management, to: receiving-waters, exchanged: "stormwater runoff", description: "Runoff from streets and land reaches streams, in many places under municipal stormwater permits.", confidence: high, evidence_status: documented, sources: [epa-npdes, epa-green-infrastructure]}
+    - {from: biosolids-management, to: agriculture-and-irrigation, exchanged: "treated biosolids", description: "Biosolids that meet federal and state standards are applied to land as a soil amendment; the rest is landfilled or incinerated.", confidence: high, evidence_status: documented, sources: [epa-biosolids]}
+    - {from: water-reuse, to: agriculture-and-irrigation, exchanged: "reclaimed water for irrigation", description: "Reclaimed water irrigates crops, parks and landscapes in water-scarce regions.", confidence: high, evidence_status: documented, sources: [epa-water-reuse]}
+    # loop-closing links (kept in the table; the diagram drops links that would close a loop)
+    - {from: water-reuse, to: industrial-customers, exchanged: "reclaimed water for cooling and processing", description: "Industry and power plants use reclaimed water in place of drinking water for some purposes.", confidence: high, evidence_status: documented, sources: [epa-water-reuse]}
+    - {from: water-reuse, to: source-water-supply, exchanged: "purified water for potable reuse", description: "In potable reuse, highly treated water recharges an aquifer or reservoir, or is blended into the drinking water supply, under state regulations.", confidence: medium, evidence_status: documented, sources: [epa-water-reuse]}
+    - {from: receiving-waters, to: surface-water, exchanged: "return flows to downstream sources", description: "Treated effluent discharged upstream becomes part of the source water for communities downstream. Shown as a teaching simplification of the water cycle.", confidence: medium, evidence_status: illustrative, sources: [usgs-water-science, applied-insight-editorial]}
+    # supporting -> midstream
+    - {from: instrumentation-and-controls, to: drinking-water-treatment, exchanged: "process control and water quality monitoring", description: "Analysers, controllers and SCADA monitor and automate treatment.", confidence: high, evidence_status: documented, sources: [epa-water-cyber, nist-sp-800-82r3]}
+    - {from: instrumentation-and-controls, to: water-distribution, exchanged: "telemetry and remote control", description: "Telemetry reports tank levels, pressures and pump status from remote sites.", confidence: high, evidence_status: documented, sources: [epa-water-cyber, nist-sp-800-82r3]}
+    - {from: instrumentation-and-controls, to: wastewater-treatment, exchanged: "process control", description: "Aeration control and monitoring keep biological treatment stable and efficient.", confidence: high, evidence_status: widely_accepted, sources: [epa-water-cyber]}
+    - {from: laboratory-services, to: drinking-water-treatment, exchanged: "compliance and process testing", description: "Certified laboratories analyse samples for regulated contaminants; operators run process tests on site.", confidence: high, evidence_status: documented, sources: [epa-sdwa, epa-dwreginfo]}
+    - {from: laboratory-services, to: wastewater-treatment, exchanged: "permit compliance testing", description: "Effluent testing demonstrates compliance with discharge permits.", confidence: high, evidence_status: documented, sources: [epa-npdes]}
+    - {from: skilled-workforce, to: drinking-water-treatment, exchanged: "certified operators and maintenance staff", description: "States require certified operators for public water systems.", confidence: high, evidence_status: documented, sources: [epa-sdwa, bls-ooh]}
+    - {from: skilled-workforce, to: wastewater-treatment, exchanged: "certified operators and maintenance staff", description: "Wastewater operators are licensed by states and are in short supply in many areas.", confidence: high, evidence_status: documented, sources: [bls-ooh, wef]}
+    - {from: transportation-and-logistics, to: drinking-water-treatment, exchanged: "chemical, fuel and parts deliveries", description: "Bulk chemicals, fuel and parts arrive at water and wastewater plants by truck or rail on a regular schedule.", confidence: high, evidence_status: documented, sources: [epa-water-resilience]}
+    - {from: transportation-and-logistics, to: biosolids-management, exchanged: "haulage of biosolids and residuals", description: "Biosolids are trucked to farms, landfills or other outlets.", confidence: high, evidence_status: widely_accepted, sources: [epa-biosolids]}
+    - {from: financing-and-rates, to: water-distribution, exchanged: "capital for pipe renewal", description: "Rates, bonds and loan programmes fund main replacement and lead service line removal.", confidence: high, evidence_status: documented, sources: [epa-srf, epa-wifia, epa-dwinsa]}
+    - {from: financing-and-rates, to: wastewater-treatment, exchanged: "capital and operating funds", description: "Clean water revolving funds and bonds finance plant and sewer improvements.", confidence: high, evidence_status: documented, sources: [epa-srf, epa-cwns]}
+    - {from: regulation-and-oversight, to: drinking-water-treatment, exchanged: "drinking water standards and oversight", description: "National primary drinking water regulations are implemented mainly by state primacy agencies.", confidence: high, evidence_status: documented, sources: [epa-sdwa, epa-npdwr]}
+    - {from: regulation-and-oversight, to: wastewater-treatment, exchanged: "discharge permits and oversight", description: "Discharge permits set effluent limits and monitoring requirements.", confidence: high, evidence_status: documented, sources: [epa-cwa, epa-npdes]}
+    - {from: regulation-and-oversight, to: biosolids-management, exchanged: "biosolids standards", description: "Federal rules set pollutant limits and pathogen reduction requirements for biosolids.", confidence: high, evidence_status: documented, sources: [epa-biosolids]}
+    - {from: mutual-aid-and-emergency-support, to: water-distribution, exchanged: "crews, equipment and emergency supplies", description: "Water and wastewater utilities help each other with crews, pumps, generators and parts after disasters through mutual aid networks.", confidence: high, evidence_status: documented, sources: [epa-warn, fema-preparedness]}
+
+  strategies:
+    - slug: chemical-storage-and-reserve-inventory
+      name: Chemical storage and reserve inventory
+      summary: Keeping enough treatment chemicals, fuel and consumables on site to keep operating through a delivery interruption.
+      details:
+        how_it_helps: Inventory buys time. It covers the gap between the start of a supply disruption, storm or road closure and the arrival of the next delivery or an alternative.
+        trade_offs: [Costs money and storage space, Some chemicals such as sodium hypochlorite lose strength in storage, Larger stored quantities of hazardous chemicals can increase safety and regulatory obligations]
+      sources: [epa-water-resilience, applied-insight-editorial]
+    - slug: supplier-diversification
+      name: Supplier and product diversification
+      summary: Qualifying more than one supplier, and where possible more than one certified product, for each critical input.
+      details:
+        how_it_helps: If one source is interrupted, purchases can shift to another. Regional diversity reduces the chance that one storm or plant outage affects every source at once.
+        trade_offs: [Qualifying alternatives takes time and may need regulatory approval, Splitting volume can raise prices, Different suppliers may still share the same upstream producer or railway]
+      sources: [epa-water-resilience, nsf-ansi-60-61]
+    - slug: backup-power-and-fuel
+      name: Backup power and fuel assurance
+      summary: Having generators, on-site generation or dual power feeds sized for essential treatment and pumping, with fuel arrangements for a long outage.
+      details:
+        how_it_helps: Electricity is the input whose loss stops a water system fastest. Backup power keeps pressure in the distribution system and sewage moving while the grid is restored.
+        trade_offs: [Generators are expensive to buy, maintain and test, Fuel must be stored safely and resupplied during the same emergency, Air quality permits may limit run time for testing]
+      sources: [epa-water-resilience, fema-preparedness]
+    - slug: source-and-treatment-redundancy
+      name: Source, treatment and interconnection redundancy
+      summary: Having more than one source of water, spare treatment capacity, and interconnections with neighbouring systems.
+      details:
+        how_it_helps: A second source or an interconnection lets a utility keep serving customers when one source is contaminated, depleted by drought or out of service.
+        trade_offs: [Redundant assets are costly to build and keep ready, Different sources may need different treatment and can change water chemistry in the pipes, Neighbouring systems may be affected by the same regional event]
+      sources: [epa-water-resilience, awwa]
+    - slug: critical-spares
+      name: Critical spare parts and equipment standardisation
+      summary: Keeping, or having guaranteed access to, replacement pumps, motors, drives, control components and pipe repair materials that take a long time to obtain.
+      details:
+        how_it_helps: Repair time is often set by the delivery time of one specialised component. Holding that part, or standardising so that parts can be shared, can turn months of reduced service into days.
+        trade_offs: [Spares tie up capital, Stored equipment needs preservation and periodic checks, Standardisation can limit competition among suppliers]
+      sources: [applied-insight-editorial]
+    - slug: mutual-aid-and-assistance
+      name: Mutual aid and assistance networks
+      summary: Agreeing in advance to share crews, equipment, chemicals and expertise with other utilities during emergencies.
+      details:
+        how_it_helps: Pre-arranged agreements settle liability, reimbursement and request procedures before a disaster, so help arrives faster. Statewide water and wastewater agency response networks exist for this purpose.
+        trade_offs: [Requires staff time for membership, training and exercises, Neighbours may need the same resources in a regional disaster, Borrowed equipment and chemicals must be compatible]
+      sources: [epa-warn, fema-preparedness]
+    - slug: demand-management-and-reuse
+      name: Demand management and water reuse
+      summary: Reducing the amount of new water and new inputs needed through leak reduction, customer efficiency and reuse of treated water.
+      details:
+        how_it_helps: Lower demand stretches limited supplies, storage and treatment capacity during droughts and emergencies, and reuse provides a supply that does not depend on rainfall.
+        trade_offs: [Lower sales reduce revenue unless rates are designed for it, Reuse needs additional treatment, energy and public acceptance, Emergency restrictions are disruptive for customers]
+      sources: [epa-watersense, epa-water-reuse]
+    - slug: supply-chain-visibility
+      name: Supply chain visibility and communication
+      summary: Sharing timely information about inventories, deliveries and constraints between utilities, suppliers, carriers and government.
+      details:
+        how_it_helps: Early warning gives everyone more time to act, for example by prioritising deliveries to utilities closest to running out or by arranging loans between utilities.
+        trade_offs: [Requires trust and agreed rules on commercially sensitive information, Shared data must be protected, Information alone does not create supply]
+      sources: [epa-water-resilience, waterisac]

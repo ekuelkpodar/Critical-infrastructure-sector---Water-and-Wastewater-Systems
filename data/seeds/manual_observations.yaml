@@ -1,0 +1,14 @@
+# Manually transcribed, dated historical observations. Each list item becomes one immutable dataset version.
+# These are historical observations with their own reference periods - not "current" statistics.
+- dataset: epa-cwns-2022-summary
+  version_label: "2026-12-20"
+  retrieved_at: 2026-12-20
+  source_urls: ["https://www.epa.gov/system/files/documents/2024-05/2022-cwns-summary.pdf"]
+  notes: ["Figures read from EPA's 2022 Clean Watersheds Needs Survey summary (EPA publication 832F24005) and verified against the PDF text on 2026-12-20."]
+  records:
+    - {metric: cw-need-by-category, entity_type: need_category, entity_key: "need:clean-water-wastewater", entity_label: Wastewater, period: "2022/2041", period_type: interval, value: 345700000000, unit: USD, quality_flag: "rounded by source", coverage: "2022 CWNS, United States, January 2022 dollars", note: "Source states '$345.7 Billion, 55% of Total'."}
+    - {metric: cw-need-by-category, entity_type: need_category, entity_key: "need:clean-water-stormwater", entity_label: Stormwater, period: "2022/2041", period_type: interval, value: 115300000000, unit: USD, quality_flag: "rounded by source", coverage: "2022 CWNS, United States, January 2022 dollars", note: "Source states '$115.3 Billion, 18% of Total'."}
+    - {metric: cw-need-by-category, entity_type: need_category, entity_key: "need:clean-water-nonpoint-source", entity_label: Nonpoint source control, period: "2022/2041", period_type: interval, value: 94400000000, unit: USD, quality_flag: "rounded by source", coverage: "2022 CWNS, United States, January 2022 dollars", note: "Source states '$94.4 Billion, 15% of Total'."}
+    - {metric: cw-need-by-category, entity_type: need_category, entity_key: "need:clean-water-decentralized", entity_label: Decentralized wastewater treatment, period: "2022/2041", period_type: interval, value: 74700000000, unit: USD, quality_flag: "rounded by source", coverage: "2022 CWNS, United States, January 2022 dollars", note: "Source states '$74.7 Billion, 12% of Total'."}
+    - {metric: potw-count, entity_type: system_category, entity_key: "potw:all", entity_label: Publicly owned treatment works, period: "2022", value: 17544, unit: facilities, coverage: "2022 CWNS, United States, as of January 2022"}
+    - {metric: potw-population-served, entity_type: system_category, entity_key: "potw:all", entity_label: Publicly owned treatment works, period: "2022", value: 270400000, unit: people, quality_flag: "rounded by source", coverage: "2022 CWNS, United States, as of January 2022", note: "Source states '270.4 million Americans, or 82 percent of the population'."}
