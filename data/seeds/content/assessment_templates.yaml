@@ -1,0 +1,109 @@
+table: assessment_templates
+items:
+  - slug: water-sector-maturity-v1
+    name: Water and wastewater utility security and resilience self-assessment
+    category: Self-assessment
+    summary: A voluntary, private, educational self-assessment for drinking water and wastewater utilities of any size, across thirteen domains. It is a platform-specific learning tool - not an official assessment, an audit, a certification or a regulatory compliance determination.
+    sources: [nist-csf-2, nist-sp-800-82r3, cisa-cpg, cisa-water-sector, epa-water-resilience, awwa, applied-insight-editorial]
+    last_verified: 2026-12-20
+    details:
+      disclaimer: "This maturity model is specific to the Water Intelligence Atlas and is a learning tool for education and internal discussion only. It is not an official EPA, CISA, NIST or AWWA assessment. It is not a risk and resilience assessment under America's Water Infrastructure Act (AWIA), does not certify a risk and resilience assessment or an emergency response plan, and does not determine legal or regulatory compliance. Do not enter sensitive operational details: a level and a short non-sensitive note are all that is needed."
+      scale:
+        - "0 :: Not assessed :: The practice has not been reviewed yet."
+        - "1 :: Initial :: Performed ad hoc, depends on individuals, largely undocumented."
+        - "2 :: Developing :: Partly in place; documented in some areas; inconsistent."
+        - "3 :: Defined :: Documented, approved and applied consistently across the organisation."
+        - "4 :: Managed :: Measured, reviewed on a schedule and corrected when it drifts."
+        - "5 :: Continuously improving :: Lessons, exercises and metrics routinely drive improvement."
+      domains:
+        - key: governance
+          name: Governance
+          practices:
+            - {key: gov-1, text: "The governing body or senior management has assigned named accountability for cybersecurity, physical security and operational resilience.", evidence: "Named accountable person; board, council or management approval record"}
+            - {key: gov-2, text: "Security policies cover both business IT and the control systems that run treatment, pumping and collection, and are reviewed on a schedule.", evidence: "Current policy set with review dates"}
+            - {key: gov-3, text: "Security and resilience risks are assessed across all hazards and reported alongside water quality, safety, environmental and financial risk.", evidence: "Risk register entries; reports to the governing body"}
+            - {key: gov-4, text: "Applicable legal, regulatory, funding and contractual obligations for security and resilience are identified, assigned to owners and tracked, and security needs are considered in budgets and capital plans.", evidence: "Obligations register with owners; budget or capital plan entries"}
+        - key: asset-management
+          name: Asset management
+          practices:
+            - {key: am-1, text: "An authorised inventory of IT and OT hardware, software and data flows is maintained, including SCADA, telemetry and equipment at remote sites.", evidence: "Inventory with owners and last-reviewed dates"}
+            - {key: am-2, text: "Every critical asset has a named owner and a criticality rating that reflects its role in delivering safe water or wastewater service.", evidence: "Ownership and criticality fields populated"}
+            - {key: am-3, text: "Technology lifecycle, including unsupported control system components, is planned, budgeted and risk-accepted where replacement is not yet possible.", evidence: "Lifecycle or replacement plan; documented risk acceptances"}
+            - {key: am-4, text: "Configuration baselines and current network documentation exist, and changes are recorded.", evidence: "Baseline documents; change records"}
+        - key: identity-security
+          name: Identity security
+          practices:
+            - {key: id-1, text: "Multifactor authentication protects remote access, privileged accounts and email.", evidence: "Access policy; configuration review record"}
+            - {key: id-2, text: "Access follows least privilege and is removed promptly when staff, contractors or integrators change role or leave.", evidence: "Joiner-mover-leaver procedure; sample checks"}
+            - {key: id-3, text: "Default passwords are changed before equipment enters service, and shared and privileged accounts are inventoried, controlled and reviewed.", evidence: "Commissioning checklist; privileged and shared account list with review record"}
+            - {key: id-4, text: "Access rights to business and control systems are reviewed periodically by the people responsible for those systems.", evidence: "Completed access review records"}
+        - key: network-protection
+          name: Network protection
+          practices:
+            - {key: net-1, text: "Business IT and OT networks are separated, with controlled and documented connections between them.", evidence: "Approved architecture description; list of permitted connections"}
+            - {key: net-2, text: "Control system and telemetry assets are not directly reachable from the public internet, and this is checked periodically.", evidence: "Exposure review record; remediation notes"}
+            - {key: net-3, text: "Remote access to control systems by staff, integrators and vendors is brokered, approved, time-bound and logged.", evidence: "Remote access procedure; session records"}
+            - {key: net-4, text: "Telemetry and communications links to remote sites are documented and protected, and network changes follow change management that includes operations review.", evidence: "Communications inventory; change records with operations sign-off"}
+        - key: ot-security
+          name: Operational technology security
+          practices:
+            - {key: ot-1, text: "OT security requirements are defined with operators, engineers, maintenance staff and system integrators.", evidence: "OT security standard or programme document"}
+            - {key: ot-2, text: "Patches and updates for SCADA and other OT are risk-assessed, tested and scheduled with operations.", evidence: "OT patch procedure; test records"}
+            - {key: ot-3, text: "Changes to setpoints, alarm limits, interlocks and control logic are authorised, recorded and reviewed.", evidence: "Change authorisation records; periodic setpoint and alarm review"}
+            - {key: ot-4, text: "Removable media, laptops and other transient devices used on control systems, including those brought by contractors, are controlled.", evidence: "Media and device handling procedure; check records"}
+        - key: monitoring
+          name: Monitoring
+          practices:
+            - {key: mon-1, text: "Security-relevant logs from key IT and OT systems are collected and retained for review.", evidence: "Log source list; retention setting"}
+            - {key: mon-2, text: "Control system and telemetry network activity is monitored for unexpected behaviour in a way that does not disturb operations.", evidence: "Monitoring coverage description"}
+            - {key: mon-3, text: "Water quality surveillance data, customer complaints and process alarms are reviewed together so that unusual conditions are recognised, whatever their cause.", evidence: "Surveillance procedure; review records"}
+            - {key: mon-4, text: "Alerts are triaged with defined severity and escalation paths that include operations, and coverage is reviewed after incidents, exercises and significant changes.", evidence: "Triage procedure; escalation contacts; review notes"}
+        - key: incident-response
+          name: Incident response
+          practices:
+            - {key: ir-1, text: "A documented cyber incident response plan covers IT and OT, names decision makers and is consistent with the utility's emergency response plan.", evidence: "Approved plan with roles and contacts; cross-reference to the emergency response plan"}
+            - {key: ir-2, text: "Incidents are classified by their effect on public health, water quality, service continuity, the environment and data.", evidence: "Classification scheme"}
+            - {key: ir-3, text: "Staff know who to notify and when, including the primacy agency or regulator, law enforcement, federal partners and information-sharing organisations, with contacts kept current.", evidence: "Notification and reporting procedure; contact list with review date"}
+            - {key: ir-4, text: "The plan is exercised on a schedule with operations, laboratory, IT and communications staff, and actions are tracked.", evidence: "Exercise reports and action tracking"}
+        - key: recovery
+          name: Recovery
+          practices:
+            - {key: rec-1, text: "Backups of critical IT and OT systems, including control system configurations and programs, are kept offline or otherwise protected from alteration.", evidence: "Backup scope list; storage description"}
+            - {key: rec-2, text: "Restoration is tested on a schedule and results are recorded.", evidence: "Restore test records"}
+            - {key: rec-3, text: "Recovery priorities and time objectives are defined for critical services such as treatment, disinfection, pumping and wastewater conveyance.", evidence: "Recovery plan; service impact analysis"}
+            - {key: rec-4, text: "Returning systems to automatic operation after an event follows approved procedures that include verification of water quality and process conditions.", evidence: "Return-to-service procedure; verification checklist"}
+        - key: third-party
+          name: Third-party and supply chain management
+          practices:
+            - {key: tp-1, text: "Vendors, system integrators and service providers with access to systems or data are inventoried and risk-ranked.", evidence: "Supplier register with risk tier"}
+            - {key: tp-2, text: "Security expectations and incident notification are written into procurement documents and contracts.", evidence: "Procurement language; contract clauses"}
+            - {key: tp-3, text: "Vendor and integrator remote access and on-site work on control systems is authorised and supervised.", evidence: "Work authorisation records"}
+            - {key: tp-4, text: "Dependencies on treatment chemicals, critical spare parts, energy and communications services are identified, with alternate suppliers or contingency arrangements.", evidence: "Dependency review; alternate supplier list; contingency notes"}
+        - key: workforce
+          name: Workforce preparedness
+          practices:
+            - {key: wf-1, text: "All staff, and board or council members where relevant, receive role-appropriate security awareness training, including phishing and social engineering.", evidence: "Training completion records"}
+            - {key: wf-2, text: "Operators, technicians and engineers are trained on security practices specific to control systems.", evidence: "OT training curriculum; attendance records"}
+            - {key: wf-3, text: "Staff know how to report suspicious activity, on site or online, and are encouraged to do so without blame.", evidence: "Reporting channel; record of reports and follow-up"}
+            - {key: wf-4, text: "Critical roles have trained backups and documented procedures, so that operations do not depend on one person.", evidence: "Cross-training records; succession notes"}
+        - key: physical-security
+          name: Physical security
+          practices:
+            - {key: ps-1, text: "Access to treatment plants, sources, storage, pumping and lift stations and other remote sites is controlled and reviewed.", evidence: "Access procedure; key and credential register; periodic review"}
+            - {key: ps-2, text: "Visitors, contractors and delivery drivers are registered, briefed and escorted as required.", evidence: "Visitor procedure; logs"}
+            - {key: ps-3, text: "Treatment chemical deliveries are verified against orders and received by trained staff before unloading.", evidence: "Delivery receiving procedure; receiving records"}
+            - {key: ps-4, text: "Control rooms, control panels and network equipment are physically protected, and physical and cyber security are planned together.", evidence: "Site security review notes; joint planning records"}
+        - key: water-safety
+          name: Water safety and operations coordination
+          practices:
+            - {key: ws-1, text: "Cybersecurity scenarios are considered when the utility reviews hazards to water quality, treatment and worker safety.", evidence: "Hazard or risk review methodology note"}
+            - {key: ws-2, text: "Management of change covers control system, network, software and treatment process changes.", evidence: "Management of change procedure scope"}
+            - {key: ws-3, text: "Operators can run critical processes manually, and this capability is documented and practised.", evidence: "Manual operating procedures; drill records"}
+            - {key: ws-4, text: "Critical protective functions and independent checks, such as routine sampling and field readings, do not rely solely on the control system that they are meant to verify.", evidence: "Operating procedures; sampling and verification records"}
+        - key: emergency-preparedness
+          name: Emergency preparedness
+          practices:
+            - {key: ep-1, text: "The emergency response plan is current, covers natural hazards and malevolent acts including cyber incidents, and is coordinated with local emergency management and public health agencies.", evidence: "Plan revision date; coordination record"}
+            - {key: ep-2, text: "Backup power arrangements for critical facilities are in place, maintained and tested, with fuel and resupply considered.", evidence: "Generator test and maintenance records; fuel plan"}
+            - {key: ep-3, text: "Mutual aid arrangements, alternate water supply options and continuity plans for the loss of key suppliers, utilities and IT services are documented.", evidence: "Mutual aid agreement or membership record; continuity plan"}
+            - {key: ep-4, text: "Public notification procedures and message templates are prepared and practised, drills include loss of SCADA visibility or communications, and lessons are tracked to closure.", evidence: "Notification templates; drill reports; action tracker"}

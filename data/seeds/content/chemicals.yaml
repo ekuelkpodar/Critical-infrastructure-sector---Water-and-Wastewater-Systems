@@ -1,0 +1,3760 @@
+# Water Quality Encyclopedia seed records: treatment chemicals, regulated and emerging contaminants, and microbial
+# indicators and pathogens. CID and CAS for every single-compound entry were checked against PubChem PUG REST on
+# 2026-12-20 (name -> CID, then CAS confirmed in that CID's synonym list). Group, mixture and microbial entries have
+# pubchem_cid: null. Numeric drinking water limits were read from EPA's NPDWR and secondary-standards tables on
+# 2026-12-20; rules that are in flux (PFAS, lead, perchlorate, fluoridation policy) say so in regulatory_context.
+# Formula, weight and structure are fetched by the ingestion pipeline, not stored here.
+# Educational content only: no dosing levels, no misuse information; hazard text is at SDS-summary level.
+table: chemicals
+items:
+  - slug: chlorine
+    name: Chlorine
+    category: Disinfectants and oxidants
+    summary: Chlorine is the most widely used drinking water disinfectant. As a gas or in hypochlorite form it inactivates
+      most bacteria and viruses and leaves a protective residual in the pipes.
+    iupac_name: molecular chlorine
+    synonyms:
+      - Chlorine gas
+      - Cl2
+      - Liquid chlorine
+    cas: 7782-50-5
+    pubchem_cid: 24526
+    families:
+      - disinfectants
+      - oxidants
+    details:
+      classification: Treatment chemical - disinfectant and oxidant (elemental chlorine, Cl2)
+      physical_description: Greenish-yellow gas with a sharp, bleach-like odour; delivered to utilities as a liquefied gas
+        under pressure in cylinders, ton containers or rail cars.
+      industrial_applications:
+        - Primary disinfection of drinking water and maintenance of a residual in the distribution system
+        - Disinfection of treated wastewater before discharge, usually followed by dechlorination
+        - Oxidation of iron, manganese and hydrogen sulfide, and control of biological growth in treatment units
+        - Combined with ammonia to form chloramine for secondary disinfection
+      consumer_applications:
+        - A small chlorine residual at the tap is normal and shows the water is protected on its way to the home
+        - Some people notice a chlorine taste or smell; chilling water or using a certified carbon filter reduces it
+        - Reacts with natural organic matter to form regulated disinfection byproducts, which utilities monitor
+      environmental_considerations: Toxic to fish and other aquatic life, which is why chlorinated wastewater effluent is
+        normally dechlorinated before discharge. Reacts with natural organic matter to form disinfection byproducts such
+        as trihalomethanes and haloacetic acids.
+      occupational_safety: Chlorine gas is toxic by inhalation and severely irritating to eyes and airways. Utilities rely
+        on enclosed, ventilated storage rooms, leak detection, scrubbers or containment, written procedures, trained operators
+        and emergency plans. Many systems have moved to hypochlorite to reduce the hazard of bulk gas storage.
+      hazard_communication: Toxic, corrosive, oxidizing gas shipped under pressure; very toxic to aquatic life. Consult
+        the supplier's Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'Drinking water: EPA sets a maximum residual disinfectant level (MRDL) of 4.0 mg/L as Cl2 (MRDLG
+        4 mg/L), verified against EPA''s NPDWR table on 2026-12-20. Surface water systems must also meet minimum disinfection
+        (CT) and residual requirements under the Surface Water Treatment Rules. Storage: chlorine is a listed substance
+        under the EPA Risk Management Program rule and the OSHA Process Safety Management standard, so facilities holding
+        more than the threshold quantity have accident-prevention duties; see those regulation pages for thresholds. Wastewater:
+        residual chlorine in effluent is limited through NPDES permits.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/24526
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/rmp
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - epa-rmp
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:disinfectants
+      - CLASSIFIED_AS family:oxidants
+      - REGULATED_BY regulation:surface-water-treatment-rules
+      - REGULATED_BY regulation:disinfection-byproducts-rules
+      - REGULATED_BY regulation:epa-rmp-rule
+      - REGULATED_BY regulation:osha-psm-standard
+      - PROTECTED_BY safety:chlorine-gas-safety
+      - safety:disinfection-and-ct
+      - chemical:sodium-hypochlorite
+      - chemical:chloramine
+      - chemical:trihalomethanes
+      - chemical:sodium-bisulfite
+      - technology:chemical-feed-control
+      - USED_IN segment:drinking-water
+      - USED_IN segment:wastewater
+      - material:treatment-chemicals
+      - guidance:chemical-delivery-security
+      - course:drinking-water-treatment-basics
+    last_verified: 2026-12-20
+  - slug: sodium-hypochlorite
+    name: Sodium hypochlorite
+    category: Disinfectants and oxidants
+    summary: Sodium hypochlorite is liquid bleach. Utilities use it as a chlorine source that is easier and safer to store
+      than chlorine gas, either delivered in bulk or generated on site from salt.
+    iupac_name: sodium hypochlorite
+    synonyms:
+      - Bleach
+      - Hypo
+      - NaOCl
+    cas: 7681-52-9
+    pubchem_cid: 23665760
+    families:
+      - disinfectants
+      - oxidants
+    details:
+      classification: Treatment chemical - disinfectant (liquid chlorine source)
+      physical_description: Pale yellow-green liquid with a chlorine odour, supplied as a water solution. It slowly loses
+        strength in storage, faster when warm or exposed to light.
+      industrial_applications:
+        - Primary and secondary disinfection of drinking water
+        - Disinfection of wastewater effluent and reclaimed water
+        - Odour control and cleaning of membranes and filters
+        - Produced on site at some plants by passing electricity through brine (on-site generation)
+      consumer_applications:
+        - Household bleach is a dilute form of the same chemical
+        - Provides the same chlorine residual at the tap as chlorine gas
+        - Emergency water disinfection guidance from public health agencies refers to unscented household bleach
+      environmental_considerations: Toxic to aquatic life; effluent is dechlorinated before discharge. As solutions age
+        they form chlorate and can contain perchlorate and bromate as impurities, so utilities manage storage time, temperature
+        and strength.
+      occupational_safety: Corrosive to skin and eyes. It must never be mixed with acids or ammonia-containing products
+        because hazardous gases form. Bulk storage uses compatible tanks, secondary containment, clearly labelled fill connections
+        and delivery checks to prevent unloading into the wrong tank.
+      hazard_communication: Corrosive liquid; causes skin burns and eye damage; very toxic to aquatic life; releases toxic
+        gas on contact with acids. Consult the supplier's Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'Counts toward the chlorine MRDL of 4.0 mg/L as Cl2 (EPA NPDWR table, verified 2026-12-20). Not
+        a contaminant standard in itself: products added to drinking water are expected to be certified to NSF/ANSI/CAN
+        60 under state rules, which limits impurities contributed at the maximum use level. Chlorite and bromate formed
+        or introduced with disinfectants are regulated under the Disinfectants and Disinfection Byproducts Rules.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/23665760
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - nsf-ansi-60-61
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:disinfectants
+      - CLASSIFIED_AS family:oxidants
+      - REGULATED_BY regulation:disinfection-byproducts-rules
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - PROTECTED_BY safety:chemical-handling-and-storage
+      - safety:disinfection-and-ct
+      - chemical:chlorine
+      - chemical:calcium-hypochlorite
+      - chemical:sodium-chloride
+      - chemical:perchlorate
+      - chemical:sodium-hydroxide
+      - technology:chemical-feed-control
+      - USED_IN segment:drinking-water
+      - USED_IN segment:wastewater
+      - material:treatment-chemicals
+      - guidance:chemical-delivery-security
+    last_verified: 2026-12-20
+  - slug: calcium-hypochlorite
+    name: Calcium hypochlorite
+    category: Disinfectants and oxidants
+    summary: Calcium hypochlorite is a solid chlorine source sold as granules or tablets. It suits small systems, wells,
+      storage tanks and emergency disinfection because it stores longer than liquid bleach.
+    iupac_name: calcium dihypochlorite
+    synonyms:
+      - HTH
+      - Cal hypo
+      - Ca(OCl)2
+    cas: 7778-54-3
+    pubchem_cid: 24504
+    families:
+      - disinfectants
+      - oxidants
+    details:
+      classification: Treatment chemical - disinfectant (solid chlorine source)
+      physical_description: White or greyish granules or tablets with a chlorine odour; dissolves in water to release hypochlorite.
+      industrial_applications:
+        - Disinfection at small drinking water systems using tablet feeders
+        - Disinfecting new or repaired water mains, wells and storage tanks
+        - Emergency and temporary disinfection when liquid supply is disrupted
+      consumer_applications:
+        - Sold as swimming pool chlorine ("pool shock")
+        - Used by well owners for shock chlorination following local health department guidance
+      environmental_considerations: Toxic to aquatic life; highly chlorinated water from main or tank disinfection is dechlorinated
+        before it is released to the environment.
+      occupational_safety: A strong oxidizer that can react vigorously with organic materials, fuels and acids. Kept cool,
+        dry and separate from incompatible materials in original containers; dust is irritating and the solid is corrosive
+        to skin and eyes.
+      hazard_communication: Oxidizing solid; corrosive; harmful if swallowed; very toxic to aquatic life. Consult the supplier's
+        Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'Counts toward the chlorine MRDL of 4.0 mg/L as Cl2 (EPA NPDWR table, verified 2026-12-20). Not
+        a contaminant standard in itself: products added to drinking water are expected to be certified to NSF/ANSI/CAN
+        60 under state rules, which limits impurities contributed at the maximum use level.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/24504
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:disinfectants
+      - CLASSIFIED_AS family:oxidants
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - PROTECTED_BY safety:chemical-handling-and-storage
+      - chemical:chlorine
+      - chemical:sodium-hypochlorite
+      - safety:disinfection-and-ct
+      - safety:distribution-system-integrity
+      - facility:treated-water-storage
+      - guidance:small-system-resilience
+      - USED_IN segment:drinking-water
+      - material:treatment-chemicals
+    last_verified: 2026-12-20
+  - slug: chloramine
+    name: Chloramine (monochloramine)
+    category: Disinfectants and oxidants
+    summary: Chloramine is formed by combining chlorine with a small amount of ammonia. It is a longer-lasting, weaker disinfectant
+      used to protect water in the distribution system and to limit disinfection byproducts.
+    iupac_name: null
+    synonyms:
+      - Monochloramine
+      - NH2Cl
+      - Combined chlorine
+    cas: 10599-90-3
+    pubchem_cid: 25423
+    families:
+      - disinfectants
+    details:
+      classification: Treatment chemical - secondary disinfectant (monochloramine, formed in the water at the plant)
+      physical_description: 'Not delivered as a product: it exists only dissolved in water, where it is colourless with
+        a faint chlorine-like odour.'
+      industrial_applications:
+        - Secondary (residual) disinfection in large or long distribution systems
+        - Reducing formation of trihalomethanes and haloacetic acids compared with free chlorine
+        - Formed in wastewater when chlorine meets ammonia already present
+      consumer_applications:
+        - Tap water treated with chloramine is safe for drinking, cooking and bathing
+        - Must be removed from water used for kidney dialysis and for fish tanks and ponds; utilities notify these users
+        - Usually has less chlorine taste and smell than free chlorine
+      environmental_considerations: Toxic to fish and amphibians. In the distribution system, ammonia released as chloramine
+        decays can feed nitrifying bacteria (nitrification), which lowers the residual; utilities monitor for this. A change
+        of disinfectant can also alter pipe-scale chemistry, so corrosion control is reviewed at the same time.
+      occupational_safety: Operators handle the ingredients (chlorine and ammonia) rather than chloramine itself. The chlorine-to-ammonia
+        ratio is closely controlled, because the wrong ratio forms other chloramines that cause strong odours.
+      hazard_communication: Formed in water rather than supplied; hazards relate to the ingredient chemicals, which carry
+        their own SDS.
+      regulatory_context: EPA sets an MRDL of 4.0 mg/L as Cl2 for chloramines (MRDLG 4 mg/L), verified against EPA's NPDWR
+        table on 2026-12-20.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/25423
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/chloramines-drinking-water
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - epa-dwreginfo
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:disinfectants
+      - REGULATED_BY regulation:disinfection-byproducts-rules
+      - chemical:chlorine
+      - chemical:ammonia
+      - chemical:trihalomethanes
+      - chemical:lead
+      - safety:disinfection-and-ct
+      - safety:distribution-system-integrity
+      - safety:corrosion-control
+      - safety:legionella-and-premise-plumbing
+      - incident:dc-lead-crisis-2001-2004
+      - facility:transmission-and-distribution-network
+      - USED_IN segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: chlorine-dioxide
+    name: Chlorine dioxide
+    category: Disinfectants and oxidants
+    summary: Chlorine dioxide is a disinfectant and oxidant generated at the treatment plant. It controls taste, odour,
+      iron and manganese and forms few trihalomethanes, but produces chlorite as a byproduct.
+    iupac_name: chlorine dioxide
+    synonyms:
+      - ClO2
+    cas: 10049-04-4
+    pubchem_cid: 24870
+    families:
+      - disinfectants
+      - oxidants
+    details:
+      classification: Treatment chemical - disinfectant and oxidant (generated on site)
+      physical_description: Yellow to reddish-yellow gas with a chlorine-like odour; because it cannot be shipped safely
+        as a gas it is made on site and used as a dilute water solution.
+      industrial_applications:
+        - Pre-oxidation and primary disinfection of drinking water
+        - Control of taste and odour compounds, iron and manganese
+        - Alternative where free chlorine would form too many trihalomethanes
+      consumer_applications:
+        - Consumers do not handle it; a low residual may be present in tap water where it is used
+      environmental_considerations: Breaks down to chlorite and chlorate in water. Chlorite is a regulated disinfection
+        byproduct, which in practice limits how much chlorine dioxide a plant can apply.
+      occupational_safety: The gas is toxic and irritating to the airways and unstable at high concentration, so generators
+        are engineered to keep it dilute, with ventilation and gas detection. Precursor chemicals such as sodium chlorite
+        are stored separately from acids and organic materials.
+      hazard_communication: Toxic, oxidizing gas; handled only as dilute solution generated on site. Consult the supplier's
+        Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: EPA sets an MRDL of 0.8 mg/L as ClO2 (MRDLG 0.8 mg/L) and an MCL of 1.0 mg/L for its byproduct
+        chlorite, verified against EPA's NPDWR table on 2026-12-20. Systems using chlorine dioxide have daily monitoring
+        duties under the Disinfectants and Disinfection Byproducts Rules.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/24870
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/stage-1-and-stage-2-disinfectants-and-disinfection-byproducts-rules
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:disinfectants
+      - CLASSIFIED_AS family:oxidants
+      - REGULATED_BY regulation:disinfection-byproducts-rules
+      - chemical:chlorite
+      - chemical:chlorine
+      - chemical:manganese
+      - chemical:iron
+      - safety:disinfection-and-ct
+      - PROTECTED_BY safety:chemical-handling-and-storage
+      - facility:conventional-water-treatment-plant
+      - USED_IN segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: ozone
+    name: Ozone
+    category: Disinfectants and oxidants
+    summary: Ozone is a powerful disinfectant and oxidant made on site from oxygen using electricity. It is effective against
+      Cryptosporidium and Giardia and improves taste and odour, but leaves no lasting residual.
+    iupac_name: ozone
+    synonyms:
+      - O3
+      - Trioxygen
+    cas: 10028-15-6
+    pubchem_cid: 24823
+    families:
+      - disinfectants
+      - oxidants
+    details:
+      classification: Treatment chemical - disinfectant and oxidant (generated on site)
+      physical_description: Pale blue gas with a sharp odour, like the air after a thunderstorm; unstable, so it is generated
+        where it is used and dissolved into the water in contact chambers.
+      industrial_applications:
+        - Primary disinfection of drinking water, including protozoa that resist chlorine
+        - Oxidation of taste and odour compounds, colour, iron, manganese and some trace organic chemicals
+        - Combined with biologically active filtration, and with hydrogen peroxide or UV in advanced oxidation
+        - Used in potable reuse treatment trains
+      consumer_applications:
+        - Consumers do not encounter ozone in tap water because it decays within minutes
+        - Often noticed only as better-tasting water
+      environmental_considerations: Decomposes back to oxygen. In water containing bromide it can form bromate, a regulated
+        byproduct, so plants control pH and dose. Generation is electricity-intensive.
+      occupational_safety: Ozone gas irritates the eyes and airways. Plants use enclosed contactors, off-gas destruct units,
+        ambient ozone monitors with alarms and ventilation; liquid oxygen feed systems bring their own oxygen-enrichment
+        precautions.
+      hazard_communication: Oxidizing, irritating gas generated and consumed on site; equipment suppliers' manuals and SDS
+        for feed gases apply.
+      regulatory_context: No MRDL is set for ozone because it does not persist, but systems that use it must monitor for
+        bromate (MCL 0.010 mg/L; EPA NPDWR table, verified 2026-12-20). Ozone can earn disinfection credit under the Surface
+        Water Treatment Rules.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/24823
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/surface-water-treatment-rules
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - epa-dwreginfo
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:disinfectants
+      - CLASSIFIED_AS family:oxidants
+      - REGULATED_BY regulation:surface-water-treatment-rules
+      - REGULATED_BY regulation:disinfection-byproducts-rules
+      - chemical:bromate
+      - chemical:hydrogen-peroxide
+      - chemical:cryptosporidium
+      - chemical:giardia
+      - technology:advanced-oxidation-and-membranes
+      - technology:potable-reuse-technologies
+      - safety:disinfection-and-ct
+      - material:electricity
+      - USED_IN segment:drinking-water
+      - USED_IN segment:water-reuse
+    last_verified: 2026-12-20
+  - slug: hydrogen-peroxide
+    name: Hydrogen peroxide
+    category: Disinfectants and oxidants
+    summary: Hydrogen peroxide is an oxidant that breaks down into water and oxygen. In water treatment it is paired with
+      UV light or ozone to destroy trace organic contaminants, and it is used for odour control in sewers.
+    iupac_name: hydrogen peroxide
+    synonyms:
+      - H2O2
+      - Peroxide
+    cas: 7722-84-1
+    pubchem_cid: 784
+    families:
+      - oxidants
+      - wastewater-process-chemicals
+    details:
+      classification: Treatment chemical - oxidant
+      physical_description: Clear, colourless liquid supplied as a water solution; looks like water but is a strong oxidizer
+        at the concentrations utilities store.
+      industrial_applications:
+        - Advanced oxidation with UV or ozone for contaminants such as 1,4-dioxane and taste and odour compounds
+        - Final barrier in potable reuse treatment trains
+        - Hydrogen sulfide and odour control in wastewater collection systems
+        - Quenching residual ozone or chlorine in some processes
+      consumer_applications:
+        - Dilute solutions are sold as a household antiseptic and cleaner
+        - Not present in delivered tap water
+      environmental_considerations: Decomposes to water and oxygen and leaves no persistent residue, which is one reason
+        it is chosen for odour control.
+      occupational_safety: Concentrated solutions are corrosive to skin and eyes and can decompose rapidly if contaminated,
+        releasing heat and oxygen. Storage uses dedicated, vented, clean tanks and compatible materials, kept away from
+        combustibles and metals that trigger decomposition.
+      hazard_communication: Oxidizing liquid; causes skin burns and eye damage at storage strength; harmful if swallowed.
+        Consult the supplier's Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'No drinking water MCL. Not a contaminant standard in itself: products added to drinking water
+        are expected to be certified to NSF/ANSI/CAN 60 under state rules, which limits impurities contributed at the maximum
+        use level.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/784
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:oxidants
+      - CLASSIFIED_AS family:wastewater-process-chemicals
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - chemical:ozone
+      - chemical:1-4-dioxane
+      - chemical:hydrogen-sulfide
+      - technology:advanced-oxidation-and-membranes
+      - technology:potable-reuse-technologies
+      - PROTECTED_BY safety:chemical-handling-and-storage
+      - facility:water-reuse-facility
+      - facility:wastewater-collection-system
+      - USED_IN segment:water-reuse
+      - USED_IN segment:wastewater
+    last_verified: 2026-12-20
+  - slug: potassium-permanganate
+    name: Potassium permanganate
+    category: Disinfectants and oxidants
+    summary: Potassium permanganate is a purple oxidant added early in treatment, often at the raw water intake, to control
+      taste, odour, iron, manganese and nuisance organisms.
+    iupac_name: potassium permanganate
+    synonyms:
+      - KMnO4
+      - Permanganate
+    cas: 7722-64-7
+    pubchem_cid: 516875
+    families:
+      - oxidants
+    details:
+      classification: Treatment chemical - oxidant
+      physical_description: Dark purple crystals that dissolve to give a pink to purple solution.
+      industrial_applications:
+        - Oxidizing dissolved iron and manganese so they can be filtered out
+        - Taste and odour control, including compounds from algae
+        - Pre-oxidation that reduces the chlorine needed later and so limits disinfection byproducts
+        - Controlling zebra mussels and biological growth at intakes
+      consumer_applications:
+        - If overdosed, water can take on a pink tint; plants control dose to avoid this
+        - Used in some household iron filters for private wells
+      environmental_considerations: Toxic to aquatic life at storage strength. In treatment it is reduced to manganese dioxide
+        solids that are removed with the sludge; excess can carry soluble manganese into finished water.
+      occupational_safety: A strong oxidizer that stains skin and surfaces and can react with combustible materials. Dust
+        is irritating; dry storage away from organics and acids, with dust control when handling.
+      hazard_communication: Oxidizing solid; harmful if swallowed; causes skin and eye damage; very toxic to aquatic life.
+        Consult the supplier's Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'No MCL for permanganate itself. Not a contaminant standard in itself: products added to drinking
+        water are expected to be certified to NSF/ANSI/CAN 60 under state rules, which limits impurities contributed at
+        the maximum use level. Manganese left in finished water is judged against the secondary standard of 0.05 mg/L (EPA
+        secondary standards table, verified 2026-12-20).'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/516875
+        - https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:oxidants
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - chemical:manganese
+      - chemical:iron
+      - chemical:microcystin
+      - chemical:trihalomethanes
+      - PROTECTED_BY safety:chemical-handling-and-storage
+      - facility:surface-water-intake
+      - facility:conventional-water-treatment-plant
+      - USED_IN segment:drinking-water
+      - material:treatment-chemicals
+    last_verified: 2026-12-20
+  - slug: aluminum-sulfate
+    name: Aluminum sulfate (alum)
+    category: Coagulants and flocculants
+    summary: Alum is the classic coagulant. Added to raw water, it makes tiny suspended particles clump together so they
+      can settle and be filtered out, which is the foundation of clear, safe water.
+    iupac_name: dialuminum;trisulfate
+    synonyms:
+      - Alum
+      - Al2(SO4)3
+    cas: 10043-01-3
+    pubchem_cid: 24850
+    families:
+      - coagulants-and-flocculants
+    details:
+      classification: Treatment chemical - coagulant
+      physical_description: White crystals or, more commonly at utilities, a clear to slightly yellow acidic liquid solution.
+      industrial_applications:
+        - Coagulation of turbidity, colour and natural organic matter in drinking water treatment
+        - Removal of organic precursors to disinfection byproducts (enhanced coagulation)
+        - Phosphorus removal in wastewater treatment and in lake restoration
+      consumer_applications:
+        - Consumers do not handle it; nearly all of it leaves the water in the settled sludge
+        - Residual aluminum can occasionally cause slight cloudiness or colour
+      environmental_considerations: Produces alum sludge (water treatment residuals) that must be dewatered and disposed
+        of or reused. It consumes alkalinity and lowers pH, which matters for corrosion control downstream.
+      occupational_safety: 'The solution is acidic and irritating to skin and eyes; spills are slippery. Standard chemical
+        handling: compatible tanks, containment, eye wash and labelled fill lines.'
+      hazard_communication: Causes serious eye damage; corrosive to some metals as a solution. Consult the supplier's Safety
+        Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'No primary MCL for aluminum. EPA''s secondary (aesthetic, non-enforceable) standard for aluminum
+        is 0.05 to 0.2 mg/L (EPA secondary standards table, verified 2026-12-20). Coagulation performance is regulated indirectly
+        through turbidity limits and enhanced-coagulation requirements. Not a contaminant standard in itself: products added
+        to drinking water are expected to be certified to NSF/ANSI/CAN 60 under state rules, which limits impurities contributed
+        at the maximum use level.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/24850
+        - https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:coagulants-and-flocculants
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - REGULATED_BY regulation:surface-water-treatment-rules
+      - safety:turbidity-and-filtration-performance
+      - chemical:ferric-chloride
+      - chemical:polyaluminum-chloride
+      - chemical:phosphorus
+      - chemical:cryptosporidium
+      - technology:chemical-feed-control
+      - facility:conventional-water-treatment-plant
+      - USED_IN segment:drinking-water
+      - material:treatment-chemicals
+      - course:drinking-water-treatment-basics
+    last_verified: 2026-12-20
+  - slug: ferric-chloride
+    name: Ferric chloride
+    category: Coagulants and flocculants
+    summary: Ferric chloride is an iron-based coagulant used in both drinking water and wastewater treatment. It works over
+      a wide pH range and is a common choice for phosphorus and sulfide control.
+    iupac_name: trichloroiron
+    synonyms:
+      - Iron(III) chloride
+      - Ferric
+      - FeCl3
+    cas: 7705-08-0
+    pubchem_cid: 24380
+    families:
+      - coagulants-and-flocculants
+      - wastewater-process-chemicals
+    details:
+      classification: Treatment chemical - coagulant
+      physical_description: Dark orange-brown, strongly acidic liquid solution; the solid is dark and absorbs moisture readily.
+      industrial_applications:
+        - Coagulation in drinking water treatment, including arsenic and organic matter removal
+        - Chemical phosphorus removal at wastewater plants
+        - Hydrogen sulfide and odour control in sewers and digesters
+        - Sludge conditioning before dewatering
+      consumer_applications:
+        - Consumers do not handle it; the iron leaves with the sludge
+        - Poorly controlled dosing can leave iron that discolours water
+      environmental_considerations: Adds chloride to the water and consumes alkalinity. Produces iron-rich sludge. Often
+        manufactured from by-product acid and scrap iron, so supply can depend on other industries.
+      occupational_safety: Corrosive to skin, eyes and many metals; stains concrete and equipment. Stored in lined or plastic
+        tanks with containment; splash protection is selected from the SDS.
+      hazard_communication: Corrosive; causes skin burns and serious eye damage; harmful if swallowed; corrosive to metals.
+        Consult the supplier's Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'No MCL for the coagulant. Iron left in finished water is judged against the secondary standard
+        of 0.3 mg/L (EPA secondary standards table, verified 2026-12-20). Not a contaminant standard in itself: products
+        added to drinking water are expected to be certified to NSF/ANSI/CAN 60 under state rules, which limits impurities
+        contributed at the maximum use level.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/24380
+        - https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:coagulants-and-flocculants
+      - CLASSIFIED_AS family:wastewater-process-chemicals
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - chemical:ferric-sulfate
+      - chemical:aluminum-sulfate
+      - chemical:phosphorus
+      - chemical:hydrogen-sulfide
+      - chemical:arsenic
+      - chemical:iron
+      - safety:turbidity-and-filtration-performance
+      - PROTECTED_BY safety:chemical-handling-and-storage
+      - facility:wastewater-treatment-plant
+      - USED_IN segment:drinking-water
+      - USED_IN segment:wastewater
+      - guidance:supply-chain-resilience
+    last_verified: 2026-12-20
+  - slug: ferric-sulfate
+    name: Ferric sulfate
+    category: Coagulants and flocculants
+    summary: Ferric sulfate is an iron-based coagulant similar to ferric chloride but without adding chloride, which some
+      utilities prefer for corrosion-control reasons.
+    iupac_name: bis(iron(3+));trisulfate
+    synonyms:
+      - Iron(III) sulfate
+      - Fe2(SO4)3
+    cas: 10028-22-5
+    pubchem_cid: 24826
+    families:
+      - coagulants-and-flocculants
+    details:
+      classification: Treatment chemical - coagulant
+      physical_description: Reddish-brown acidic liquid solution, or greyish-white to yellow solid.
+      industrial_applications:
+        - Coagulation of turbidity, colour and organic matter in drinking water
+        - Arsenic removal by co-precipitation
+        - Phosphorus removal in wastewater treatment
+      consumer_applications:
+        - Consumers do not handle it; the iron is removed with the sludge
+      environmental_considerations: Adds sulfate rather than chloride, which changes the chloride-to-sulfate balance that
+        influences lead corrosion in some systems. Produces iron sludge.
+      occupational_safety: Acidic and corrosive to skin and eyes; standard corrosive-liquid storage with containment and
+        eye wash.
+      hazard_communication: Corrosive; causes serious eye damage and skin irritation; harmful if swallowed. Consult the
+        supplier's Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'No MCL for the coagulant. Residual iron is judged against the secondary standard of 0.3 mg/L
+        and sulfate against 250 mg/L (EPA secondary standards table, verified 2026-12-20). Not a contaminant standard in
+        itself: products added to drinking water are expected to be certified to NSF/ANSI/CAN 60 under state rules, which
+        limits impurities contributed at the maximum use level.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/24826
+        - https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:coagulants-and-flocculants
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - chemical:ferric-chloride
+      - chemical:aluminum-sulfate
+      - chemical:arsenic
+      - chemical:iron
+      - safety:corrosion-control
+      - safety:turbidity-and-filtration-performance
+      - facility:conventional-water-treatment-plant
+      - USED_IN segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: polyaluminum-chloride
+    name: Polyaluminum chloride (PACl)
+    category: Coagulants and flocculants
+    summary: Polyaluminum chloride is a family of pre-reacted aluminum coagulants. They work well in cold water, use less
+      alkalinity than alum and usually make less sludge.
+    iupac_name: null
+    synonyms:
+      - PACl
+      - PAC (coagulant)
+      - Aluminum chlorohydrate (related products)
+    cas: null
+    pubchem_cid: null
+    families:
+      - coagulants-and-flocculants
+    details:
+      classification: Treatment chemical - coagulant. A family of products with varying composition, so no single CAS number
+        or PubChem compound record is given here
+      physical_description: Clear to pale yellow liquid, or a yellowish powder; strength and basicity differ between products.
+      industrial_applications:
+        - Coagulation in drinking water treatment, especially for cold or low-alkalinity water
+        - Clarification ahead of membrane filtration
+        - Phosphorus removal and settling aids in wastewater treatment
+      consumer_applications:
+        - Consumers do not handle it; aluminum is removed with the sludge
+      environmental_considerations: Lowers pH less than alum, which can simplify corrosion control. Changing coagulant type
+        alters the chloride-to-sulfate ratio of the water, which utilities evaluate for effects on lead and copper corrosion
+        before switching.
+      occupational_safety: Acidic and irritating to skin and eyes; must not be mixed with other coagulants in the same tank
+        because solids form. Standard corrosive-liquid handling.
+      hazard_communication: Corrosive or irritating depending on product; causes serious eye damage. Consult the supplier's
+        Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'No MCL for the coagulant. Residual aluminum is judged against the secondary standard of 0.05
+        to 0.2 mg/L (EPA secondary standards table, verified 2026-12-20). Not a contaminant standard in itself: products
+        added to drinking water are expected to be certified to NSF/ANSI/CAN 60 under state rules, which limits impurities
+        contributed at the maximum use level.'
+      safety_links:
+        - https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:coagulants-and-flocculants
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - chemical:aluminum-sulfate
+      - chemical:ferric-chloride
+      - safety:corrosion-control
+      - safety:turbidity-and-filtration-performance
+      - safety:management-of-change
+      - facility:conventional-water-treatment-plant
+      - facility:membrane-and-advanced-treatment-plant
+      - USED_IN segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: sodium-hydroxide
+    name: Sodium hydroxide (caustic soda)
+    category: pH and corrosion control
+    summary: Sodium hydroxide is a strong alkali used to raise the pH of water. Correct pH makes treatment work and keeps
+      water from corroding pipes.
+    iupac_name: sodium hydroxide
+    synonyms:
+      - Caustic soda
+      - Caustic
+      - Lye
+      - NaOH
+    cas: 1310-73-2
+    pubchem_cid: 14798
+    families:
+      - ph-and-corrosion-control
+      - wastewater-process-chemicals
+    details:
+      classification: Treatment chemical - pH adjustment (strong base)
+      physical_description: Clear, colourless, slippery liquid solution at utilities; also sold as white pellets or flakes.
+        Concentrated solution can freeze in cool weather, so storage is often heated.
+      industrial_applications:
+        - Raising pH after coagulation and before distribution for corrosion control
+        - Alkalinity and pH control in wastewater biological treatment
+        - Scrubbing chlorine gas in emergency scrubbers
+        - Cleaning membranes
+      consumer_applications:
+        - Consumers do not handle it at the tap; its effect is water that is less corrosive to household plumbing
+        - Sold to consumers as lye or drain cleaner
+      environmental_considerations: Raises pH; a large spill to a waterway harms aquatic life through pH change. Adds sodium
+        to the water.
+      occupational_safety: Severely corrosive to skin and eyes. Because pH affects every customer, the feed system is normally
+        protected by pH analysers, alarms, pump limits and operator checks in addition to physical safeguards such as containment,
+        eye wash and splash protection.
+      hazard_communication: Corrosive; causes severe skin burns and eye damage; corrosive to metals. Consult the supplier's
+        Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'No MCL. EPA''s secondary standard for pH is 6.5 to 8.5 (EPA secondary standards table, verified
+        2026-12-20), and pH is an operating parameter set by the state under the Lead and Copper Rule for systems with corrosion
+        control treatment. Not a contaminant standard in itself: products added to drinking water are expected to be certified
+        to NSF/ANSI/CAN 60 under state rules, which limits impurities contributed at the maximum use level.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/14798
+        - https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:ph-and-corrosion-control
+      - CLASSIFIED_AS family:wastewater-process-chemicals
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - REGULATED_BY regulation:lead-and-copper-rule
+      - safety:corrosion-control
+      - PROTECTED_BY safety:chemical-handling-and-storage
+      - PROTECTED_BY control:setpoint-and-interlock-protection
+      - technology:chemical-feed-control
+      - technology:online-water-quality-analyzers
+      - incident:oldsmar-2021
+      - chemical:calcium-hydroxide
+      - chemical:sodium-carbonate
+      - chemical:lead
+      - chemical:sodium-chloride
+      - USED_IN segment:drinking-water
+      - USED_IN segment:wastewater
+      - material:treatment-chemicals
+    last_verified: 2026-12-20
+  - slug: calcium-hydroxide
+    name: Calcium hydroxide (hydrated lime)
+    category: pH and corrosion control
+    summary: Hydrated lime is an alkali used to raise pH, soften hard water and stabilise wastewater solids. It is made
+      by adding water to quicklime.
+    iupac_name: calcium dihydroxide
+    synonyms:
+      - Hydrated lime
+      - Slaked lime
+      - Ca(OH)2
+    cas: 1305-62-0
+    pubchem_cid: 6093208
+    families:
+      - ph-and-corrosion-control
+      - wastewater-process-chemicals
+    details:
+      classification: Treatment chemical - pH adjustment and softening
+      physical_description: Fine white powder, fed as a milky slurry in water.
+      industrial_applications:
+        - Lime softening to remove calcium and magnesium hardness
+        - pH and alkalinity adjustment for corrosion control
+        - Remineralising desalinated or membrane-treated water
+        - Lime stabilisation of biosolids
+      consumer_applications:
+        - Softened water leaves less scale in kettles and water heaters
+        - Consumers do not handle it
+      environmental_considerations: Lime softening creates large volumes of calcium carbonate sludge, which can sometimes
+        be reused on farmland. Spills raise the pH of receiving water.
+      occupational_safety: Dust and slurry are irritating to the airways and can seriously damage eyes; prolonged skin contact
+        causes burns. Dust control, eye protection and eye wash stations are standard.
+      hazard_communication: Causes serious eye damage and skin irritation; dust irritates the respiratory tract. Consult
+        the supplier's Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'No MCL. Not a contaminant standard in itself: products added to drinking water are expected to
+        be certified to NSF/ANSI/CAN 60 under state rules, which limits impurities contributed at the maximum use level.
+        Lime-stabilised biosolids must meet the pathogen and vector requirements of 40 CFR Part 503.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/6093208
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-biosolids
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:ph-and-corrosion-control
+      - CLASSIFIED_AS family:wastewater-process-chemicals
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - REGULATED_BY regulation:biosolids-part-503
+      - chemical:calcium-oxide
+      - chemical:sodium-hydroxide
+      - chemical:carbon-dioxide
+      - chemical:sodium-carbonate
+      - safety:corrosion-control
+      - PROTECTED_BY safety:chemical-handling-and-storage
+      - facility:biosolids-processing-facility
+      - facility:desalination-plant
+      - USED_IN segment:drinking-water
+      - USED_IN segment:biosolids-and-resource-recovery
+    last_verified: 2026-12-20
+  - slug: calcium-oxide
+    name: Calcium oxide (quicklime)
+    category: pH and corrosion control
+    summary: Quicklime is made by heating limestone. Large plants buy it in bulk and mix it with water on site (slaking)
+      to make hydrated lime for softening and pH control.
+    iupac_name: oxocalcium
+    synonyms:
+      - Quicklime
+      - Lime
+      - CaO
+    cas: 1305-78-8
+    pubchem_cid: 14778
+    families:
+      - ph-and-corrosion-control
+    details:
+      classification: Treatment chemical - pH adjustment and softening (lime, before slaking)
+      physical_description: White to grey pebbles or powder that react with water and give off heat.
+      industrial_applications:
+        - Slaked on site to produce lime slurry for softening and pH adjustment at large plants
+        - Biosolids stabilisation and drying, using the heat of reaction
+        - Sludge conditioning
+      consumer_applications:
+        - Consumers do not handle it; its effect is softer, less corrosive water
+      environmental_considerations: Manufacture from limestone is energy-intensive and releases carbon dioxide. Softening
+        sludge needs disposal or beneficial reuse.
+      occupational_safety: Reacts with water, including moisture on skin and in eyes, releasing heat and forming a caustic
+        solution. Kept dry in sealed silos; dust control, eye and skin protection and care around slakers are standard.
+      hazard_communication: Causes serious eye damage and skin irritation; reacts with water with release of heat. Consult
+        the supplier's Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'No MCL. Not a contaminant standard in itself: products added to drinking water are expected to
+        be certified to NSF/ANSI/CAN 60 under state rules, which limits impurities contributed at the maximum use level.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/14778
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:ph-and-corrosion-control
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - chemical:calcium-hydroxide
+      - chemical:carbon-dioxide
+      - safety:corrosion-control
+      - PROTECTED_BY safety:chemical-handling-and-storage
+      - facility:conventional-water-treatment-plant
+      - facility:biosolids-processing-facility
+      - USED_IN segment:drinking-water
+      - material:treatment-chemicals
+    last_verified: 2026-12-20
+  - slug: sodium-carbonate
+    name: Sodium carbonate (soda ash)
+    category: pH and corrosion control
+    summary: Soda ash is a mild alkali that raises both pH and alkalinity. It is easier to handle than caustic soda or lime
+      and is common at small systems.
+    iupac_name: disodium;carbonate
+    synonyms:
+      - Soda ash
+      - Washing soda
+      - Na2CO3
+    cas: 497-19-8
+    pubchem_cid: 10340
+    families:
+      - ph-and-corrosion-control
+    details:
+      classification: Treatment chemical - pH and alkalinity adjustment
+      physical_description: White, odourless powder or granules that dissolve in water to give an alkaline solution.
+      industrial_applications:
+        - Raising pH and alkalinity for corrosion control, particularly at small groundwater systems
+        - Removing non-carbonate hardness in lime-soda softening
+        - Buffering low-alkalinity water so pH stays stable in the distribution system
+      consumer_applications:
+        - Sold as washing soda for laundry
+        - Its effect at the tap is stable, less corrosive water
+      environmental_considerations: Low environmental hazard; adds sodium and alkalinity to the water.
+      occupational_safety: Dust and solutions irritate the eyes; routine dust control and eye protection.
+      hazard_communication: Causes serious eye irritation. Consult the supplier's Safety Data Sheet (SDS) and container
+        label before handling.
+      regulatory_context: 'No MCL. Alkalinity and pH may be state-designated operating parameters under the Lead and Copper
+        Rule. Not a contaminant standard in itself: products added to drinking water are expected to be certified to NSF/ANSI/CAN
+        60 under state rules, which limits impurities contributed at the maximum use level.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/10340
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:ph-and-corrosion-control
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - REGULATED_BY regulation:lead-and-copper-rule
+      - safety:corrosion-control
+      - chemical:sodium-hydroxide
+      - chemical:calcium-hydroxide
+      - chemical:copper
+      - guidance:small-system-resilience
+      - facility:groundwater-well-field
+      - USED_IN segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: carbon-dioxide
+    name: Carbon dioxide
+    category: pH and corrosion control
+    summary: Carbon dioxide dissolves in water to form a weak acid. Utilities use it to lower pH gently after lime softening
+      and to stabilise desalinated or membrane-treated water.
+    iupac_name: carbon dioxide
+    synonyms:
+      - CO2
+      - Carbonic acid gas
+    cas: 124-38-9
+    pubchem_cid: 280
+    families:
+      - ph-and-corrosion-control
+    details:
+      classification: Treatment chemical - pH adjustment (weak acid gas)
+      physical_description: Colourless, odourless gas, stored at utilities as a refrigerated liquid in pressurised tanks.
+      industrial_applications:
+        - 'Recarbonation: lowering pH after lime softening so scale does not form in filters and pipes'
+        - pH control ahead of coagulation or membranes as a safer alternative to mineral acids
+        - Remineralisation of desalinated and reuse water together with lime or calcite
+      consumer_applications:
+        - The same gas that carbonates drinks
+        - Consumers do not handle it in water treatment
+      environmental_considerations: A greenhouse gas, though treatment use is usually of gas recovered from other industries.
+        Wastewater treatment and anaerobic digestion also release carbon dioxide.
+      occupational_safety: Heavier than air and can displace oxygen in pits, basements and enclosed rooms, so storage and
+        feed areas have ventilation and gas monitoring. Cold liquid and dry ice can cause frostbite.
+      hazard_communication: Gas under pressure or refrigerated liquefied gas; can cause asphyxiation in confined areas.
+        Consult the supplier's Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'No MCL. Not a contaminant standard in itself: products added to drinking water are expected to
+        be certified to NSF/ANSI/CAN 60 under state rules, which limits impurities contributed at the maximum use level.
+        Supply has been disrupted in the past by outages at the industrial plants where it is recovered; see material:carbon-dioxide-supply.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/280
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:ph-and-corrosion-control
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - material:carbon-dioxide-supply
+      - chemical:calcium-hydroxide
+      - chemical:calcium-oxide
+      - chemical:sulfuric-acid
+      - safety:corrosion-control
+      - safety:confined-space-entry
+      - facility:desalination-plant
+      - guidance:supply-chain-resilience
+      - USED_IN segment:drinking-water
+      - USED_IN segment:desalination
+    last_verified: 2026-12-20
+  - slug: sulfuric-acid
+    name: Sulfuric acid
+    category: pH and corrosion control
+    summary: Sulfuric acid is a strong acid used to lower pH, for example before coagulation or to stop scale forming on
+      desalination and reuse membranes.
+    iupac_name: sulfuric acid
+    synonyms:
+      - H2SO4
+      - Oil of vitriol
+    cas: 7664-93-9
+    pubchem_cid: 1118
+    families:
+      - ph-and-corrosion-control
+      - wastewater-process-chemicals
+    details:
+      classification: Treatment chemical - pH adjustment (strong acid)
+      physical_description: Clear, colourless to slightly yellow, dense oily liquid.
+      industrial_applications:
+        - Lowering pH to improve coagulation and organic matter removal
+        - Scale control ahead of reverse osmosis membranes
+        - pH neutralisation of alkaline wastewater
+        - Odour-scrubber and membrane-cleaning solutions
+      consumer_applications:
+        - Consumers do not handle it in water treatment
+        - Found in lead-acid vehicle batteries
+      environmental_considerations: Spills lower the pH of receiving water and harm aquatic life. Adds sulfate to the treated
+        water.
+      occupational_safety: Severely corrosive to skin and eyes and reacts with water with release of heat. Must be kept
+        strictly separate from hypochlorite and other incompatible chemicals; dedicated, labelled fill points, containment,
+        splash protection and emergency showers are standard.
+      hazard_communication: Corrosive; causes severe skin burns and eye damage; corrosive to metals. Consult the supplier's
+        Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'No MCL. Sulfate has a secondary standard of 250 mg/L and pH of 6.5 to 8.5 (EPA secondary standards
+        table, verified 2026-12-20). Not a contaminant standard in itself: products added to drinking water are expected
+        to be certified to NSF/ANSI/CAN 60 under state rules, which limits impurities contributed at the maximum use level.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/1118
+        - https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:ph-and-corrosion-control
+      - CLASSIFIED_AS family:wastewater-process-chemicals
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - chemical:carbon-dioxide
+      - chemical:sodium-hypochlorite
+      - chemical:hydrogen-sulfide
+      - PROTECTED_BY safety:chemical-handling-and-storage
+      - guidance:chemical-delivery-security
+      - facility:desalination-plant
+      - technology:advanced-oxidation-and-membranes
+      - USED_IN segment:desalination
+      - USED_IN segment:water-reuse
+    last_verified: 2026-12-20
+  - slug: orthophosphate
+    name: Orthophosphate
+    category: pH and corrosion control
+    summary: Orthophosphate is added in small amounts to drinking water to build a protective mineral layer inside pipes,
+      which reduces the release of lead and copper from plumbing.
+    iupac_name: phosphate
+    synonyms:
+      - Phosphate
+      - PO4
+      - Ortho-P
+      - Corrosion inhibitor
+    cas: 14265-44-2
+    pubchem_cid: 1061
+    families:
+      - ph-and-corrosion-control
+      - nutrients
+    details:
+      classification: Treatment chemical - corrosion inhibitor. The entry describes the orthophosphate ion; the CAS number
+        and PubChem record are for the phosphate anion. It is fed as phosphoric acid, zinc orthophosphate or blended phosphate
+        products
+      physical_description: Colourless when dissolved; supplied as acidic or neutral liquid products.
+      industrial_applications:
+        - Corrosion control treatment to limit lead and copper release from service lines and household plumbing
+        - Component of blended phosphates that also keep iron and manganese in solution
+        - Measured in wastewater and surface water as the most readily available form of phosphorus
+      consumer_applications:
+        - Not noticeable at the tap; it works by keeping lead and copper out of the water
+        - Phosphate is a normal part of food and is added to water at far lower levels than in the diet
+      environmental_considerations: The phosphate added to drinking water ends up in wastewater, adding to the phosphorus
+        load that treatment plants may have to remove to protect lakes and rivers from algae growth.
+      occupational_safety: Phosphoric-acid-based products are corrosive to skin and eyes; other blends are milder. Handled
+        as a metered liquid chemical with containment and eye wash.
+      hazard_communication: Hazard depends on the product (phosphoric acid products are corrosive). Consult the supplier's
+        Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'Orthophosphate concentration is one of the water quality parameters a state can set for systems
+        with optimised corrosion control under the Lead and Copper Rule and its revisions. No MCL applies to phosphate.
+        Not a contaminant standard in itself: products added to drinking water are expected to be certified to NSF/ANSI/CAN
+        60 under state rules, which limits impurities contributed at the maximum use level. Phosphorus in wastewater discharges
+        is limited through NPDES permits where needed.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/1061
+        - https://www.epa.gov/dwreginfo/lead-and-copper-rule
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-lead
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:ph-and-corrosion-control
+      - CLASSIFIED_AS family:nutrients
+      - REGULATED_BY regulation:lead-and-copper-rule
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - PROTECTED_BY safety:corrosion-control
+      - chemical:lead
+      - chemical:copper
+      - chemical:phosphorus
+      - chemical:iron
+      - incident:flint-water-crisis
+      - incident:dc-lead-crisis-2001-2004
+      - facility:transmission-and-distribution-network
+      - USED_IN segment:drinking-water
+      - course:lead-and-pfas
+    last_verified: 2026-12-20
+  - slug: fluorosilicic-acid
+    name: Fluorosilicic acid
+    category: Fluoridation chemicals
+    summary: Fluorosilicic acid is the liquid most often used by larger U.S. water systems that fluoridate. In water it
+      breaks down to release fluoride.
+    iupac_name: hexafluorosilicon(2-);hydron
+    synonyms:
+      - Hydrofluorosilicic acid
+      - Hexafluorosilicic acid
+      - FSA
+      - HFS
+      - H2SiF6
+    cas: 16961-83-4
+    pubchem_cid: 21863527
+    families:
+      - fluoridation-chemicals
+    details:
+      classification: Treatment chemical - fluoridation additive
+      physical_description: Colourless to pale straw-coloured, fuming acidic liquid supplied as a water solution.
+      industrial_applications:
+        - Community water fluoridation at medium and large systems
+      consumer_applications:
+        - Consumers encounter only the resulting low level of fluoride in tap water
+      environmental_considerations: Typically recovered as a co-product of phosphate fertilizer manufacture, so availability
+        follows that industry. Spills are acidic and harmful to aquatic life.
+      occupational_safety: Corrosive to skin, eyes and airways, and attacks glass and many metals. Stored in lined or plastic
+        tanks in ventilated, separate rooms; feed systems use day tanks, scales or flow-paced pumps and anti-siphon safeguards
+        to prevent overfeed.
+      hazard_communication: Corrosive; causes severe skin burns and eye damage; harmful if swallowed or inhaled. Consult
+        the supplier's Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'Fluoridation is a state or local decision, not a federal requirement, and from 2025 some states
+        moved to prohibit or restrict it, so local status should be checked. The enforceable MCL for fluoride is 4.0 mg/L
+        and the secondary standard is 2.0 mg/L (EPA tables, verified 2026-12-20). The U.S. Public Health Service recommendation
+        (2015) is 0.7 mg/L for systems that fluoridate. Not a contaminant standard in itself: products added to drinking
+        water are expected to be certified to NSF/ANSI/CAN 60 under state rules, which limits impurities contributed at
+        the maximum use level.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/21863527
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.cdc.gov/fluoridation/
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - cdc-fluoridation
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:fluoridation-chemicals
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - REGULATED_BY regulation:npdwr
+      - chemical:fluoride
+      - chemical:sodium-fluoride
+      - PROTECTED_BY safety:chemical-handling-and-storage
+      - technology:chemical-feed-control
+      - guidance:supply-chain-resilience
+      - org:cdc
+      - USED_IN segment:drinking-water
+      - material:treatment-chemicals
+    last_verified: 2026-12-20
+  - slug: sodium-fluoride
+    name: Sodium fluoride
+    category: Fluoridation chemicals
+    summary: Sodium fluoride is a dry fluoridation chemical used mainly by small water systems, usually dissolved in a saturator
+      and metered into the water.
+    iupac_name: sodium fluoride
+    synonyms:
+      - NaF
+    cas: 7681-49-4
+    pubchem_cid: 5235
+    families:
+      - fluoridation-chemicals
+    details:
+      classification: Treatment chemical - fluoridation additive
+      physical_description: White, odourless powder or crystals.
+      industrial_applications:
+        - Community water fluoridation at small systems, typically with saturators
+      consumer_applications:
+        - The fluoride compound in many toothpastes and mouth rinses
+        - Consumers encounter only the resulting low level of fluoride in tap water
+      environmental_considerations: Fluoride passes through to wastewater; at fluoridation levels this is not normally an
+        environmental concern.
+      occupational_safety: Toxic if swallowed in concentrated form, and dust is irritating. Handled with dust control, gloves
+        and eye protection, kept away from acids, and stored securely away from food areas.
+      hazard_communication: Toxic if swallowed; causes skin and serious eye irritation. Consult the supplier's Safety Data
+        Sheet (SDS) and container label before handling.
+      regulatory_context: 'Same framework as other fluoride additives: fluoride MCL 4.0 mg/L and secondary standard 2.0
+        mg/L (EPA tables, verified 2026-12-20); fluoridation itself is decided by states and communities and policies have
+        been changing, so check locally. Not a contaminant standard in itself: products added to drinking water are expected
+        to be certified to NSF/ANSI/CAN 60 under state rules, which limits impurities contributed at the maximum use level.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/5235
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.cdc.gov/fluoridation/
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - cdc-fluoridation
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:fluoridation-chemicals
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - REGULATED_BY regulation:npdwr
+      - chemical:fluoride
+      - chemical:fluorosilicic-acid
+      - PROTECTED_BY safety:chemical-handling-and-storage
+      - guidance:small-system-resilience
+      - USED_IN segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: activated-carbon
+    name: Activated carbon
+    category: Adsorbents and media
+    summary: Activated carbon is a highly porous form of carbon that traps organic chemicals on its surface. It removes
+      taste and odour compounds, pesticides, PFAS and many other contaminants.
+    iupac_name: null
+    synonyms:
+      - GAC
+      - PAC (powdered activated carbon)
+      - Activated charcoal
+    cas: 7440-44-0
+    pubchem_cid: null
+    families:
+      - adsorbents-and-media
+    details:
+      classification: 'Treatment material - adsorbent. A processed material rather than a single molecule: the CAS number
+        shown is the general one for carbon, and no PubChem compound record is attached because the element record would
+        not describe the material'
+      physical_description: Black powder (PAC) or granules (GAC), made by heating coal, coconut shell or wood so that a
+        vast network of pores forms.
+      industrial_applications:
+        - Granular activated carbon (GAC) filters or contactors for PFAS, pesticides, solvents and organic matter
+        - Powdered activated carbon (PAC) dosed seasonally for taste, odour and algal toxins or during spill events
+        - Biologically active carbon filters after ozone
+        - Dechlorination and polishing in reuse and industrial pretreatment
+      consumer_applications:
+        - The same material used in pitcher and refrigerator filters
+        - Certified home carbon filters can reduce chlorine taste, lead (some models) and certain PFAS; certification claims
+          should be checked
+      environmental_considerations: Spent carbon holds the contaminants it removed and must be thermally reactivated or
+        disposed of properly; how PFAS-laden media are managed is an active policy and research area.
+      occupational_safety: Dust is a nuisance and, like many fine combustible dusts, needs housekeeping and ignition control.
+        Wet activated carbon removes oxygen from air, so tanks and vessels containing it are treated as confined spaces
+        with oxygen-deficiency precautions.
+      hazard_communication: Combustible dust; wet carbon can create oxygen-deficient atmospheres in enclosed vessels. Consult
+        the supplier's Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'Not a contaminant. GAC is one of the technologies EPA has identified as best available for meeting
+        the PFAS drinking water limits, and it is widely used to comply with other organic-chemical MCLs. Not a contaminant
+        standard in itself: products added to drinking water are expected to be certified to NSF/ANSI/CAN 60 under state
+        rules, which limits impurities contributed at the maximum use level.'
+      safety_links:
+        - https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - epa-pfas
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:adsorbents-and-media
+      - GUIDED_BY regulation:nsf-ansi-60-61
+      - material:activated-carbon-supply
+      - technology:pfas-treatment-technologies
+      - chemical:pfoa
+      - chemical:pfos
+      - chemical:microcystin
+      - chemical:atrazine
+      - chemical:trichloroethylene
+      - chemical:chloroform
+      - safety:confined-space-entry
+      - regulation:pfas-npdwr
+      - facility:membrane-and-advanced-treatment-plant
+      - USED_IN segment:drinking-water
+      - USED_IN segment:water-reuse
+    last_verified: 2026-12-20
+  - slug: sodium-bisulfite
+    name: Sodium bisulfite
+    category: Wastewater process chemicals
+    summary: Sodium bisulfite removes chlorine from water. Wastewater plants add it after disinfection so the discharged
+      water does not harm fish, and membrane plants use it to protect membranes.
+    iupac_name: sodium hydrogen sulfite
+    synonyms:
+      - Sodium hydrogen sulfite
+      - SBS
+      - NaHSO3
+    cas: 7631-90-5
+    pubchem_cid: 23665763
+    families:
+      - wastewater-process-chemicals
+    details:
+      classification: Treatment chemical - dechlorination agent (reducing agent)
+      physical_description: Clear to pale yellow liquid solution with a sulfur dioxide odour.
+      industrial_applications:
+        - Dechlorination of wastewater effluent before discharge
+        - Removing chlorine ahead of reverse osmosis membranes
+        - Neutralising highly chlorinated water after main or tank disinfection
+      consumer_applications:
+        - Consumers do not handle it in water treatment
+      environmental_considerations: Overdosing uses up dissolved oxygen in the receiving water, so dose is matched to the
+        chlorine residual.
+      occupational_safety: Irritating to skin, eyes and airways and releases sulfur dioxide gas if mixed with acids. Stored
+        in ventilated areas away from acids and oxidizers such as hypochlorite.
+      hazard_communication: Harmful if swallowed; irritating; contact with acids liberates toxic gas. Consult the supplier's
+        Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: No drinking water MCL. Its use is driven by total residual chlorine limits in NPDES discharge
+        permits.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/23665763
+        - https://www.epa.gov/npdes
+      industries:
+        - '2213'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-npdes
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:wastewater-process-chemicals
+      - REGULATED_BY regulation:npdes-program
+      - chemical:chlorine
+      - chemical:sodium-hypochlorite
+      - chemical:sulfur-dioxide
+      - PROTECTED_BY safety:chemical-handling-and-storage
+      - facility:wastewater-treatment-plant
+      - facility:water-reuse-facility
+      - technology:chemical-feed-control
+      - USED_IN segment:wastewater
+    last_verified: 2026-12-20
+  - slug: sulfur-dioxide
+    name: Sulfur dioxide
+    category: Wastewater process chemicals
+    summary: Sulfur dioxide gas is a traditional dechlorination chemical at large wastewater plants. Many have replaced
+      it with liquid bisulfite to avoid storing a toxic gas.
+    iupac_name: sulfur dioxide
+    synonyms:
+      - SO2
+    cas: 7446-09-5
+    pubchem_cid: 1119
+    families:
+      - wastewater-process-chemicals
+    details:
+      classification: Treatment chemical - dechlorination agent (gas)
+      physical_description: Colourless gas with a sharp, choking odour, delivered as a liquefied gas under pressure.
+      industrial_applications:
+        - Dechlorination of chlorinated wastewater effluent
+        - Dechlorination in some drinking water and industrial processes
+      consumer_applications:
+        - Consumers do not handle it
+      environmental_considerations: An air pollutant when released; in water it forms sulfite, which consumes dissolved
+        oxygen if overdosed.
+      occupational_safety: 'Toxic by inhalation and corrosive to the airways and eyes. Handled much like chlorine gas: separate
+        ventilated rooms, leak detection, trained staff and emergency planning.'
+      hazard_communication: Toxic gas under pressure; causes severe skin burns and eye damage. Consult the supplier's Safety
+        Data Sheet (SDS) and container label before handling.
+      regulatory_context: Anhydrous sulfur dioxide is a listed substance under the EPA Risk Management Program rule and
+        the OSHA Process Safety Management standard; see those regulation pages for thresholds. Use is driven by residual
+        chlorine limits in NPDES permits.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/1119
+        - https://www.epa.gov/rmp
+      industries:
+        - '2213'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-rmp
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:wastewater-process-chemicals
+      - REGULATED_BY regulation:epa-rmp-rule
+      - REGULATED_BY regulation:osha-psm-standard
+      - REGULATED_BY regulation:npdes-program
+      - chemical:sodium-bisulfite
+      - chemical:chlorine
+      - safety:chlorine-gas-safety
+      - PROTECTED_BY safety:chemical-handling-and-storage
+      - facility:wastewater-treatment-plant
+      - USED_IN segment:wastewater
+    last_verified: 2026-12-20
+  - slug: ammonia
+    name: Ammonia
+    category: Nutrients
+    summary: 'Ammonia matters in water in two ways: it is a pollutant in sewage that wastewater plants must remove, and
+      it is a treatment chemical added with chlorine to make chloramine.'
+    iupac_name: azane
+    synonyms:
+      - Anhydrous ammonia
+      - Aqua ammonia
+      - NH3
+      - Ammonia nitrogen
+    cas: 7664-41-7
+    pubchem_cid: 222
+    families:
+      - nutrients
+      - disinfectants
+    details:
+      classification: Both a treatment chemical (chloramine formation) and a wastewater pollutant and nutrient (ammonia
+        nitrogen)
+      physical_description: Colourless gas with a sharp, pungent odour; used at utilities as anhydrous liquefied gas, as
+        aqueous ammonia or as ammonium sulfate solution.
+      industrial_applications:
+        - Added in controlled ratio with chlorine to form chloramine for distribution system disinfection
+        - Present in raw sewage from urine and the breakdown of proteins; removed by nitrification in biological treatment
+        - Recovered from wastewater sidestreams as fertilizer at some resource recovery facilities
+        - Measured as a key process-control and permit parameter
+      consumer_applications:
+        - Household cleaners may contain dilute ammonia; it must never be mixed with bleach
+        - Not normally noticeable in tap water
+      environmental_considerations: Toxic to fish, with toxicity depending on pH and temperature, and it consumes oxygen
+        in rivers as bacteria convert it to nitrate. It also contributes to nutrient enrichment. This is why many discharge
+        permits carry ammonia limits.
+      occupational_safety: Anhydrous ammonia is toxic and corrosive to eyes, skin and airways; aqueous ammonia is irritating
+        and gives off vapour. Ventilated storage, leak detection and separation from chlorine systems are standard.
+      hazard_communication: Toxic, corrosive gas (anhydrous) or corrosive solution; very toxic to aquatic life. Consult
+        the supplier's Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: 'No drinking water MCL. Wastewater: limited through NPDES permits based on state water quality
+        standards and EPA''s aquatic life criteria for ammonia. Anhydrous ammonia is a listed substance under the EPA Risk
+        Management Program rule and the OSHA Process Safety Management standard.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/222
+        - https://www.epa.gov/wqc/aquatic-life-criteria-ammonia
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-npdes
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:nutrients
+      - CLASSIFIED_AS family:disinfectants
+      - REGULATED_BY regulation:npdes-program
+      - REGULATED_BY regulation:epa-rmp-rule
+      - chemical:chloramine
+      - chemical:nitrate
+      - chemical:nitrite
+      - chemical:chlorine
+      - chemical:methanol
+      - technology:resource-recovery-technologies
+      - facility:wastewater-treatment-plant
+      - facility:water-resource-recovery-facility
+      - USED_IN segment:wastewater
+      - course:wastewater-treatment-basics
+    last_verified: 2026-12-20
+  - slug: methanol
+    name: Methanol
+    category: Wastewater process chemicals
+    summary: Methanol is fed to some wastewater plants as food for the bacteria that convert nitrate into harmless nitrogen
+      gas (denitrification).
+    iupac_name: methanol
+    synonyms:
+      - Methyl alcohol
+      - Wood alcohol
+      - CH3OH
+    cas: 67-56-1
+    pubchem_cid: 887
+    families:
+      - wastewater-process-chemicals
+    details:
+      classification: Treatment chemical - supplemental carbon source for biological nitrogen removal
+      physical_description: Clear, colourless, flammable liquid with a mild alcohol odour.
+      industrial_applications:
+        - Carbon source for denitrification where plants must meet low total nitrogen limits
+        - Used in denitrification filters and post-anoxic zones
+      consumer_applications:
+        - Consumers do not handle it in water treatment
+        - Found in windshield washer fluid and some fuels
+      environmental_considerations: Readily biodegradable, which is why bacteria can use it; overdosing raises the organic
+        load of the effluent. Some plants use non-flammable alternatives such as glycerin-based products or acetic acid.
+      occupational_safety: 'Flammable and toxic if swallowed, inhaled or absorbed through skin. Storage follows flammable-liquid
+        practice: grounded tanks, vapour control, ignition-source control, spill containment and fire protection designed
+        to the applicable fire code.'
+      hazard_communication: Highly flammable liquid and vapour; toxic if swallowed, in contact with skin or if inhaled.
+        Consult the supplier's Safety Data Sheet (SDS) and container label before handling.
+      regulatory_context: No drinking water MCL. Use is driven by total nitrogen limits in NPDES permits; storage is governed
+        by fire codes and OSHA flammable-liquid requirements.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/887
+        - https://www.epa.gov/nutrientpollution
+      industries:
+        - '2213'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-npdes
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:wastewater-process-chemicals
+      - REGULATED_BY regulation:npdes-program
+      - chemical:nitrate
+      - chemical:ammonia
+      - PROTECTED_BY safety:chemical-handling-and-storage
+      - facility:wastewater-treatment-plant
+      - facility:water-resource-recovery-facility
+      - guidance:supply-chain-resilience
+      - USED_IN segment:wastewater
+    last_verified: 2026-12-20
+  - slug: lead
+    name: Lead
+    category: Metals and inorganics
+    summary: Lead is a toxic metal that gets into drinking water mainly from lead service lines, solder and brass in plumbing,
+      not from the source water. There is no known safe level of exposure, especially for children.
+    iupac_name: lead
+    synonyms:
+      - Pb
+    cas: 7439-92-1
+    pubchem_cid: 5352425
+    families:
+      - metals-and-inorganics
+    details:
+      classification: Regulated contaminant - inorganic (metal; treatment technique rule)
+      physical_description: Soft, heavy, bluish-grey metal; in water it is present as dissolved lead or as tiny particles
+        released from pipe scale.
+      industrial_applications:
+        - Corrosion of lead service lines connecting older homes to the water main
+        - Lead solder and leaded brass fittings and fixtures in premise plumbing
+        - Release increases when water chemistry changes and protective pipe scale is disturbed
+        - Physical disturbance of lead lines during construction or partial replacement
+      consumer_applications:
+        - Households can ask their utility whether their service line is lead; utilities now maintain service line inventories
+        - Running the tap after water has sat, using cold water for drinking and cooking, and using a filter certified for
+          lead reduction lower exposure
+        - Boiling water does not remove lead
+        - Infants, young children and pregnant people are most at risk
+      environmental_considerations: Lead does not break down. Historic uses in paint, petrol and plumbing left a long legacy;
+        in the water sector the remaining stock of lead service lines is the main source.
+      occupational_safety: Utility crews replacing lead service lines follow lead-safe work practices and hygiene measures.
+        Lead is not a treatment chemical.
+      hazard_communication: Toxic metal affecting the nervous system, kidneys and blood; particularly harmful to children's
+        development. Exposure concern at utilities is through drinking water rather than product handling.
+      regulatory_context: Regulated by a treatment technique under the Lead and Copper Rule (40 CFR Part 141 Subpart I)
+        rather than an MCL. MCLG is zero. EPA's NPDWR table (verified 2026-12-20) shows a lead action level of 0.015 mg/L,
+        exceeded when more than 10% of tap samples are above it, and states that from the Lead and Copper Rule Improvements
+        (LCRI) compliance date of 1 November 2027 systems must comply with a revised action level of 0.010 mg/L. The rule
+        has been revised repeatedly (2021 revisions, 2024 LCRI) and deadlines have been subject to change; check regulation:lead-and-copper-rule
+        for the current status.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/5352425
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/lead-and-copper-rule
+        - https://www.epa.gov/ground-water-and-drinking-water/basic-information-about-lead-drinking-water
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - epa-lead
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:metals-and-inorganics
+      - REGULATED_BY regulation:lead-and-copper-rule
+      - REGULATED_BY regulation:npdwr
+      - MITIGATED_BY safety:corrosion-control
+      - chemical:orthophosphate
+      - chemical:copper
+      - chemical:chloramine
+      - DOCUMENTED_IN incident:flint-water-crisis
+      - DOCUMENTED_IN incident:dc-lead-crisis-2001-2004
+      - material:pipe-and-fittings
+      - facility:transmission-and-distribution-network
+      - regulation:iija-water-provisions
+      - safety:sampling-and-laboratory-quality
+      - course:lead-and-pfas
+      - segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: copper
+    name: Copper
+    category: Metals and inorganics
+    summary: Copper enters drinking water mostly from the corrosion of household copper pipes. It is an essential nutrient
+      in small amounts but causes stomach upset at high levels and stains fixtures blue-green.
+    iupac_name: copper
+    synonyms:
+      - Cu
+    cas: 7440-50-8
+    pubchem_cid: 23978
+    families:
+      - metals-and-inorganics
+    details:
+      classification: Regulated contaminant - inorganic (metal; treatment technique rule)
+      physical_description: Reddish-brown metal; dissolved copper is colourless at tap levels but leaves blue-green stains.
+      industrial_applications:
+        - Corrosion of copper plumbing, especially in new pipes and with corrosive (low pH or low alkalinity) water
+        - Copper sulfate applied to reservoirs to control algae
+        - Industrial discharges and stormwater runoff reaching wastewater and surface water
+      consumer_applications:
+        - Blue-green stains on sinks or a metallic taste suggest copper corrosion
+        - Flushing taps after water has sat reduces copper as well as lead
+      environmental_considerations: Toxic to fish, invertebrates and algae at low concentrations, so copper is a common
+        limit in wastewater and stormwater permits and a concern in biosolids.
+      occupational_safety: Not a handling hazard for utility staff as plumbing metal; copper-based algaecides are pesticides
+        applied by licensed applicators following the product label.
+      hazard_communication: Low hazard as a metal; copper salts are harmful if swallowed and very toxic to aquatic life.
+      regulatory_context: 'Regulated with lead by a treatment technique under the Lead and Copper Rule: action level 1.3
+        mg/L and MCLG 1.3 mg/L (EPA NPDWR table, verified 2026-12-20). The secondary (aesthetic) standard is 1.0 mg/L. Biosolids
+        copper limits are set in 40 CFR Part 503.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/23978
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/lead-and-copper-rule
+        - https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - epa-lead
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:metals-and-inorganics
+      - REGULATED_BY regulation:lead-and-copper-rule
+      - REGULATED_BY regulation:biosolids-part-503
+      - MITIGATED_BY safety:corrosion-control
+      - chemical:lead
+      - chemical:orthophosphate
+      - chemical:sodium-carbonate
+      - material:pipe-and-fittings
+      - regulation:pretreatment-program
+      - segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: arsenic
+    name: Arsenic
+    category: Metals and inorganics
+    summary: Arsenic is a naturally occurring element that dissolves from rocks into groundwater in many regions. Long-term
+      exposure through drinking water raises the risk of cancer and other diseases.
+    iupac_name: arsenic
+    synonyms:
+      - As
+      - Arsenate
+      - Arsenite
+    cas: 7440-38-2
+    pubchem_cid: 5359596
+    families:
+      - metals-and-inorganics
+    details:
+      classification: Regulated contaminant - inorganic (metalloid)
+      physical_description: Grey metalloid; in water it is dissolved, colourless, tasteless and odourless, so it can only
+        be found by testing.
+      industrial_applications:
+        - Erosion of natural deposits into groundwater, the dominant source for public systems and private wells
+        - Runoff from orchards and from glass and electronics production wastes (EPA-listed sources)
+        - Historic pesticide and wood-preservative use
+      consumer_applications:
+        - Private wells are not covered by federal standards; owners in arsenic-prone areas are advised to test
+        - Boiling does not remove arsenic; treatment such as adsorptive media or reverse osmosis is needed
+      environmental_considerations: Naturally widespread in certain aquifers. Treatment residuals (spent media, sludge)
+        concentrate arsenic and need proper disposal.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: Toxic and carcinogenic in its inorganic forms; the concern in the water sector is long-term
+        exposure through drinking water.
+      regulatory_context: MCL 0.010 mg/L, MCLG zero (EPA NPDWR table, verified 2026-12-20; the table notes the 0.010 mg/L
+        standard applied as of 23 January 2006).
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/5359596
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/drinking-water-arsenic-rule-history
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:metals-and-inorganics
+      - REGULATED_BY regulation:npdwr
+      - chemical:ferric-chloride
+      - chemical:ferric-sulfate
+      - material:groundwater
+      - facility:groundwater-well-field
+      - guidance:small-system-resilience
+      - segment:decentralized-systems
+      - segment:drinking-water
+      - course:water-quality-and-public-health
+    last_verified: 2026-12-20
+  - slug: nitrate
+    name: Nitrate
+    category: Nutrients
+    summary: Nitrate is a form of nitrogen that reaches water from fertilizer, manure and septic systems. High levels in
+      drinking water are an acute risk for bottle-fed infants.
+    iupac_name: nitrate
+    synonyms:
+      - NO3-
+      - Nitrate nitrogen
+    cas: 14797-55-8
+    pubchem_cid: 943
+    families:
+      - nutrients
+      - metals-and-inorganics
+    details:
+      classification: Regulated contaminant - inorganic (anion); also a nutrient pollutant in surface water
+      physical_description: Colourless, tasteless and odourless when dissolved; very soluble and moves easily with groundwater.
+      industrial_applications:
+        - Runoff and leaching from fertilizer use
+        - Leaking septic tanks and sewage
+        - Erosion of natural deposits
+        - Formed in wastewater treatment when ammonia is oxidised (nitrification)
+      consumer_applications:
+        - Infants under six months are most at risk ("blue baby syndrome"); affected households are told not to use the
+          water for infant formula
+        - Boiling concentrates nitrate rather than removing it
+        - Private well owners in agricultural areas are advised to test regularly
+      environmental_considerations: A leading cause of nutrient pollution, feeding algal blooms and low-oxygen zones in
+        rivers, lakes and coastal waters. Source water protection and farm nutrient management are the long-term controls;
+        treatment (ion exchange, reverse osmosis, blending) is costly.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: Health concern is through drinking water, mainly for infants; nitrate salts as products are
+        oxidizers with their own SDS.
+      regulatory_context: MCL 10 mg/L and MCLG 10 mg/L, measured as nitrogen (EPA NPDWR table, verified 2026-12-20). An
+        exceedance is an acute (Tier 1) public notification situation. In wastewater, total nitrogen is limited through
+        NPDES permits where needed.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/943
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/nutrientpollution
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:nutrients
+      - CLASSIFIED_AS family:metals-and-inorganics
+      - REGULATED_BY regulation:npdwr
+      - REGULATED_BY regulation:npdes-program
+      - chemical:nitrite
+      - chemical:ammonia
+      - chemical:phosphorus
+      - chemical:methanol
+      - MITIGATED_BY safety:source-water-protection
+      - material:groundwater
+      - guidance:boil-water-and-public-notification
+      - segment:water-resources
+      - segment:decentralized-systems
+      - course:source-water-and-watersheds
+    last_verified: 2026-12-20
+  - slug: nitrite
+    name: Nitrite
+    category: Nutrients
+    summary: Nitrite is an intermediate form of nitrogen between ammonia and nitrate. It has the same infant health concern
+      as nitrate at lower levels and can form in distribution systems that use chloramine.
+    iupac_name: nitrite
+    synonyms:
+      - NO2-
+      - Nitrite nitrogen
+    cas: 14797-65-0
+    pubchem_cid: 946
+    families:
+      - nutrients
+      - metals-and-inorganics
+    details:
+      classification: Regulated contaminant - inorganic (anion)
+      physical_description: Colourless and odourless when dissolved; usually short-lived because bacteria convert it to
+        nitrate.
+      industrial_applications:
+        - Runoff from fertilizer use, leaking septic tanks and sewage, and natural deposits (EPA-listed sources)
+        - Nitrification in chloraminated distribution systems and storage tanks
+        - Incomplete nitrification in wastewater treatment
+      consumer_applications:
+        - Same infant-formula precaution as nitrate when limits are exceeded
+        - Boiling does not remove it
+      environmental_considerations: Toxic to fish; a build-up in a wastewater plant signals a stressed nitrification process.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: Health concern is through drinking water, mainly for infants.
+      regulatory_context: MCL 1 mg/L and MCLG 1 mg/L, measured as nitrogen (EPA NPDWR table, verified 2026-12-20).
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/946
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:nutrients
+      - CLASSIFIED_AS family:metals-and-inorganics
+      - REGULATED_BY regulation:npdwr
+      - chemical:nitrate
+      - chemical:ammonia
+      - chemical:chloramine
+      - safety:distribution-system-integrity
+      - facility:treated-water-storage
+      - segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: fluoride
+    name: Fluoride
+    category: Metals and inorganics
+    summary: Fluoride occurs naturally in water and is also added by many utilities at a low level to help prevent tooth
+      decay. Too much, usually from natural sources, can harm teeth and bones.
+    iupac_name: fluoride
+    synonyms:
+      - F-
+      - Fluoride ion
+    cas: 16984-48-8
+    pubchem_cid: 28179
+    families:
+      - fluoridation-chemicals
+      - metals-and-inorganics
+    details:
+      classification: Regulated contaminant - inorganic (anion); also an intentional additive where communities fluoridate
+      physical_description: Colourless, tasteless and odourless when dissolved.
+      industrial_applications:
+        - Erosion of natural deposits, which gives some groundwater high fluoride
+        - Water additive that promotes strong teeth (community water fluoridation)
+        - Discharge from fertilizer and aluminum factories (EPA-listed source)
+      consumer_applications:
+        - Whether a community fluoridates is listed in the utility's annual Consumer Confidence Report
+        - At levels above the secondary standard children's teeth can become discoloured (dental fluorosis)
+        - Common home filters such as carbon pitchers do not remove fluoride; reverse osmosis does
+      environmental_considerations: Natural fluoride varies widely by geology. Fluoride added to water passes through to
+        wastewater at low concentration.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: At tap-water levels the concern is long-term over-exposure; the additive chemicals have their
+        own hazards (see fluoridation chemicals).
+      regulatory_context: MCL 4.0 mg/L and MCLG 4.0 mg/L; secondary standard 2.0 mg/L with a required public notice if exceeded
+        (EPA tables, verified 2026-12-20). The U.S. Public Health Service recommendation for fluoridating systems (2015)
+        is 0.7 mg/L. Fluoridation is decided by states and communities, and from 2025 some states moved to prohibit or restrict
+        it; federal review of the science and the standard has also been under way, so current status should be checked
+        with EPA, CDC and the state.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/28179
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals
+        - https://www.cdc.gov/fluoridation/
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - cdc-fluoridation
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:fluoridation-chemicals
+      - CLASSIFIED_AS family:metals-and-inorganics
+      - REGULATED_BY regulation:npdwr
+      - chemical:fluorosilicic-acid
+      - chemical:sodium-fluoride
+      - regulation:consumer-confidence-report-rule
+      - material:groundwater
+      - org:cdc
+      - segment:drinking-water
+      - course:water-quality-and-public-health
+    last_verified: 2026-12-20
+  - slug: chromium
+    name: Chromium
+    category: Metals and inorganics
+    summary: 'Chromium is a metal found naturally in rocks and released by some industries. In water it occurs in two main
+      forms: chromium-3, a nutrient, and chromium-6 (hexavalent chromium), which is the form of health concern.'
+    iupac_name: chromium
+    synonyms:
+      - Cr
+      - Total chromium
+      - Hexavalent chromium (chromium-6)
+      - Trivalent chromium (chromium-3)
+    cas: 7440-47-3
+    pubchem_cid: 23976
+    families:
+      - metals-and-inorganics
+    details:
+      classification: Regulated contaminant - inorganic (metal; regulated as total chromium)
+      physical_description: Hard, silvery metal; dissolved chromium-6 can give water a yellow tint only at very high levels
+        and is otherwise undetectable without testing.
+      industrial_applications:
+        - Erosion of natural deposits
+        - Discharge from steel and pulp mills (EPA-listed sources)
+        - Leakage, poor storage or inadequate disposal of industrial wastes from uses such as metal plating
+      consumer_applications:
+        - Utilities report total chromium in Consumer Confidence Reports
+        - Some states have set or considered their own limits specifically for hexavalent chromium
+      environmental_considerations: Chromium-6 is mobile in groundwater and can also occur naturally; chromium-3 tends to
+        bind to soil. The forms can convert into each other depending on water chemistry and disinfection.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: Hexavalent chromium compounds are toxic and carcinogenic by inhalation; the drinking water question
+        is long-term ingestion.
+      regulatory_context: MCL 0.1 mg/L and MCLG 0.1 mg/L for total chromium, which includes chromium-6 (EPA NPDWR table,
+        verified 2026-12-20); the standard dates from 1991 and EPA has been reviewing chromium-6 health effects. There is
+        no separate federal MCL for hexavalent chromium.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/23976
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/sdwa/chromium-drinking-water
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:metals-and-inorganics
+      - REGULATED_BY regulation:npdwr
+      - regulation:ucmr
+      - regulation:pretreatment-program
+      - regulation:state-primacy
+      - material:groundwater
+      - segment:drinking-water
+      - course:water-quality-and-public-health
+    last_verified: 2026-12-20
+  - slug: mercury
+    name: Mercury
+    category: Metals and inorganics
+    summary: Mercury is a toxic metal that reaches water from natural deposits, industrial discharges and fallout from air
+      pollution. In lakes and rivers it builds up in fish.
+    iupac_name: mercury
+    synonyms:
+      - Hg
+      - Quicksilver
+    cas: 7439-97-6
+    pubchem_cid: 23931
+    families:
+      - metals-and-inorganics
+    details:
+      classification: Regulated contaminant - inorganic (metal; the drinking water standard is for inorganic mercury)
+      physical_description: Silvery liquid metal at room temperature; in water it is present at trace levels in dissolved
+        or particle-bound forms.
+      industrial_applications:
+        - Erosion of natural deposits
+        - Discharge from refineries and factories; runoff from landfills and croplands (EPA-listed sources)
+        - Dental-office amalgam and other trace sources reaching sewers
+        - Atmospheric deposition to lakes and watersheds
+      consumer_applications:
+        - For most people fish consumption, not tap water, is the main exposure route; states issue fish advisories
+        - Broken mercury thermometers and old devices should not be poured down drains
+      environmental_considerations: Bacteria in sediments convert mercury to methylmercury, which accumulates up the food
+        chain. Wastewater plants receive mercury from many small sources, and it concentrates in biosolids.
+      occupational_safety: Older utility instruments and switches can contain mercury; these are managed and disposed of
+        as hazardous items. Otherwise not handled as a product.
+      hazard_communication: Toxic; elemental mercury vapour is hazardous by inhalation, and mercury compounds are very toxic
+        to aquatic life with long-lasting effects.
+      regulatory_context: MCL 0.002 mg/L and MCLG 0.002 mg/L for inorganic mercury (EPA NPDWR table, verified 2026-12-20).
+        Biosolids limits are in 40 CFR Part 503, and discharges are controlled through NPDES permits and pretreatment programs.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/23931
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/mercury
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:metals-and-inorganics
+      - REGULATED_BY regulation:npdwr
+      - REGULATED_BY regulation:biosolids-part-503
+      - regulation:pretreatment-program
+      - regulation:npdes-program
+      - segment:wastewater
+      - segment:water-resources
+      - facility:biosolids-processing-facility
+    last_verified: 2026-12-20
+  - slug: manganese
+    name: Manganese
+    category: Metals and inorganics
+    summary: Manganese is a natural metal common in groundwater and in the bottom water of reservoirs. It turns water brown
+      or black and stains laundry, and at higher levels is a health concern for infants.
+    iupac_name: manganese
+    synonyms:
+      - Mn
+    cas: 7439-96-5
+    pubchem_cid: 23930
+    families:
+      - metals-and-inorganics
+    details:
+      classification: Secondary (aesthetic) contaminant - inorganic (metal); also covered by an EPA health advisory
+      physical_description: Grey-white metal; dissolved manganese is invisible until it is oxidised, when it forms dark
+        brown or black particles.
+      industrial_applications:
+        - Natural dissolution from rocks and sediments, especially in low-oxygen groundwater and deep reservoir water
+        - Seasonal release when reservoirs turn over
+        - Build-up and later release of deposits inside distribution pipes
+        - Residual from permanganate treatment if overdosed
+      consumer_applications:
+        - Black or brown water and stains on fixtures and laundry are typical signs
+        - Discoloured-water events often follow flow changes such as main breaks or hydrant use that stir up pipe deposits
+      environmental_considerations: An essential nutrient in small amounts and widespread in soils. It is managed in treatment
+        by oxidation and filtration and in distribution by flushing programs.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: Low hazard at tap-water levels for most people; the advisory concern is for infants, and manganese
+        dusts are an occupational inhalation hazard in other industries.
+      regulatory_context: No primary MCL. Secondary standard 0.05 mg/L (EPA secondary standards table, verified 2026-12-20).
+        EPA has also published a non-enforceable health advisory for manganese, and it has been monitored under the Unregulated
+        Contaminant Monitoring Rule; some states apply their own health-based values.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/23930
+        - https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals
+        - https://www.epa.gov/sdwa/drinking-water-health-advisories-has
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-dwreginfo
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:metals-and-inorganics
+      - regulation:ucmr
+      - regulation:state-primacy
+      - chemical:potassium-permanganate
+      - chemical:chlorine-dioxide
+      - chemical:iron
+      - safety:distribution-system-integrity
+      - material:groundwater
+      - facility:raw-water-reservoir-and-dam
+      - segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: iron
+    name: Iron
+    category: Metals and inorganics
+    summary: Iron is a common natural metal in groundwater and is also released by corroding cast-iron water mains. It causes
+      rusty water, stains and a metallic taste but is not a health hazard at typical levels.
+    iupac_name: iron
+    synonyms:
+      - Fe
+    cas: 7439-89-6
+    pubchem_cid: 23925
+    families:
+      - metals-and-inorganics
+    details:
+      classification: Secondary (aesthetic) contaminant - inorganic (metal)
+      physical_description: Silvery-grey metal; dissolved iron is clear until it meets air or chlorine, then forms orange-brown
+        rust particles.
+      industrial_applications:
+        - Natural dissolution from rocks and soils into groundwater
+        - Corrosion of unlined cast-iron and steel pipes in the distribution system
+        - Residual from iron-based coagulants if treatment is poorly controlled
+      consumer_applications:
+        - Red, orange or brown water and stains on laundry and fixtures
+        - Rusty water after main breaks or hydrant flushing usually clears after running the cold tap
+      environmental_considerations: Abundant and of low toxicity. Iron deposits in pipes consume disinfectant residual and
+        can shelter bacteria, so iron control supports microbial safety.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: Low hazard as a metal in water.
+      regulatory_context: No primary MCL. Secondary standard 0.3 mg/L (EPA secondary standards table, verified 2026-12-20).
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/23925
+        - https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-dwreginfo
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:metals-and-inorganics
+      - chemical:manganese
+      - chemical:ferric-chloride
+      - chemical:ferric-sulfate
+      - chemical:potassium-permanganate
+      - chemical:orthophosphate
+      - safety:distribution-system-integrity
+      - safety:corrosion-control
+      - material:pipe-and-fittings
+      - incident:flint-water-crisis
+      - segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: uranium
+    name: Uranium
+    category: Radionuclides
+    summary: Uranium is a naturally occurring radioactive metal found in some rocks and groundwater. In drinking water its
+      chemical toxicity to the kidneys matters as well as its radioactivity.
+    iupac_name: uranium
+    synonyms:
+      - U
+      - Natural uranium
+    cas: 7440-61-1
+    pubchem_cid: 23989
+    families:
+      - radionuclides
+      - metals-and-inorganics
+    details:
+      classification: Regulated contaminant - radionuclide (the PubChem record is for the element)
+      physical_description: Dense, silvery metal; dissolved natural uranium in water has no colour, taste or smell.
+      industrial_applications:
+        - Erosion of natural deposits into groundwater
+        - Mining and milling legacy sites in some regions
+      consumer_applications:
+        - Mostly an issue for specific groundwater regions and for private wells, which owners are advised to test
+        - Boiling does not remove it
+      environmental_considerations: Occurs naturally with radium and radon in certain geologies. Treatment residuals that
+        concentrate uranium need appropriate disposal.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: Weakly radioactive heavy metal; the water concern is long-term ingestion.
+      regulatory_context: MCL 30 micrograms per litre, MCLG zero (EPA NPDWR table, verified 2026-12-20; the table notes
+        the standard applied as of 8 December 2003) under the Radionuclides Rule.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/23989
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/radionuclides-rule
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:radionuclides
+      - CLASSIFIED_AS family:metals-and-inorganics
+      - REGULATED_BY regulation:npdwr
+      - chemical:radium
+      - material:groundwater
+      - facility:groundwater-well-field
+      - segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: radium
+    name: Radium
+    category: Radionuclides
+    summary: Radium is a naturally occurring radioactive element that dissolves into groundwater from certain rock formations.
+      Long-term exposure through drinking water increases cancer risk.
+    iupac_name: radium
+    synonyms:
+      - Ra
+      - Radium-226
+      - Radium-228
+    cas: 7440-14-4
+    pubchem_cid: 6328144
+    families:
+      - radionuclides
+    details:
+      classification: Regulated contaminant - radionuclide (regulated as combined radium-226 and radium-228; the PubChem
+        record is for the element)
+      physical_description: Silvery-white radioactive metal; undetectable in water without laboratory analysis.
+      industrial_applications:
+        - Erosion of natural deposits into deep groundwater aquifers
+      consumer_applications:
+        - Affects particular aquifers; utilities using them treat or blend water to comply
+        - Private well owners in affected regions are advised to test
+      environmental_considerations: Removal by ion exchange, lime softening or reverse osmosis moves radium into residuals
+        and brines that require careful disposal.
+      occupational_safety: Operators may need radiation-aware procedures when handling media or scale that has accumulated
+        radium; otherwise not handled as a product.
+      hazard_communication: Radioactive; the water concern is long-term ingestion.
+      regulatory_context: MCL 5 picocuries per litre for radium-226 and radium-228 combined; MCLG zero (EPA NPDWR table,
+        verified 2026-12-20) under the Radionuclides Rule.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/6328144
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/radionuclides-rule
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:radionuclides
+      - REGULATED_BY regulation:npdwr
+      - chemical:uranium
+      - material:groundwater
+      - facility:groundwater-well-field
+      - segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: perchlorate
+    name: Perchlorate
+    category: Emerging contaminants
+    summary: Perchlorate is a salt ion used in rocket propellant, fireworks and flares that also occurs naturally in dry
+      regions. It can interfere with the thyroid's uptake of iodine.
+    iupac_name: perchlorate
+    synonyms:
+      - ClO4-
+    cas: 14797-73-0
+    pubchem_cid: 123351
+    families:
+      - emerging-contaminants
+      - metals-and-inorganics
+    details:
+      classification: Contaminant with a proposed drinking water regulation - inorganic (anion)
+      physical_description: Colourless and odourless when dissolved; very soluble, mobile and persistent in groundwater.
+      industrial_applications:
+        - Solid rocket propellant, munitions, fireworks, airbag initiators, matches and signal flares
+        - Natural occurrence, particularly in arid regions such as the south-western United States
+        - Impurity in hypochlorite solutions used for water treatment and in some nitrate fertilizers
+      consumer_applications:
+        - Several states set their own enforceable limits or guidance values ahead of any federal standard
+        - Utilities limit formation in stored hypochlorite by controlling storage time and temperature
+      environmental_considerations: Persistent and mobile; plumes are associated with defence, aerospace and fireworks manufacturing
+        sites. Treatment uses ion exchange, biological treatment or reverse osmosis.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: Perchlorate salts as products are strong oxidizers; the water concern is long-term, low-level
+        ingestion.
+      regulatory_context: No federal MCL in force as of the verification date. Following a May 2023 court decision, EPA
+        signed a proposed NPDWR on 2 January 2026 with a proposed MCLG of 0.02 mg/L and co-proposed MCLs of 20, 40 or 80
+        micrograms per litre, and states it must sign a final rule by 21 May 2027 (EPA perchlorate page, verified 2026-12-20).
+        These are proposals, not enforceable limits; check EPA for the final outcome. Some states have their own standards.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/123351
+        - https://www.epa.gov/sdwa/perchlorate-drinking-water
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-dwreginfo
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:emerging-contaminants
+      - CLASSIFIED_AS family:metals-and-inorganics
+      - REGULATED_BY regulation:npdwr
+      - regulation:safe-drinking-water-act
+      - regulation:state-primacy
+      - regulation:ucmr
+      - chemical:sodium-hypochlorite
+      - material:groundwater
+      - segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: trihalomethanes
+    name: Total trihalomethanes (TTHM)
+    category: Disinfection byproducts
+    summary: Trihalomethanes are a group of four chemicals that form when chlorine reacts with natural organic matter in
+      water. They are the most commonly monitored disinfection byproducts.
+    iupac_name: null
+    synonyms:
+      - TTHM
+      - THMs
+    cas: null
+    pubchem_cid: null
+    families:
+      - disinfection-byproducts
+    details:
+      classification: Regulated contaminant group - disinfection byproducts (chloroform, bromodichloromethane, dibromochloromethane
+        and bromoform). A group, so no single CAS number or PubChem record is given; see chloroform for a member compound
+      physical_description: Volatile, colourless compounds present at trace levels; not noticeable in tap water.
+      industrial_applications:
+        - Formed in the treatment plant and distribution system when free chlorine reacts with natural organic matter
+        - Levels rise with water age, temperature, chlorine dose and organic content; bromide in source water shifts the
+          mix toward brominated forms
+      consumer_applications:
+        - Results are reported in the annual Consumer Confidence Report as a running annual average
+        - Because they are volatile, exposure also occurs by breathing them in during showering
+        - The health risk from inadequate disinfection is far greater and more immediate than the risk from byproducts,
+          so disinfection is never abandoned to control them
+      environmental_considerations: Volatile and lost to air; utilities control them by removing organic precursors (enhanced
+        coagulation, carbon), optimising chlorine use, reducing water age or switching to chloramine for the distribution
+        system.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: Trace byproducts in water; long-term exposure above the standard is associated with liver, kidney
+        or nervous system effects and increased cancer risk (EPA).
+      regulatory_context: MCL 0.080 mg/L for total trihalomethanes (EPA NPDWR table, verified 2026-12-20), assessed as a
+        locational running annual average under the Stage 2 Disinfectants and Disinfection Byproducts Rule.
+      safety_links:
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/stage-1-and-stage-2-disinfectants-and-disinfection-byproducts-rules
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - epa-npdwr
+      - epa-dwreginfo
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:disinfection-byproducts
+      - REGULATED_BY regulation:disinfection-byproducts-rules
+      - chemical:chloroform
+      - chemical:haloacetic-acids
+      - chemical:chlorine
+      - chemical:chloramine
+      - chemical:activated-carbon
+      - safety:disinfection-and-ct
+      - facility:treated-water-storage
+      - regulation:consumer-confidence-report-rule
+      - segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: chloroform
+    name: Chloroform
+    category: Disinfection byproducts
+    summary: Chloroform is usually the most abundant of the trihalomethanes formed when chlorine reacts with natural organic
+      matter in water.
+    iupac_name: chloroform
+    synonyms:
+      - Trichloromethane
+      - CHCl3
+    cas: 67-66-3
+    pubchem_cid: 6212
+    families:
+      - disinfection-byproducts
+      - volatile-organic-compounds
+    details:
+      classification: Regulated contaminant - disinfection byproduct (member of the total trihalomethanes group)
+      physical_description: Clear, colourless, volatile liquid with a sweet odour as a pure substance; in tap water it is
+        present only at trace levels.
+      industrial_applications:
+        - Formed during chlorination of water containing natural organic matter
+        - Industrial solvent and chemical intermediate that can reach groundwater from spills and waste sites
+      consumer_applications:
+        - Counted within the total trihalomethanes figure in Consumer Confidence Reports
+        - Volatile, so some exposure is by inhalation during showering
+      environmental_considerations: Evaporates readily from water and breaks down slowly in air; can persist in groundwater.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: 'As a pure chemical: harmful if swallowed, irritating, suspected carcinogen. In drinking water
+        the concern is long-term trace exposure.'
+      regulatory_context: Regulated as part of total trihalomethanes, MCL 0.080 mg/L for the group (EPA NPDWR table, verified
+        2026-12-20).
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/6212
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/stage-1-and-stage-2-disinfectants-and-disinfection-byproducts-rules
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:disinfection-byproducts
+      - CLASSIFIED_AS family:volatile-organic-compounds
+      - REGULATED_BY regulation:disinfection-byproducts-rules
+      - chemical:trihalomethanes
+      - chemical:chlorine
+      - chemical:haloacetic-acids
+      - chemical:activated-carbon
+      - segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: haloacetic-acids
+    name: Haloacetic acids (HAA5)
+    category: Disinfection byproducts
+    summary: Haloacetic acids are a group of disinfection byproducts formed when chlorine reacts with natural organic matter.
+      Five of them are regulated together as HAA5.
+    iupac_name: null
+    synonyms:
+      - HAA5
+      - HAAs
+    cas: null
+    pubchem_cid: null
+    families:
+      - disinfection-byproducts
+    details:
+      classification: Regulated contaminant group - disinfection byproducts (monochloro-, dichloro-, trichloro-, monobromo-
+        and dibromoacetic acid). A group, so no single CAS number or PubChem record is given
+      physical_description: Non-volatile, colourless acids present at trace levels in chlorinated water.
+      industrial_applications:
+        - Formed in the treatment plant and distribution system when chlorine reacts with natural organic matter
+        - Formation is favoured at lower pH; levels can fall again in old water where bacteria degrade them
+      consumer_applications:
+        - Reported in the Consumer Confidence Report as a running annual average
+        - Unlike trihalomethanes they are not volatile, so exposure is mainly by drinking
+      environmental_considerations: 'Biodegradable in the environment. Controlled by the same measures as trihalomethanes:
+        precursor removal, optimised disinfection and water-age management.'
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: Trace byproducts in water; long-term exposure above the standard is associated with increased
+        cancer risk (EPA).
+      regulatory_context: MCL 0.060 mg/L for the sum of five haloacetic acids (EPA NPDWR table, verified 2026-12-20), assessed
+        as a locational running annual average under the Stage 2 rule. Additional haloacetic acids have been monitored under
+        the Unregulated Contaminant Monitoring Rule.
+      safety_links:
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/stage-1-and-stage-2-disinfectants-and-disinfection-byproducts-rules
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - epa-npdwr
+      - epa-dwreginfo
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:disinfection-byproducts
+      - REGULATED_BY regulation:disinfection-byproducts-rules
+      - regulation:ucmr
+      - chemical:trihalomethanes
+      - chemical:chloroform
+      - chemical:chlorine
+      - chemical:aluminum-sulfate
+      - safety:disinfection-and-ct
+      - segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: bromate
+    name: Bromate
+    category: Disinfection byproducts
+    summary: Bromate forms when ozone is used to treat water that naturally contains bromide. It can also be an impurity
+      in hypochlorite solutions.
+    iupac_name: bromate
+    synonyms:
+      - BrO3-
+    cas: 15541-45-4
+    pubchem_cid: 84979
+    families:
+      - disinfection-byproducts
+    details:
+      classification: Regulated contaminant - disinfection byproduct (anion)
+      physical_description: Colourless and odourless when dissolved.
+      industrial_applications:
+        - Reaction of ozone with bromide in source water
+        - Impurity formed during manufacture of hypochlorite from bromide-containing salt
+      consumer_applications:
+        - Relevant mainly to customers of systems that use ozone; results appear in the Consumer Confidence Report
+      environmental_considerations: Bromide comes from natural geology, seawater intrusion and some industrial and energy-sector
+        discharges upstream; plants limit bromate by controlling pH and ozone dose.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: Bromate salts as products are oxidizers; in water the concern is long-term exposure and increased
+        cancer risk (EPA).
+      regulatory_context: MCL 0.010 mg/L, MCLG zero (EPA NPDWR table, verified 2026-12-20). Systems using ozone monitor
+        monthly under the Disinfectants and Disinfection Byproducts Rules.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/84979
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/stage-1-and-stage-2-disinfectants-and-disinfection-byproducts-rules
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:disinfection-byproducts
+      - REGULATED_BY regulation:disinfection-byproducts-rules
+      - chemical:ozone
+      - chemical:sodium-hypochlorite
+      - chemical:chlorite
+      - technology:advanced-oxidation-and-membranes
+      - segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: chlorite
+    name: Chlorite
+    category: Disinfection byproducts
+    summary: Chlorite is the main byproduct left when chlorine dioxide is used as a disinfectant.
+    iupac_name: chlorite
+    synonyms:
+      - ClO2-
+    cas: 14998-27-7
+    pubchem_cid: 197148
+    families:
+      - disinfection-byproducts
+    details:
+      classification: Regulated contaminant - disinfection byproduct (anion)
+      physical_description: Colourless and odourless when dissolved.
+      industrial_applications:
+        - Breakdown of chlorine dioxide during water treatment
+        - Sodium chlorite is the feed chemical used to generate chlorine dioxide
+      consumer_applications:
+        - Relevant only to customers of systems that use chlorine dioxide; results appear in the Consumer Confidence Report
+      environmental_considerations: Further reacts to chloride and chlorate in the environment.
+      occupational_safety: Sodium chlorite feedstock is a strong oxidizer stored away from acids and combustibles; chlorite
+        in finished water is not a handling hazard.
+      hazard_communication: In water the concern is exposure above the standard, with EPA listing anaemia and nervous system
+        effects in infants and young children.
+      regulatory_context: MCL 1.0 mg/L, MCLG 0.8 mg/L (EPA NPDWR table, verified 2026-12-20), with daily and monthly monitoring
+        for systems using chlorine dioxide.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/197148
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/stage-1-and-stage-2-disinfectants-and-disinfection-byproducts-rules
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:disinfection-byproducts
+      - REGULATED_BY regulation:disinfection-byproducts-rules
+      - chemical:chlorine-dioxide
+      - chemical:bromate
+      - segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: pfoa
+    name: PFOA (perfluorooctanoic acid)
+    category: PFAS
+    summary: PFOA is one of the two best-studied PFAS, the long-lasting "forever chemicals". It was used to make non-stick
+      and stain-resistant products and is now found at trace levels in many water sources.
+    iupac_name: 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluorooctanoic acid
+    synonyms:
+      - Perfluorooctanoic acid
+      - C8
+    cas: 335-67-1
+    pubchem_cid: 9554
+    families:
+      - pfas
+      - emerging-contaminants
+    details:
+      classification: Regulated contaminant - PFAS (perfluoroalkyl carboxylic acid)
+      physical_description: White solid as a pure substance; in water it is dissolved at trace (parts-per-trillion) levels
+        with no colour, taste or smell.
+      industrial_applications:
+        - Discharge from manufacturing and industrial chemical facilities
+        - Use of certain consumer products and occupational exposures
+        - Certain firefighting activities, notably fire-fighting foams used at airports and military sites
+        - Passes through wastewater treatment and can concentrate in biosolids and landfill leachate
+      consumer_applications:
+        - Utilities publish PFAS monitoring results; private well owners near known sources are advised to test
+        - Home filters certified for PFAS reduction (some activated carbon and reverse osmosis units) can lower exposure
+        - Boiling does not remove PFAS
+      environmental_considerations: Extremely persistent, mobile in water and accumulates in people and wildlife. U.S. manufacture
+        was phased out, but legacy contamination remains in groundwater, soil and biosolids.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS. Samplers follow special
+        protocols because PFAS in clothing and equipment can contaminate samples.
+      hazard_communication: Health concern is long-term, low-level exposure; EPA lists increased risk of some cancers and
+        effects on the immune, liver, cardiovascular and developmental systems.
+      regulatory_context: 'The April 2024 PFAS NPDWR set an MCL of 4.0 nanograms per litre (0.0000040 mg/L) and an MCLG
+        of zero (EPA NPDWR table, verified 2026-12-20). In May 2026 EPA proposed two rules: one keeping the PFOA and
+        PFOS limits while offering systems an option to request two extra years (to 2031) to comply, and one that would
+        rescind the limits for PFHxS, PFNA, HFPO-DA and the Hazard Index mixture. Verified against EPA pages on 2026-12-20,
+        when both were still shown as proposals; check regulation:pfas-npdwr for the current status before relying on this.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/9554
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas
+        - https://www.epa.gov/pfas
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - epa-pfas
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:pfas
+      - CLASSIFIED_AS family:emerging-contaminants
+      - REGULATED_BY regulation:pfas-npdwr
+      - REGULATED_BY regulation:npdwr
+      - regulation:ucmr
+      - MITIGATED_BY technology:pfas-treatment-technologies
+      - chemical:activated-carbon
+      - material:membranes-and-filter-media
+      - regulation:biosolids-part-503
+      - safety:sampling-and-laboratory-quality
+      - course:lead-and-pfas
+      - segment:drinking-water
+      - chemical:pfos
+      - chemical:pfhxs
+      - chemical:genx-hfpo-da
+    last_verified: 2026-12-20
+  - slug: pfos
+    name: PFOS (perfluorooctanesulfonic acid)
+    category: PFAS
+    summary: PFOS is a long-lasting PFAS that was widely used in fire-fighting foam and stain repellents. With PFOA it is
+      the main focus of U.S. drinking water regulation of PFAS.
+    iupac_name: 1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-heptadecafluorooctane-1-sulfonic acid
+    synonyms:
+      - Perfluorooctanesulfonic acid
+      - Perfluorooctane sulfonate
+    cas: 1763-23-1
+    pubchem_cid: 74483
+    families:
+      - pfas
+      - emerging-contaminants
+    details:
+      classification: Regulated contaminant - PFAS (perfluoroalkyl sulfonic acid)
+      physical_description: White solid as a pure substance; dissolved at trace levels in water with no colour, taste or
+        smell.
+      industrial_applications:
+        - Discharge from manufacturing and industrial chemical facilities
+        - Use of certain consumer products and occupational exposures
+        - Certain firefighting activities, notably fire-fighting foams used at airports and military sites
+        - Passes through wastewater treatment and can concentrate in biosolids and landfill leachate
+      consumer_applications:
+        - Utilities publish PFAS monitoring results; private well owners near known sources are advised to test
+        - Home filters certified for PFAS reduction (some activated carbon and reverse osmosis units) can lower exposure
+        - Boiling does not remove PFAS
+        - States issue fish-consumption advisories where PFOS has accumulated in fish
+      environmental_considerations: Extremely persistent and bioaccumulative, particularly in fish. Groundwater near sites
+        where fire-fighting foam was used is a common source.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS. Samplers follow special
+        protocols because PFAS in clothing and equipment can contaminate samples.
+      hazard_communication: Health concern is long-term, low-level exposure; EPA lists increased risk of some cancers and
+        effects on the immune, liver, cardiovascular and developmental systems.
+      regulatory_context: 'The April 2024 PFAS NPDWR set an MCL of 4.0 nanograms per litre (0.0000040 mg/L) and an MCLG
+        of zero (EPA NPDWR table, verified 2026-12-20). In May 2026 EPA proposed two rules: one keeping the PFOA and
+        PFOS limits while offering systems an option to request two extra years (to 2031) to comply, and one that would
+        rescind the limits for PFHxS, PFNA, HFPO-DA and the Hazard Index mixture. Verified against EPA pages on 2026-12-20,
+        when both were still shown as proposals; check regulation:pfas-npdwr for the current status before relying on this.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/74483
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas
+        - https://www.epa.gov/pfas
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - epa-pfas
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:pfas
+      - CLASSIFIED_AS family:emerging-contaminants
+      - REGULATED_BY regulation:pfas-npdwr
+      - REGULATED_BY regulation:npdwr
+      - regulation:ucmr
+      - MITIGATED_BY technology:pfas-treatment-technologies
+      - chemical:activated-carbon
+      - material:membranes-and-filter-media
+      - regulation:biosolids-part-503
+      - safety:sampling-and-laboratory-quality
+      - course:lead-and-pfas
+      - segment:drinking-water
+      - chemical:pfoa
+      - chemical:pfhxs
+      - chemical:genx-hfpo-da
+    last_verified: 2026-12-20
+  - slug: pfhxs
+    name: PFHxS (perfluorohexanesulfonic acid)
+    category: PFAS
+    summary: PFHxS is a six-carbon PFAS associated with fire-fighting foams and stain-resistant treatments. It stays in
+      the human body for a long time.
+    iupac_name: 1,1,2,2,3,3,4,4,5,5,6,6,6-tridecafluorohexane-1-sulfonic acid
+    synonyms:
+      - Perfluorohexanesulfonic acid
+      - Perfluorohexane sulfonate
+    cas: 355-46-4
+    pubchem_cid: 67734
+    families:
+      - pfas
+      - emerging-contaminants
+    details:
+      classification: PFAS contaminant - regulated under the 2024 rule, with a 2026 proposal to rescind that limit (perfluoroalkyl
+        sulfonic acid)
+      physical_description: Solid as a pure substance; dissolved at trace levels in water.
+      industrial_applications:
+        - Discharge from manufacturing and industrial chemical facilities
+        - Use of certain consumer products and occupational exposures
+        - Certain firefighting activities, notably fire-fighting foams used at airports and military sites
+        - Passes through wastewater treatment and can concentrate in biosolids and landfill leachate
+      consumer_applications:
+        - Utilities publish PFAS monitoring results; private well owners near known sources are advised to test
+        - Home filters certified for PFAS reduction (some activated carbon and reverse osmosis units) can lower exposure
+        - Boiling does not remove PFAS
+      environmental_considerations: Persistent and mobile; frequently found together with PFOS near fire-fighting foam sites.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS. Samplers follow special
+        protocols because PFAS in clothing and equipment can contaminate samples.
+      hazard_communication: Health concern is long-term, low-level exposure; EPA lists immune, thyroid, liver and developmental
+        effects.
+      regulatory_context: 'The April 2024 PFAS NPDWR set an individual MCL and MCLG of 10 nanograms per litre (0.00001 mg/L)
+        and included PFHxS in a Hazard Index for mixtures (EPA NPDWR table, verified 2026-12-20). In May 2026 EPA proposed
+        two rules: one keeping the PFOA and PFOS limits while offering systems an option to request two extra years (to
+        2031) to comply, and one that would rescind the limits for PFHxS, PFNA, HFPO-DA and the Hazard Index mixture. Verified
+        against EPA pages on 2026-12-20, when both were still shown as proposals; check regulation:pfas-npdwr for the current
+        status before relying on this.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/67734
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - epa-pfas
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:pfas
+      - CLASSIFIED_AS family:emerging-contaminants
+      - REGULATED_BY regulation:pfas-npdwr
+      - REGULATED_BY regulation:npdwr
+      - regulation:ucmr
+      - MITIGATED_BY technology:pfas-treatment-technologies
+      - chemical:activated-carbon
+      - material:membranes-and-filter-media
+      - regulation:biosolids-part-503
+      - safety:sampling-and-laboratory-quality
+      - course:lead-and-pfas
+      - segment:drinking-water
+      - chemical:pfos
+      - chemical:pfoa
+      - chemical:genx-hfpo-da
+    last_verified: 2026-12-20
+  - slug: genx-hfpo-da
+    name: GenX chemicals (HFPO-DA)
+    category: PFAS
+    summary: HFPO-DA, commonly called GenX, is a PFAS introduced as a replacement for PFOA in fluoropolymer manufacturing.
+      It has been found in rivers and drinking water downstream of production sites.
+    iupac_name: 2,3,3,3-tetrafluoro-2-(1,1,2,2,3,3,3-heptafluoropropoxy)propanoic acid
+    synonyms:
+      - HFPO-DA
+      - Hexafluoropropylene oxide dimer acid
+      - GenX
+    cas: 13252-13-6
+    pubchem_cid: 114481
+    families:
+      - pfas
+      - emerging-contaminants
+    details:
+      classification: PFAS contaminant - regulated under the 2024 rule, with a 2026 proposal to rescind that limit (perfluoroalkyl
+        ether carboxylic acid)
+      physical_description: Liquid as the pure acid; dissolved at trace levels in water.
+      industrial_applications:
+        - Discharge and air emissions from fluoropolymer manufacturing facilities
+        - Passes through conventional drinking water and wastewater treatment
+      consumer_applications:
+        - Utilities publish PFAS monitoring results; private well owners near known sources are advised to test
+        - Home filters certified for PFAS reduction (some activated carbon and reverse osmosis units) can lower exposure
+        - Boiling does not remove PFAS
+      environmental_considerations: Persistent and very mobile in water; shorter-chain and ether PFAS such as this are harder
+        to remove with activated carbon than PFOA and PFOS, so ion exchange or high-pressure membranes may be needed.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS. Samplers follow special
+        protocols because PFAS in clothing and equipment can contaminate samples.
+      hazard_communication: Health concern is long-term, low-level exposure; EPA lists liver, immune, thyroid and developmental
+        effects.
+      regulatory_context: 'The April 2024 PFAS NPDWR set an individual MCL and MCLG of 10 nanograms per litre (0.00001 mg/L)
+        and included HFPO-DA in a Hazard Index for mixtures (EPA NPDWR table, verified 2026-12-20). EPA has also published
+        a health advisory and a toxicity assessment for GenX chemicals. In May 2026 EPA proposed two rules: one keeping
+        the PFOA and PFOS limits while offering systems an option to request two extra years (to 2031) to comply, and one
+        that would rescind the limits for PFHxS, PFNA, HFPO-DA and the Hazard Index mixture. Verified against EPA pages
+        on 2026-12-20, when both were still shown as proposals; check regulation:pfas-npdwr for the current status before
+        relying on this.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/114481
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas
+        - https://www.epa.gov/chemical-research/human-health-toxicity-assessments-genx-chemicals
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - epa-pfas
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:pfas
+      - CLASSIFIED_AS family:emerging-contaminants
+      - REGULATED_BY regulation:pfas-npdwr
+      - REGULATED_BY regulation:npdwr
+      - regulation:ucmr
+      - MITIGATED_BY technology:pfas-treatment-technologies
+      - chemical:activated-carbon
+      - material:membranes-and-filter-media
+      - regulation:biosolids-part-503
+      - safety:sampling-and-laboratory-quality
+      - course:lead-and-pfas
+      - segment:drinking-water
+      - chemical:pfoa
+      - chemical:pfos
+      - chemical:pfhxs
+      - material:surface-water
+    last_verified: 2026-12-20
+  - slug: trichloroethylene
+    name: Trichloroethylene (TCE)
+    category: Volatile organic compounds
+    summary: TCE is an industrial solvent once widely used to degrease metal parts. Spills and past disposal practices made
+      it one of the most common groundwater contaminants.
+    iupac_name: 1,1,2-trichloroethene
+    synonyms:
+      - TCE
+      - Trichloroethene
+    cas: 79-01-6
+    pubchem_cid: 6575
+    families:
+      - volatile-organic-compounds
+    details:
+      classification: Regulated contaminant - volatile organic compound (chlorinated solvent)
+      physical_description: Clear, colourless, volatile liquid with a sweet odour, denser than water.
+      industrial_applications:
+        - Discharge from metal degreasing sites and other factories (EPA-listed source)
+        - Legacy spills, leaking tanks and waste sites reaching groundwater
+        - Breakdown product of tetrachloroethylene in groundwater
+      consumer_applications:
+        - Volatile, so exposure can occur by breathing it during showering as well as by drinking
+        - Private well owners near industrial or waste sites are advised to test
+      environmental_considerations: Sinks through aquifers and persists for decades, creating long plumes. Vapour can also
+        migrate from contaminated groundwater into buildings.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: 'As a pure chemical: carcinogenic, harmful and irritating. In water the concern is long-term
+        exposure.'
+      regulatory_context: MCL 0.005 mg/L, MCLG zero (EPA NPDWR table, verified 2026-12-20). EPA has also acted on TCE under
+        the Toxic Substances Control Act; that rulemaking has been subject to legal and administrative change, so its status
+        should be checked with EPA.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/6575
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/chemical-contaminant-rules
+        - https://www.epa.gov/assessing-and-managing-chemicals-under-tsca/risk-management-trichloroethylene-tce
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:volatile-organic-compounds
+      - REGULATED_BY regulation:npdwr
+      - chemical:tetrachloroethylene
+      - chemical:benzene
+      - chemical:activated-carbon
+      - material:groundwater
+      - MITIGATED_BY safety:source-water-protection
+      - facility:groundwater-well-field
+      - segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: tetrachloroethylene
+    name: Tetrachloroethylene (PCE)
+    category: Volatile organic compounds
+    summary: PCE, also called perchloroethylene or "perc", is the traditional dry-cleaning solvent. Like TCE it is a widespread
+      groundwater contaminant from past handling and disposal.
+    iupac_name: 1,1,2,2-tetrachloroethene
+    synonyms:
+      - PCE
+      - Perchloroethylene
+      - Perc
+      - Tetrachloroethene
+    cas: 127-18-4
+    pubchem_cid: 31373
+    families:
+      - volatile-organic-compounds
+    details:
+      classification: Regulated contaminant - volatile organic compound (chlorinated solvent)
+      physical_description: Clear, colourless, volatile liquid with a sharp sweet odour, denser than water.
+      industrial_applications:
+        - Discharge from factories and dry cleaners (EPA-listed source)
+        - Legacy spills and waste sites reaching groundwater
+        - Historically, leaching from vinyl-lined water pipes in some systems
+      consumer_applications:
+        - Volatile, so inhalation during showering adds to exposure
+        - Private well owners near dry cleaners or industrial sites are advised to test
+      environmental_considerations: Persistent in groundwater, where it slowly breaks down to TCE and other chlorinated
+        compounds.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: 'As a pure chemical: suspected carcinogen, irritating and toxic to aquatic life. In water the
+        concern is long-term exposure.'
+      regulatory_context: MCL 0.005 mg/L, MCLG zero (EPA NPDWR table, verified 2026-12-20). EPA has also acted on PCE under
+        the Toxic Substances Control Act; check EPA for the current status of that rule.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/31373
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/chemical-contaminant-rules
+        - https://www.epa.gov/assessing-and-managing-chemicals-under-tsca/risk-management-perchloroethylene-pce
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:volatile-organic-compounds
+      - REGULATED_BY regulation:npdwr
+      - chemical:trichloroethylene
+      - chemical:activated-carbon
+      - material:groundwater
+      - MITIGATED_BY safety:source-water-protection
+      - facility:groundwater-well-field
+      - segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: benzene
+    name: Benzene
+    category: Volatile organic compounds
+    summary: Benzene is a component of petrol and a basic industrial chemical. It reaches water from fuel leaks and industrial
+      discharges, and has been found in water systems damaged by wildfire.
+    iupac_name: benzene
+    synonyms:
+      - Benzol
+      - C6H6
+    cas: 71-43-2
+    pubchem_cid: 241
+    families:
+      - volatile-organic-compounds
+    details:
+      classification: Regulated contaminant - volatile organic compound (aromatic hydrocarbon)
+      physical_description: Clear, colourless, volatile, flammable liquid with a sweet odour; lighter than water.
+      industrial_applications:
+        - Discharge from factories (EPA-listed source)
+        - Leaching from fuel storage tanks and landfills (EPA-listed source)
+        - Fuel spills and transport accidents affecting source water
+        - Heat-damaged plastic pipes and contaminated air drawn into depressurised systems after wildfires
+      consumer_applications:
+        - A fuel or solvent smell in tap water should be reported to the utility
+        - After wildfires, utilities may issue do-not-drink or do-not-use notices while they test for benzene and other
+          volatile compounds; boiling does not make such water safe
+      environmental_considerations: Volatile and biodegradable in oxygen-rich conditions but persistent in oxygen-poor groundwater
+        near fuel releases.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: 'As a pure chemical: highly flammable, carcinogenic. In water the concern is long-term exposure,
+        with EPA listing anaemia, decrease in blood platelets and increased cancer risk.'
+      regulatory_context: MCL 0.005 mg/L, MCLG zero (EPA NPDWR table, verified 2026-12-20).
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/241
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/chemical-contaminant-rules
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:volatile-organic-compounds
+      - REGULATED_BY regulation:npdwr
+      - DOCUMENTED_IN incident:camp-fire-paradise-2018
+      - guidance:wildfire-preparedness
+      - chemical:trichloroethylene
+      - chemical:activated-carbon
+      - material:pipe-and-fittings
+      - guidance:contamination-warning-and-response
+      - MITIGATED_BY safety:source-water-protection
+      - segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: atrazine
+    name: Atrazine
+    category: Pesticides and synthetic organics
+    summary: Atrazine is a widely used herbicide, especially on corn. Spring runoff can carry it into rivers and reservoirs
+      used for drinking water in agricultural regions.
+    iupac_name: 6-chloro-4-N-ethyl-2-N-propan-2-yl-1,3,5-triazine-2,4-diamine
+    synonyms: []
+    cas: 1912-24-9
+    pubchem_cid: 2256
+    families:
+      - pesticides-and-synthetic-organics
+    details:
+      classification: Regulated contaminant - synthetic organic chemical (herbicide)
+      physical_description: White, odourless crystalline solid as a pure substance; dissolved at trace levels in water.
+      industrial_applications:
+        - Runoff from herbicide used on row crops (EPA-listed source)
+        - Seasonal peaks in surface water after application and rainfall
+        - Leaching to shallow groundwater
+      consumer_applications:
+        - Results appear in the Consumer Confidence Report for systems that detect it
+        - Utilities in farming regions often add powdered activated carbon during the runoff season
+      environmental_considerations: Moderately persistent and mobile; affects aquatic plants. Watershed measures such as
+        buffer strips and application timing reduce runoff.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: As a product it is a pesticide handled under its label; in water the concern is long-term exposure,
+        with EPA listing cardiovascular and reproductive effects.
+      regulatory_context: MCL 0.003 mg/L, MCLG 0.003 mg/L (EPA NPDWR table, verified 2026-12-20). Its use as a pesticide
+        is separately registered and periodically reviewed by EPA.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/2256
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/ingredients-used-pesticide-products/atrazine
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:pesticides-and-synthetic-organics
+      - REGULATED_BY regulation:npdwr
+      - chemical:glyphosate
+      - chemical:activated-carbon
+      - chemical:nitrate
+      - MITIGATED_BY safety:source-water-protection
+      - material:surface-water
+      - material:stormwater-runoff
+      - sector:food-and-agriculture
+      - segment:water-resources
+    last_verified: 2026-12-20
+  - slug: glyphosate
+    name: Glyphosate
+    category: Pesticides and synthetic organics
+    summary: Glyphosate is one of the most widely used herbicides in agriculture, landscaping and gardens. It binds to soil,
+      so it is detected in drinking water sources far less often than its use would suggest.
+    iupac_name: 2-(phosphonomethylamino)acetic acid
+    synonyms:
+      - N-(phosphonomethyl)glycine
+    cas: 1071-83-6
+    pubchem_cid: 3496
+    families:
+      - pesticides-and-synthetic-organics
+    details:
+      classification: Regulated contaminant - synthetic organic chemical (herbicide)
+      physical_description: White, odourless crystalline solid as a pure substance.
+      industrial_applications:
+        - Runoff from herbicide use (EPA-listed source)
+        - Urban and roadside vegetation control reaching stormwater
+      consumer_applications:
+        - Rarely found near the drinking water limit; results appear in the Consumer Confidence Report if detected
+      environmental_considerations: Binds strongly to soil and breaks down by microbial action; surface runoff soon after
+        application is the main route to water.
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: As a product it is a pesticide handled under its label; in water EPA lists kidney problems and
+        reproductive difficulties for long-term exposure above the standard.
+      regulatory_context: MCL 0.7 mg/L, MCLG 0.7 mg/L (EPA NPDWR table, verified 2026-12-20). Pesticide registration is
+        handled separately by EPA.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/3496
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/ingredients-used-pesticide-products/glyphosate
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdwr
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:pesticides-and-synthetic-organics
+      - REGULATED_BY regulation:npdwr
+      - chemical:atrazine
+      - MITIGATED_BY safety:source-water-protection
+      - material:stormwater-runoff
+      - sector:food-and-agriculture
+      - segment:water-resources
+    last_verified: 2026-12-20
+  - slug: 1-4-dioxane
+    name: 1,4-Dioxane
+    category: Emerging contaminants
+    summary: 1,4-Dioxane is an industrial solvent stabiliser and a by-product in some consumer product ingredients. It mixes
+      completely with water and passes through most conventional treatment.
+    iupac_name: 1,4-dioxane
+    synonyms:
+      - Dioxane
+      - p-Dioxane
+    cas: 123-91-1
+    pubchem_cid: 31275
+    families:
+      - emerging-contaminants
+      - volatile-organic-compounds
+    details:
+      classification: Unregulated contaminant (federal) - synthetic organic chemical (cyclic ether)
+      physical_description: Clear, colourless liquid with a faint sweet odour; fully miscible with water.
+      industrial_applications:
+        - Historic use as a stabiliser for chlorinated solvents, so it often accompanies TCE-type groundwater plumes
+        - Industrial discharges and by-product traces in some detergents and personal care ingredients reaching wastewater
+        - Landfill leachate
+      consumer_applications:
+        - Not removed by typical carbon filters or boiling
+        - Some states have set their own drinking water limits or guidance values
+      environmental_considerations: Highly mobile, does not stick to soil or carbon, and resists biodegradation. Removal
+        generally needs advanced oxidation (UV with hydrogen peroxide, or ozone with peroxide).
+      occupational_safety: Utilities do not handle this as a product; the concern is exposure through water. Laboratory
+        staff handle analytical standards under normal laboratory safety procedures and the SDS.
+      hazard_communication: 'As a pure chemical: flammable, irritating, suspected carcinogen. In water the concern is long-term
+        exposure.'
+      regulatory_context: No federal MCL as of the verification date (it does not appear in EPA's NPDWR table, checked 2026-12-20).
+        It was monitored nationally under the third Unregulated Contaminant Monitoring Rule, EPA has evaluated it under
+        the Toxic Substances Control Act, and several states regulate it.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/31275
+        - https://www.epa.gov/assessing-and-managing-chemicals-under-tsca/risk-evaluation-14-dioxane
+        - https://www.epa.gov/dwucmr
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-dwreginfo
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:emerging-contaminants
+      - CLASSIFIED_AS family:volatile-organic-compounds
+      - regulation:ucmr
+      - regulation:state-primacy
+      - MITIGATED_BY technology:advanced-oxidation-and-membranes
+      - chemical:hydrogen-peroxide
+      - chemical:trichloroethylene
+      - technology:potable-reuse-technologies
+      - material:groundwater
+      - segment:water-reuse
+      - segment:drinking-water
+    last_verified: 2026-12-20
+  - slug: microcystin
+    name: Microcystins (microcystin-LR)
+    category: Algal toxins
+    summary: Microcystins are liver toxins produced by some cyanobacteria (blue-green algae) during harmful algal blooms
+      in lakes and reservoirs. A 2014 bloom led to a do-not-drink advisory in Toledo, Ohio.
+    iupac_name: (5R,8S,11R,12S,15S,18S,19S,22R)-15-[3-(diaminomethylideneamino)propyl]-18-[(1E,3E,5S,6S)-6-methoxy-3,5-dimethyl-7-phenylhepta-1,3-dienyl]-1,5,12,19-tetramethyl-2-methylidene-8-(2-methylpropyl)-3,6,9,13,16,20,25-heptaoxo-1,4,7,10,14,17,21-heptazacyclopentacosane-11,22-dicarboxylic
+      acid
+    synonyms:
+      - Microcystin-LR
+      - MC-LR
+      - Cyanotoxins
+    cas: 101043-37-2
+    pubchem_cid: 445434
+    families:
+      - algal-toxins
+      - emerging-contaminants
+    details:
+      classification: Unregulated contaminant (federal health advisory) - cyanotoxin. A family of related toxins; the CAS
+        number and PubChem record are for microcystin-LR, the most studied member
+      physical_description: Not visible themselves; associated with green, paint-like scums or discoloured water during
+        blooms, though toxins can be present without obvious scum.
+      industrial_applications:
+        - Produced by cyanobacteria such as Microcystis in warm, nutrient-rich, slow-moving water
+        - Released into the water when cells die or are broken open, including by some treatment steps
+        - Blooms are driven by nitrogen and phosphorus pollution, warm temperatures and calm conditions
+      consumer_applications:
+        - During a toxin event the utility may issue a do-not-drink advisory; boiling does not destroy the toxin and can
+          concentrate it
+        - People and pets should stay out of water with visible blooms
+      environmental_considerations: A recurring, seasonal source-water threat. Long-term control depends on reducing nutrient
+        loads in the watershed; plants respond with careful cell removal, powdered activated carbon, and oxidants applied
+        where they will not rupture cells before removal.
+      occupational_safety: Not handled as a product. Laboratory staff handle toxin standards under laboratory safety procedures;
+        operators avoid contact with and aerosols from bloom-affected raw water.
+      hazard_communication: Potent liver toxin; exposure concern is through drinking or recreational contact with affected
+        water.
+      regulatory_context: No federal MCL. EPA published non-enforceable 10-day drinking water health advisories for microcystins
+        and cylindrospermopsin in June 2015 (EPA health advisories page, verified 2026-12-20); values are in the EPA documents.
+        Cyanotoxins were monitored under the fourth Unregulated Contaminant Monitoring Rule, and some states have their
+        own action levels and response rules.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/445434
+        - https://www.epa.gov/sdwa/drinking-water-health-advisories-has
+        - https://www.epa.gov/habs
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-dwreginfo
+      - epa-source-water
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:algal-toxins
+      - CLASSIFIED_AS family:emerging-contaminants
+      - DOCUMENTED_IN incident:toledo-microcystin-2014
+      - regulation:ucmr
+      - regulation:state-primacy
+      - chemical:phosphorus
+      - chemical:nitrate
+      - chemical:activated-carbon
+      - chemical:potassium-permanganate
+      - MITIGATED_BY safety:source-water-protection
+      - guidance:contamination-warning-and-response
+      - guidance:boil-water-and-public-notification
+      - material:surface-water
+      - technology:satellite-and-remote-sensing
+      - segment:water-resources
+    last_verified: 2026-12-20
+  - slug: phosphorus
+    name: Phosphorus
+    category: Nutrients
+    summary: Phosphorus is an essential nutrient that becomes a pollutant in excess. Even small amounts reaching lakes and
+      rivers can trigger algal blooms, so many wastewater plants must remove it.
+    iupac_name: phosphorus
+    synonyms:
+      - Total phosphorus
+      - TP
+      - P
+    cas: 7723-14-0
+    pubchem_cid: 5462309
+    families:
+      - nutrients
+    details:
+      classification: Nutrient pollutant measured as total phosphorus (the CAS number and PubChem record are for the element;
+        in water it occurs as phosphates and organic phosphorus, not as elemental phosphorus)
+      physical_description: In water and wastewater it is present as dissolved phosphate and as phosphorus bound in particles
+        and organic matter.
+      industrial_applications:
+        - Human waste, food waste and some cleaning products in sewage
+        - Fertilizer and manure runoff from farms, and urban stormwater
+        - Orthophosphate added to drinking water for corrosion control
+        - Removed at treatment plants biologically or with iron or aluminum salts, and recovered as fertilizer (struvite)
+          at some facilities
+      consumer_applications:
+        - Phosphate limits in detergents and careful lawn-fertilizer use reduce loads
+        - Algal blooms fed by phosphorus can close beaches and threaten drinking water supplies
+      environmental_considerations: 'The nutrient that most often controls algae growth in fresh water. Excess causes eutrophication:
+        blooms, oxygen depletion, fish kills and cyanotoxins. Phosphate rock is also a finite resource, which motivates
+        recovery from wastewater.'
+      occupational_safety: Not handled as elemental phosphorus in the water sector. Chemicals used for removal (iron and
+        aluminum salts) and recovered products have their own SDS.
+      hazard_communication: No hazard at the concentrations found in water; the concern is ecological.
+      regulatory_context: No drinking water MCL. Controlled under the Clean Water Act through state water quality standards,
+        nutrient criteria, total maximum daily loads and total phosphorus limits in NPDES permits, which vary by receiving
+        water.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/5462309
+        - https://www.epa.gov/nutrientpollution
+        - https://www.epa.gov/npdes
+      industries:
+        - '2213'
+        - '22132'
+        - '22131'
+    sources:
+      - pubchem
+      - epa-npdes
+      - epa-cwa
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:nutrients
+      - REGULATED_BY regulation:npdes-program
+      - REGULATED_BY regulation:clean-water-act
+      - chemical:orthophosphate
+      - chemical:nitrate
+      - chemical:microcystin
+      - chemical:ferric-chloride
+      - chemical:aluminum-sulfate
+      - technology:resource-recovery-technologies
+      - facility:water-resource-recovery-facility
+      - segment:biosolids-and-resource-recovery
+      - segment:wastewater
+      - incident:toledo-microcystin-2014
+      - course:wastewater-treatment-basics
+    last_verified: 2026-12-20
+  - slug: hydrogen-sulfide
+    name: Hydrogen sulfide
+    category: Wastewater gases
+    summary: Hydrogen sulfide is the "rotten egg" gas that forms in sewers and sludge when bacteria break down waste without
+      oxygen. It is the leading toxic-gas hazard for wastewater workers and corrodes concrete and metal.
+    iupac_name: sulfane
+    synonyms:
+      - H2S
+      - Sewer gas
+      - Sulfane
+    cas: 7783-06-4
+    pubchem_cid: 402
+    families:
+      - wastewater-process-chemicals
+    details:
+      classification: Hazardous gas generated in wastewater systems (not a treatment chemical)
+      physical_description: Colourless gas, heavier than air, with a rotten-egg odour at low levels. Smell is not a reliable
+        warning because the gas dulls the sense of smell.
+      industrial_applications:
+        - Forms in sewers, force mains, lift station wet wells, primary treatment and sludge handling where wastewater turns
+          septic
+        - A component of digester biogas that is scrubbed out before the gas is used
+        - Occurs naturally in some groundwater, giving well water a sulfur smell
+      consumer_applications:
+        - Sewer odours near manholes or pump stations are usually hydrogen sulfide and can be reported to the utility
+        - Sulfur-smelling well water is an aesthetic problem treatable at the wellhead
+      environmental_considerations: Causes odour complaints and, after conversion to sulfuric acid by bacteria on sewer
+        walls, severe corrosion of concrete pipes and structures, shortening asset life.
+      occupational_safety: 'Toxic by inhalation and flammable; it collects in low, enclosed spaces. Worker protection rests
+        on confined-space entry programs: atmospheric testing before and during entry, ventilation, continuous gas monitors,
+        attendants and rescue arrangements. Utilities reduce formation with chemical dosing, ventilation and odour-control
+        systems.'
+      hazard_communication: Flammable, toxic gas; odour is not a reliable indicator of concentration. Entry to spaces where
+        it may be present follows the OSHA permit-required confined space standard.
+      regulatory_context: No drinking water MCL; odour in drinking water is covered by the secondary standard for odour.
+        Worker exposure and confined-space entry are regulated by OSHA and state plans.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/402
+      industries:
+        - '2213'
+        - '22132'
+    sources:
+      - pubchem
+      - osha-confined-spaces
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:wastewater-process-chemicals
+      - PROTECTED_BY safety:hydrogen-sulfide-and-biogas-safety
+      - PROTECTED_BY safety:confined-space-entry
+      - safety:wastewater-worker-health
+      - chemical:methane
+      - chemical:ferric-chloride
+      - chemical:hydrogen-peroxide
+      - facility:wastewater-collection-system
+      - facility:lift-station
+      - facility:biosolids-processing-facility
+      - guidance:asset-management
+      - segment:wastewater
+      - course:operator-safety
+    last_verified: 2026-12-20
+  - slug: methane
+    name: Methane
+    category: Wastewater gases
+    summary: Methane is produced when bacteria digest sewage sludge without oxygen. It is the energy-rich part of biogas,
+      which many wastewater plants burn for heat and electricity, and it is also a fire and explosion hazard.
+    iupac_name: methane
+    synonyms:
+      - CH4
+      - Biogas (main component)
+      - Digester gas
+    cas: 74-82-8
+    pubchem_cid: 297
+    families:
+      - wastewater-process-chemicals
+    details:
+      classification: Gas generated in wastewater systems; biogas fuel (not a treatment chemical)
+      physical_description: Colourless, odourless, flammable gas, lighter than air.
+      industrial_applications:
+        - Main component of biogas from anaerobic digesters at wastewater plants
+        - Used on site in boilers and combined heat and power engines, or upgraded to renewable natural gas
+        - Forms in sewers and can accumulate in enclosed structures
+        - Occurs naturally dissolved in some groundwater
+      consumer_applications:
+        - Biogas use lowers a utility's energy purchases, which helps hold down rates
+        - Private well owners in gas-bearing areas may need to vent dissolved methane
+      environmental_considerations: A potent greenhouse gas, so capturing and using or flaring digester gas rather than
+        venting it is an important part of wastewater climate strategy.
+      occupational_safety: Flammable and able to displace oxygen in enclosed spaces. Digester and gas-handling areas use
+        hazardous-area electrical equipment, gas detection, flame arresters, ventilation and hot-work controls; confined-space
+        rules apply.
+      hazard_communication: Extremely flammable gas; can cause asphyxiation in confined areas.
+      regulatory_context: No drinking water standard. Digester gas systems are designed to fire and electrical codes for
+        wastewater facilities and worker safety rules; air permits may apply to flares and engines.
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/297
+      industries:
+        - '2213'
+        - '22132'
+    sources:
+      - pubchem
+      - osha-confined-spaces
+      - wef
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:wastewater-process-chemicals
+      - PROTECTED_BY safety:hydrogen-sulfide-and-biogas-safety
+      - PROTECTED_BY safety:confined-space-entry
+      - chemical:hydrogen-sulfide
+      - chemical:carbon-dioxide
+      - technology:resource-recovery-technologies
+      - facility:water-resource-recovery-facility
+      - facility:biosolids-processing-facility
+      - technology:backup-power-and-energy-management
+      - material:electricity
+      - segment:biosolids-and-resource-recovery
+      - sector:energy
+    last_verified: 2026-12-20
+  - slug: sodium-chloride
+    name: Sodium chloride (salt)
+    category: Salts and minerals
+    summary: 'Common salt matters to water utilities in three ways: as a pollutant from road de-icing and seawater intrusion,
+      as the raw material for on-site hypochlorite generation, and as the regenerant for softeners.'
+    iupac_name: sodium chloride
+    synonyms:
+      - Salt
+      - Brine
+      - NaCl
+      - Chloride
+    cas: 7647-14-5
+    pubchem_cid: 5234
+    families:
+      - salts-and-minerals
+    details:
+      classification: Salt - both a source-water quality concern (chloride, sodium, dissolved solids) and a treatment input
+      physical_description: White crystalline solid; dissolved it is invisible, with a salty taste at higher levels.
+      industrial_applications:
+        - Feedstock brine for on-site generation of sodium hypochlorite
+        - Regenerating ion exchange softeners and some nitrate and PFAS resins
+        - Reaches source water from road salt, seawater intrusion, oil and gas brines and water softener discharges
+        - Concentrated in the brine stream from desalination and reverse osmosis
+      consumer_applications:
+        - A salty taste appears above the secondary standard for chloride
+        - People on sodium-restricted diets can find sodium levels in the Consumer Confidence Report or from the utility
+        - Home softeners add sodium to water and chloride to wastewater
+      environmental_considerations: Chloride is not removed by conventional water or wastewater treatment, so it accumulates
+        in rivers, lakes and groundwater where road salt use is heavy. Higher chloride also makes water more corrosive to
+        pipes, which can increase lead and copper release.
+      occupational_safety: Low hazard; bulk salt handling involves dust and manual-handling precautions only.
+      hazard_communication: Low hazard under normal conditions of use.
+      regulatory_context: 'No primary MCL for sodium or chloride. Secondary standards: chloride 250 mg/L and total dissolved
+        solids 500 mg/L (EPA secondary standards table, verified 2026-12-20). States set chloride criteria for surface waters
+        under the Clean Water Act.'
+      safety_links:
+        - https://pubchem.ncbi.nlm.nih.gov/compound/5234
+        - https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - pubchem
+      - epa-dwreginfo
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:salts-and-minerals
+      - chemical:sodium-hypochlorite
+      - material:seawater-and-brackish-water
+      - material:stormwater-runoff
+      - material:groundwater
+      - safety:corrosion-control
+      - chemical:lead
+      - facility:desalination-plant
+      - segment:desalination
+      - segment:stormwater
+      - regulation:clean-water-act
+    last_verified: 2026-12-20
+  - slug: e-coli
+    name: E. coli (Escherichia coli)
+    category: Microbial contaminants
+    summary: E. coli is a bacterium that lives in the gut of people and warm-blooded animals. Finding it in drinking water
+      is the clearest routine signal of recent faecal contamination and triggers immediate action.
+    iupac_name: null
+    synonyms:
+      - Escherichia coli
+      - Faecal indicator bacteria
+    cas: null
+    pubchem_cid: null
+    families:
+      - microbial-contaminants
+    details:
+      classification: Microbial contaminant - bacterium (faecal indicator; some strains are pathogens)
+      physical_description: Microscopic rod-shaped bacteria; water containing them looks, smells and tastes normal, so only
+        testing reveals them.
+      industrial_applications:
+        - Human sewage and animal waste reaching source water
+        - Intrusion into the distribution system through main breaks, pressure loss or cross-connections
+        - Contaminated wells, especially after flooding
+        - Used as the standard indicator for recreational water and wastewater effluent quality
+      consumer_applications:
+        - A confirmed E. coli result leads to a boil water notice; customers should follow the utility's instructions until
+          it is lifted
+        - Most strains are harmless, but some, such as O157:H7, cause severe illness
+        - Private well owners are advised to test at least yearly and after floods
+      environmental_considerations: Abundant in sewage and manure. Its presence means other faecal pathogens may be present
+        too. Wastewater disinfection, sewer overflow control and livestock management reduce loads to rivers.
+      occupational_safety: 'Operators and laboratory staff working with raw water, wastewater or cultures follow hygiene
+        practices: gloves, hand washing, no eating in work areas and appropriate vaccinations as advised by occupational
+        health.'
+      hazard_communication: Biological agent; illness is by ingestion of contaminated water or food.
+      regulatory_context: Under the Revised Total Coliform Rule, E. coli has an MCLG of zero and an MCL based on monitoring
+        results (a combination of E. coli-positive and total coliform-positive routine and repeat samples). A violation
+        requires Tier 1 public notification within 24 hours. The Ground Water Rule uses E. coli as a faecal indicator for
+        source water. Wastewater and recreational water limits are set through NPDES permits and state standards.
+      safety_links:
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/revised-total-coliform-rule-and-total-coliform-rule
+        - https://www.cdc.gov/drinking-water/
+      industries:
+        - '2213'
+        - '22131'
+        - '22132'
+    sources:
+      - epa-npdwr
+      - cdc-drinking-water
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:microbial-contaminants
+      - REGULATED_BY regulation:revised-total-coliform-rule
+      - REGULATED_BY regulation:ground-water-rule
+      - chemical:total-coliforms
+      - chemical:chlorine
+      - DOCUMENTED_IN incident:walkerton-2000
+      - guidance:boil-water-and-public-notification
+      - MITIGATED_BY safety:disinfection-and-ct
+      - safety:cross-connection-control
+      - safety:distribution-system-integrity
+      - safety:sampling-and-laboratory-quality
+      - safety:sanitary-sewer-overflow-prevention
+      - facility:water-quality-laboratory
+      - course:water-quality-and-public-health
+    last_verified: 2026-12-20
+  - slug: cryptosporidium
+    name: Cryptosporidium
+    category: Microbial contaminants
+    summary: Cryptosporidium is a microscopic parasite whose tough outer shell lets it survive chlorine. It caused the largest
+      documented waterborne disease outbreak in U.S. history, in Milwaukee in 1993.
+    iupac_name: null
+    synonyms:
+      - Crypto
+      - Cryptosporidium parvum
+      - Cryptosporidium hominis
+    cas: null
+    pubchem_cid: null
+    families:
+      - microbial-contaminants
+    details:
+      classification: Microbial contaminant - protozoan parasite
+      physical_description: Microscopic oocysts, far too small to see; affected water appears normal.
+      industrial_applications:
+        - Human and animal faecal waste, including cattle and wildlife, entering rivers, lakes and reservoirs
+        - Wastewater discharges and combined sewer overflows upstream of intakes
+        - Breakthrough when filtration performance slips, which is why turbidity is watched so closely
+      consumer_applications:
+        - Causes diarrhoeal illness that can be severe and prolonged for people with weakened immune systems
+        - During an advisory, boiling water is effective; ordinary chlorine tablets are not
+        - Also spread through swimming pools and contact with animals
+      environmental_considerations: 'Oocysts persist for months in cold water. Control relies on multiple barriers: watershed
+        protection, well-run filtration, and disinfectants that work against it such as UV light and ozone.'
+      occupational_safety: 'Operators and laboratory staff working with raw water, wastewater or cultures follow hygiene
+        practices: gloves, hand washing, no eating in work areas and appropriate vaccinations as advised by occupational
+        health.'
+      hazard_communication: Biological agent; illness is by swallowing contaminated water.
+      regulatory_context: MCLG zero; regulated by treatment technique rather than an MCL (EPA NPDWR table, verified 2026-12-20).
+        The Surface Water Treatment Rules, including the Long Term 2 Enhanced rule, require filtered systems to achieve
+        removal and classify source waters into treatment levels (bins) based on monitoring; unfiltered systems must inactivate
+        it.
+      safety_links:
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/surface-water-treatment-rules
+        - https://www.cdc.gov/drinking-water/
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - epa-npdwr
+      - cdc-drinking-water
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:microbial-contaminants
+      - REGULATED_BY regulation:surface-water-treatment-rules
+      - DOCUMENTED_IN incident:milwaukee-cryptosporidium-1993
+      - MITIGATED_BY safety:turbidity-and-filtration-performance
+      - MITIGATED_BY safety:multiple-barrier-approach
+      - safety:source-water-protection
+      - chemical:giardia
+      - chemical:ozone
+      - chemical:aluminum-sulfate
+      - technology:advanced-oxidation-and-membranes
+      - material:surface-water
+      - guidance:boil-water-and-public-notification
+      - course:water-quality-and-public-health
+    last_verified: 2026-12-20
+  - slug: giardia
+    name: Giardia
+    category: Microbial contaminants
+    summary: Giardia is a microscopic parasite found in surface waters that causes a diarrhoeal illness sometimes called
+      "beaver fever". It is more resistant to chlorine than bacteria but can be controlled by filtration and adequate disinfection.
+    iupac_name: null
+    synonyms:
+      - Giardia lamblia
+      - Giardia duodenalis
+      - Giardia intestinalis
+    cas: null
+    pubchem_cid: null
+    families:
+      - microbial-contaminants
+    details:
+      classification: Microbial contaminant - protozoan parasite
+      physical_description: Microscopic cysts; affected water appears normal.
+      industrial_applications:
+        - Human and animal faecal waste in rivers, lakes and streams, including from wildlife
+        - Untreated surface water used by hikers and campers
+        - Inadequately filtered or disinfected surface water supplies
+      consumer_applications:
+        - 'Causes giardiasis: diarrhoea, cramps and nausea that can last weeks'
+        - Backcountry water should be filtered or boiled
+        - Boiling is effective during an advisory
+      environmental_considerations: Cysts survive well in cold water. Disinfection requirements for surface water (the CT
+        concept) were built largely around inactivating Giardia and viruses.
+      occupational_safety: 'Operators and laboratory staff working with raw water, wastewater or cultures follow hygiene
+        practices: gloves, hand washing, no eating in work areas and appropriate vaccinations as advised by occupational
+        health.'
+      hazard_communication: Biological agent; illness is by swallowing contaminated water.
+      regulatory_context: MCLG zero; regulated by treatment technique (EPA NPDWR table, verified 2026-12-20). The Surface
+        Water Treatment Rule requires surface water systems to achieve 99.9% removal or inactivation of Giardia lamblia
+        through filtration and disinfection.
+      safety_links:
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/surface-water-treatment-rules
+        - https://www.cdc.gov/drinking-water/
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - epa-npdwr
+      - cdc-drinking-water
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:microbial-contaminants
+      - REGULATED_BY regulation:surface-water-treatment-rules
+      - MITIGATED_BY safety:disinfection-and-ct
+      - MITIGATED_BY safety:turbidity-and-filtration-performance
+      - safety:multiple-barrier-approach
+      - chemical:cryptosporidium
+      - chemical:chlorine
+      - chemical:ozone
+      - material:surface-water
+      - facility:conventional-water-treatment-plant
+      - course:drinking-water-treatment-basics
+    last_verified: 2026-12-20
+  - slug: legionella
+    name: Legionella
+    category: Microbial contaminants
+    summary: Legionella bacteria grow in warm, stagnant water inside building plumbing, cooling towers and hot tubs. Breathing
+      in contaminated mist can cause Legionnaires' disease, a serious pneumonia.
+    iupac_name: null
+    synonyms:
+      - Legionella pneumophila
+      - Legionnaires' disease bacteria
+    cas: null
+    pubchem_cid: null
+    families:
+      - microbial-contaminants
+    details:
+      classification: Microbial contaminant - bacterium (opportunistic premise plumbing pathogen)
+      physical_description: Microscopic bacteria that live in biofilm (slime) on pipe surfaces and inside amoebae; water
+        appears normal.
+      industrial_applications:
+        - Naturally present at low levels in fresh water and can pass into distribution systems
+        - Multiplies in building water systems with warm temperatures, stagnation, low disinfectant residual and biofilm
+        - Cooling towers, hot tubs, decorative fountains and large complex plumbing systems are typical amplifiers
+      consumer_applications:
+        - Infection is by inhaling fine droplets, for example from showers or cooling towers, not by drinking and not from
+          person to person
+        - Older adults, smokers and people with weakened immunity are most at risk
+        - Buildings left idle should be flushed before reuse; large buildings and healthcare facilities use water management
+          programs
+      environmental_considerations: 'A shared responsibility: utilities maintain disinfectant residual and manage water
+        age up to the meter, while building owners manage temperature, flow and maintenance inside the building.'
+      occupational_safety: 'Operators and laboratory staff working with raw water, wastewater or cultures follow hygiene
+        practices: gloves, hand washing, no eating in work areas and appropriate vaccinations as advised by occupational
+        health.'
+      hazard_communication: Biological agent; illness is by inhalation of contaminated aerosols.
+      regulatory_context: MCLG zero; addressed by treatment technique under the Surface Water Treatment Rule rather than
+        by routine monitoring (EPA NPDWR table, verified 2026-12-20). There is no federal requirement to monitor Legionella
+        in distribution systems; building water management is guided by consensus standards and CDC guidance, and water
+        management programs are expected of healthcare facilities by the federal Centers for Medicare & Medicaid Services
+        and required more widely by some states.
+      safety_links:
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/sdwa/drinking-water-health-advisories-has
+        - https://www.cdc.gov/drinking-water/
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - epa-npdwr
+      - cdc-drinking-water
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:microbial-contaminants
+      - REGULATED_BY regulation:surface-water-treatment-rules
+      - MITIGATED_BY safety:legionella-and-premise-plumbing
+      - safety:distribution-system-integrity
+      - safety:disinfection-and-ct
+      - chemical:chloramine
+      - chemical:chlorine
+      - facility:transmission-and-distribution-network
+      - incident:flint-water-crisis
+      - sector:healthcare-and-public-health
+      - org:cdc
+      - course:water-quality-and-public-health
+    last_verified: 2026-12-20
+  - slug: total-coliforms
+    name: Total coliforms
+    category: Microbial contaminants
+    summary: Total coliforms are a broad group of bacteria found in soil, plants and the gut. Most are harmless, but their
+      presence in drinking water shows that a pathway for contamination may exist.
+    iupac_name: null
+    synonyms:
+      - Coliform bacteria
+      - TC
+    cas: null
+    pubchem_cid: null
+    families:
+      - microbial-contaminants
+    details:
+      classification: Microbial indicator - bacteria group (not itself a health threat)
+      physical_description: Microscopic bacteria detected by routine laboratory tests on distribution system samples.
+      industrial_applications:
+        - Naturally present in the environment as well as in faeces (EPA)
+        - Enter through main breaks, repairs, pressure loss, storage tank defects or cross-connections
+        - Regrowth in biofilm where disinfectant residual is low
+      consumer_applications:
+        - A total coliform result alone is not an emergency; it prompts repeat sampling and a system assessment
+        - A boil water notice follows if E. coli is confirmed or the utility judges there is a risk
+      environmental_considerations: Used as an indicator because they are easy to measure and behave like many pathogens
+        in treatment and distribution.
+      occupational_safety: 'Operators and laboratory staff working with raw water, wastewater or cultures follow hygiene
+        practices: gloves, hand washing, no eating in work areas and appropriate vaccinations as advised by occupational
+        health.'
+      hazard_communication: Indicator organisms; generally not pathogenic themselves.
+      regulatory_context: MCLG zero. Under the Revised Total Coliform Rule, total coliform-positive results trigger repeat
+        sampling and, beyond set frequencies, a Level 1 or Level 2 assessment to find and fix sanitary defects (a treatment
+        technique); the enforceable MCL is tied to E. coli. EPA's NPDWR table (verified 2026-12-20) still lists the earlier
+        5.0% monthly positive-sample figure with a footnote.
+      safety_links:
+        - https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations
+        - https://www.epa.gov/dwreginfo/revised-total-coliform-rule-and-total-coliform-rule
+      industries:
+        - '2213'
+        - '22131'
+    sources:
+      - epa-npdwr
+      - epa-dwreginfo
+      - applied-insight-editorial
+    related:
+      - CLASSIFIED_AS family:microbial-contaminants
+      - REGULATED_BY regulation:revised-total-coliform-rule
+      - chemical:e-coli
+      - safety:distribution-system-integrity
+      - safety:cross-connection-control
+      - safety:sampling-and-laboratory-quality
+      - safety:pressure-management
+      - facility:treated-water-storage
+      - facility:water-quality-laboratory
+      - control:water-quality-surveillance
+      - guidance:boil-water-and-public-notification
+    last_verified: 2026-12-20

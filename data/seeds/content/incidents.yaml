@@ -1,0 +1,673 @@
+table: incidents
+# Water and wastewater incidents summarised from official and primary public sources for lessons learned.
+# Facts were checked on 2026-12-20 against the cited pages unless listed under `unknowns`.
+# No causes are stated beyond what investigators, courts or agencies published. No procedures are described:
+# cyber entries repeat only what joint government advisories say at a high level.
+sources:
+  - {slug: nejm-milwaukee-1994, name: "Mac Kenzie et al., A massive outbreak in Milwaukee of cryptosporidium infection transmitted through the public water supply (N Engl J Med 1994;331:161-7)", publisher: New England Journal of Medicine, url: "https://doi.org/10.1056/NEJM199407213310304", license: Copyrighted journal article; cited for facts only, access_method: manual}
+  - {slug: walkerton-inquiry, name: "Report of the Walkerton Inquiry (Parts One and Two, 2002)", publisher: Ontario Ministry of the Attorney General (archived by the Archives of Ontario), url: "https://www.archives.gov.on.ca/en/e_records/walkerton/", license: "(c) King's Printer for Ontario; cited for facts only", access_method: manual}
+  - {slug: qca-boden-2002, name: "R v Boden [2002] QCA 164", publisher: Queensland Court of Appeal (Queensland Judgments), url: "https://www.queenslandjudgments.com.au/caselaw/qca/2002/164", license: Court judgment; cited for facts only, access_method: manual}
+  - {slug: epa-flint, name: "Flint drinking water response", publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/flint", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-oig-flint-2018, name: "Management Weaknesses Delayed Response to Flint Water Crisis (Report 18-P-0221, At a Glance)", publisher: U.S. EPA Office of Inspector General, url: "https://www.epa.gov/sites/default/files/2018-07/documents/_epaoig_20180719-18-p-0221_glance.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: csb-freedom-industries, name: Freedom Industries Chemical Release - investigation, publisher: U.S. Chemical Safety Board, url: "https://www.csb.gov/freedom-industries-chemical-release-/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cdc-mmwr-toledo-2016, name: "Community Needs Assessment After Microcystin Toxin Contamination of a Municipal Water Supply - Lucas County, Ohio, September 2014 (MMWR 2016;65:925-929)", publisher: U.S. Centers for Disease Control and Prevention, url: "https://www.cdc.gov/mmwr/volumes/65/wr/mm6535a1.htm", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ohio-epa-toledo-chronology, name: "Harmful algal blooms and drinking water in Lake Erie - Ohio EPA presentation to the Great Lakes Commission annual meeting, 2014", publisher: Ohio Environmental Protection Agency (hosted by the Great Lakes Commission), url: "https://www.glc.org/wp-content/uploads/2016/10/2014-glc-annmtg-Gebhardt-HABDrinkingWaterLakeErie.pdf", license: State government presentation; cited for facts only, access_method: manual}
+  - {slug: cisa-aa21-042a, name: "Alert AA21-042A: Compromise of U.S. Water Treatment Facility", publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-042a", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-aa21-287a, name: "Joint advisory AA21-287A: Ongoing Cyber Threats to U.S. Water and Wastewater Systems", publisher: "FBI, CISA, EPA and NSA (copy hosted by the FBI Internet Crime Complaint Center)", url: "https://www.ic3.gov/Media/News/2021/211014.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: tceq-uri-after-action, name: "TCEQ Plan: After-Action Review of Public Water Systems and Winter Storm Uri (GI-598)", publisher: Texas Commission on Environmental Quality, url: "https://www.tceq.texas.gov/downloads/publications/gi/gi-598.pdf", license: State government publication; cited for facts only, access_method: manual}
+  - {slug: epa-jackson, name: "Jackson, MS Drinking Water", publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/ms/jackson-ms-drinking-water", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: doj-jackson-2022, name: "United States v. City of Jackson - Memorandum in support of unopposed motion to enter interim stipulated order (filed 29 November 2022)", publisher: U.S. Department of Justice, url: "https://www.justice.gov/archives/opa/media/1261561/dl", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-aa23-335a, name: "Joint advisory AA23-335A: IRGC-Affiliated Cyber Actors Exploit PLCs in Multiple Sectors, Including US Water and Wastewater Systems Facilities", publisher: "FBI, CISA, NSA, EPA and international partners (copy hosted by the FBI Internet Crime Complaint Center)", url: "https://www.ic3.gov/CSA/2023/231201.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: treasury-irgc-cec-2024, name: "Treasury Sanctions Actors Responsible for Malicious Cyber Activities on Critical Infrastructure (2 February 2024)", publisher: U.S. Department of the Treasury, url: "https://home.treasury.gov/news/press-releases/jy2072", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: doj-ks-water-tampering, name: "Kansas Man Pleads Guilty to Water Facility Tampering", publisher: "U.S. Attorney's Office, District of Kansas", url: "https://www.justice.gov/usao-ks/pr/kansas-man-pleads-guilty-water-facility-tampering", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: sec-awk-8k-2024-10-07, name: "American Water Works Company, Inc. Form 8-K (event of 3 October 2024, signed 7 October 2024)", publisher: U.S. Securities and Exchange Commission (EDGAR), url: "https://www.sec.gov/Archives/edgar/data/1410636/000119312524233300/d869346d8k.htm", license: Public filing, access_method: manual}
+  - {slug: sec-awk-8k-2024-10-10, name: "American Water Works Company, Inc. Form 8-K (10 October 2024)", publisher: U.S. Securities and Exchange Commission (EDGAR), url: "https://www.sec.gov/Archives/edgar/data/1410636/000141063624000179/awk-20241010.htm", license: Public filing, access_method: manual}
+  - {slug: arkansas-city-ks, name: "City of Arkansas City, Kansas - official website", publisher: "City of Arkansas City, Kansas", url: "https://www.arkcity.org/", license: Municipal website; cited for facts only, access_method: manual}
+  - {slug: cisa-hacktivist-ot-2024, name: "Joint fact sheet: Defending OT Operations Against Ongoing Pro-Russia Hacktivist Activity (1 May 2024)", publisher: "CISA, FBI, NSA, EPA and partners (copy hosted by the FBI Internet Crime Complaint Center)", url: "https://www.ic3.gov/CSA/2024/240501.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-katrina-archive, name: "EPA response to Hurricane Katrina - archived response activity reports, October 2005", publisher: U.S. Environmental Protection Agency (archive), url: "https://archive.epa.gov/emergency/katrina/web/html/october2005.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-asheville-2024, name: "City of Asheville lifts systemwide boil water notice issued after Hurricane Helene (news release)", publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/newsreleases/city-asheville-lifts-systemwide-boil-water-notice-issued-after-hurricane-helene", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: swrcb-camp-fire-advisory, name: "Notice to residents served by water systems affected by the Camp Fire (updated advisory, 11 January 2019)", publisher: "California State Water Resources Control Board, Division of Drinking Water", url: "https://www.waterboards.ca.gov/drinking_water/programs/documents/20190111_paradise_area_butte_cnty_water_advisory.pdf", license: State government publication; cited for facts only, access_method: manual}
+  - {slug: cdc-mmwr-dc-lead-2004, name: "Blood Lead Levels in Residents of Homes with Elevated Lead in Tap Water - District of Columbia, 2004 (MMWR, with 2010 Notices to Readers)", publisher: U.S. Centers for Disease Control and Prevention, url: "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm53d330a1.htm", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-aa24-038a, name: "Joint advisory AA24-038A: PRC State-Sponsored Actors Compromise and Maintain Persistent Access to U.S. Critical Infrastructure (7 February 2024)", publisher: "CISA, NSA, FBI and partners (copy hosted by the FBI Internet Crime Complaint Center)", url: "https://www.ic3.gov/CSA/2024/240207.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-aa23-144a, name: "Joint advisory: People's Republic of China State-Sponsored Cyber Actor Living off the Land to Evade Detection (24 May 2023)", publisher: "NSA, CISA, FBI and international partners (copy hosted by the FBI Internet Crime Complaint Center)", url: "https://www.ic3.gov/CSA/2023/230524.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-east-palestine, name: "East Palestine, Ohio Train Derailment", publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/east-palestine-oh-train-derailment", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ntsb-east-palestine, name: "Norfolk Southern Railway Derailment and Hazardous Materials Release, East Palestine, Ohio (RRD23MR005)", publisher: National Transportation Safety Board, url: "https://www.ntsb.gov/investigations/Pages/RRD23MR005.aspx", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-enforcement-alert-2024, name: "EPA Outlines Enforcement Measures to Help Prevent Cybersecurity Attacks and Protect the Nation's Drinking Water (20 May 2024)", publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/newsreleases/epa-outlines-enforcement-measures-help-prevent-cybersecurity-attacks-and-protect", license: U.S. Government work (public domain), access_method: manual}
+
+items:
+  - slug: milwaukee-cryptosporidium-1993
+    name: Milwaukee cryptosporidiosis outbreak (1993)
+    category: Waterborne disease outbreaks
+    summary: In spring 1993 the parasite Cryptosporidium passed through one of Milwaukee's two drinking water treatment plants and caused the largest documented waterborne disease outbreak in United States history. It reshaped how utilities and regulators think about filtration performance and turbidity.
+    date: "1993-03-23"
+    incident_category: Waterborne disease outbreak
+    investigation_status: Investigated by state and local health agencies with the CDC; findings published in the New England Journal of Medicine in July 1994
+    official_url: "https://doi.org/10.1056/NEJM199407213310304"
+    details:
+      documented_facts:
+        - Investigators reported marked increases in the turbidity (cloudiness) of treated water at the city's southern treatment plant from 23 March 1993 until 9 April 1993, when the plant was shut down.
+        - Cryptosporidium oocysts were identified in ice made in southern Milwaukee during those weeks.
+        - Clinical laboratories recorded a more than 100-fold increase in the rate of isolation of Cryptosporidium, while rates for other enteric pathogens stayed stable.
+        - Using a random telephone survey of the city and four surrounding counties, the investigators estimated that 403,000 people had watery diarrhoea attributable to the outbreak.
+      consequences: Widespread gastrointestinal illness across a metropolitan area, with the greatest danger to people with weakened immune systems; closures and a boil water advisory; a long-lasting loss of public confidence; and major investment in treatment upgrades.
+      findings:
+        - The published investigation concluded that Cryptosporidium oocysts passed through the filtration system of one of the city's water treatment plants.
+        - It concluded that the water quality standards of the time, and routine testing of patients for Cryptosporidium, were not adequate to detect the outbreak.
+        - The treated water met the regulatory standards then in force, showing that compliance alone did not guarantee safety.
+      unknowns:
+        - The original source of the oocysts in the source water was never established with certainty; later genetic studies and the original investigation point in different directions (human sewage versus animal sources).
+        - Estimates of deaths associated with the outbreak come from later studies and are not repeated here because they were not verified for this entry.
+      remediation: The city upgraded its treatment plants and monitoring. Nationally, the outbreak was a major driver of tighter filtered-water turbidity requirements and Cryptosporidium treatment requirements in the later surface water treatment rules.
+    lessons:
+      - {lesson: "Turbidity of filtered water is a real-time indicator of barrier performance; rises in turbidity deserve immediate investigation even when the regulatory limit is not exceeded.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Chlorine disinfection does not control Cryptosporidium, so physical removal by filtration (and, today, additional barriers such as ultraviolet light or ozone) must work reliably.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Utilities and public health agencies need shared surveillance so that unusual illness patterns and unusual water quality data are compared quickly.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Meeting the standards of the day is a minimum; operators should understand the multiple-barrier reasoning behind each standard.", kind: safety_lesson, evidence_status: verified}
+    sources: [nejm-milwaukee-1994, cdc-drinking-water, epa-npdwr]
+    related: ["chemical:cryptosporidium", "family:microbial-contaminants", "safety:turbidity-and-filtration-performance", "safety:multiple-barrier-approach", "safety:disinfection-and-ct", "regulation:surface-water-treatment-rules", "control:water-quality-surveillance", "facility:conventional-water-treatment-plant", "guidance:boil-water-and-public-notification", "org:cdc", "course:water-quality-and-public-health"]
+    last_verified: 2026-12-20
+
+  - slug: walkerton-2000
+    name: Walkerton drinking water tragedy (Ontario, 2000)
+    category: Waterborne disease outbreaks
+    summary: In May 2000 the municipal water supply of Walkerton, Ontario was contaminated with E. coli O157:H7 and Campylobacter. Seven people died and more than 2,300 became ill. The public inquiry that followed is one of the most thorough examinations ever made of how a small water system fails.
+    date: "2000"
+    incident_category: Waterborne disease outbreak
+    investigation_status: Public inquiry complete; the Walkerton Inquiry (Justice Dennis O'Connor) published Part One in January 2002 and Part Two in May 2002
+    official_url: "https://www.archives.gov.on.ca/en/e_records/walkerton/"
+    details:
+      documented_facts:
+        - The Inquiry reported that seven people died and more than 2,300 became ill.
+        - The contaminants were E. coli O157:H7 and Campylobacter jejuni.
+        - The Inquiry found that the contamination entered through a shallow municipal well after heavy rain, and that the source was manure spread on a nearby farm; it noted the farmer had followed accepted practices and was not at fault.
+        - The local health unit issued a boil water advisory on 21 May 2000.
+      consequences: Deaths and serious illness, including lasting kidney damage in some children; criminal convictions of the two system operators; and a complete overhaul of drinking water regulation in Ontario.
+      findings:
+        - The Inquiry found that the operators of the system did not maintain or monitor adequate chlorine residuals, and that daily residual monitoring would have revealed the contamination much sooner.
+        - It found that operators had for years engaged in improper practices, including mislabelling samples and making false entries in operating records, and that they concealed adverse test results from public health officials during the outbreak.
+        - It found that the operators lacked the training and expertise to understand the vulnerability of the well or the health significance of the test results.
+        - It found that the provincial environment ministry's approvals and inspection programmes should have detected the improper practices and the need for continuous monitors, and that provincial budget reductions and the unregulated privatisation of laboratory testing contributed.
+        - It found that the public utilities commissioners did not properly oversee the manager.
+      unknowns:
+        - Individual exposure and long-term health outcomes were studied afterwards in separate health studies not summarised here.
+      remediation: Part Two of the Inquiry made recommendations covering source protection, treatment, monitoring, laboratory accreditation, operator certification and training, and oversight. Ontario enacted new drinking water and source protection legislation in the following years.
+    lessons:
+      - {lesson: "Continuous or at least daily monitoring of disinfectant residual is a basic safeguard; a falling residual is an early warning of contamination.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Operator competence, certification and integrity are safety-critical; falsified records remove the information everyone else relies on.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Adverse laboratory results must be reported directly and promptly to the health authority as well as the system owner, whoever runs the laboratory.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Governing boards of small systems need enough understanding to ask questions and to verify what they are told.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Source water protection is the first barrier; vulnerable shallow wells need particular scrutiny.", kind: safety_lesson, evidence_status: verified}
+    sources: [walkerton-inquiry, who-drinking-water]
+    related: ["chemical:e-coli", "family:microbial-contaminants", "safety:multiple-barrier-approach", "safety:source-water-protection", "safety:operator-certification", "safety:sampling-and-laboratory-quality", "safety:disinfection-and-ct", "safety:water-safety-plans", "regulation:ground-water-rule", "facility:groundwater-well-field", "guidance:small-system-resilience", "category:rural-and-small-systems"]
+    last_verified: 2026-12-20
+
+  - slug: maroochy-shire-2000
+    name: Maroochy Shire sewerage control system intrusions (Queensland, 2000)
+    category: Cybersecurity incidents
+    summary: Between February and April 2000 a former contractor used stolen equipment to send unauthorised commands to the sewage pumping stations of Maroochy Shire Council in Queensland, Australia, causing malfunctions and overflows. It is the classic court-documented case of an insider attack on a water sector control system.
+    date: "2000-02-09"
+    incident_category: Cybersecurity incident (insider)
+    investigation_status: Criminal case complete; convicted in the District Court in October 2001; appeal decided by the Queensland Court of Appeal on 10 May 2002 (R v Boden [2002] QCA 164)
+    official_url: "https://www.queenslandjudgments.com.au/caselaw/qca/2002/164"
+    details:
+      documented_facts:
+        - The court record states the Crown case was that between 9 February 2000 and 23 April 2000 the offender accessed computers controlling the council's sewerage system, altering data for particular pumping stations and causing malfunctions.
+        - He had been the site supervisor for the contractor that installed the radio-based control system and resigned in December 1999; the council then twice declined to employ him.
+        - The court record describes a spate of faults in which pumps did not run when they should have and alarms were not reported to the central computer.
+        - He was sentenced on 31 October 2001 to two years' imprisonment, with lesser concurrent sentences, on counts that included unauthorised computer use, wilfully causing serious environmental harm, and stealing a two-way radio and a control computer.
+        - On appeal, convictions on six of the computer counts were set aside; the remaining convictions and the sentence stood.
+      consequences: Sewage overflows and environmental harm, weeks of disruption for utility staff who at first treated the events as teething faults in a new system, and significant response cost.
+      findings:
+        - The sentencing judge found that causing overflows was not the offender's sole purpose but that he knew overflows could occur.
+        - The Court of Appeal noted that the conduct was deliberate, lasted some weeks and misused confidential knowledge gained in his former role.
+        - The events were initially hard to distinguish from equipment faults, which delayed recognition of deliberate interference.
+      unknowns:
+        - Figures often quoted for the volume of sewage released come from secondary accounts and were not verified against the court record for this entry.
+      remediation: The system owner and its contractor investigated, logged the anomalous activity and worked with police, which led to the arrest. The case is widely used in control system security training.
+    lessons:
+      - {lesson: "Remove access and recover equipment, software and credentials when staff or contractors leave, including vendor and integrator personnel.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Radio and telemetry links to remote stations need authentication; knowledge of the system should not be enough to command it.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Unexplained pump and alarm anomalies should be examined as possible security events as well as faults, and logging should be good enough to tell the difference.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Wastewater collection systems are safety and environmental systems; loss of control leads directly to overflows.", kind: safety_lesson, evidence_status: verified}
+    sources: [qca-boden-2002, nist-sp-800-82r3]
+    related: ["threat:insider-threat", "threat:process-manipulation", "threat:third-party-and-vendor-risk", "control:account-lifecycle-management", "control:secure-vendor-access", "control:log-management", "control:anomaly-and-process-alarm-correlation", "technology:telemetry-networks", "technology:scada", "facility:lift-station", "facility:wastewater-collection-system", "safety:sanitary-sewer-overflow-prevention"]
+    last_verified: 2026-12-20
+
+  - slug: flint-water-crisis
+    name: Flint water crisis (Michigan, 2014 onward)
+    category: Water quality and infrastructure crises
+    summary: After Flint, Michigan changed its drinking water source in April 2014, inadequate treatment allowed the water to corrode ageing pipes and exposed many residents to lead. The crisis became a national reference point for corrosion control, oversight and public trust.
+    date: "2014-04-25"
+    incident_category: Water quality crisis
+    investigation_status: Reviewed by the EPA Office of Inspector General (report 18-P-0221, July 2018) and by state bodies; EPA announced in May 2025 that the 2016 emergency order would be lifted
+    official_url: "https://www.epa.gov/flint"
+    details:
+      documented_facts:
+        - The EPA Office of Inspector General states that after Flint switched its drinking water supply in April 2014, inadequate water treatment exposed many Flint residents to lead.
+        - EPA issued an emergency administrative order under the Safe Drinking Water Act on 21 January 2016.
+        - In an October 2016 management alert the Inspector General found that EPA had the authority and sufficient information to issue an emergency order as early as June 2015.
+        - The Inspector General reported that, according to the state, more than 400 million dollars in public funds had been spent by EPA and Michigan to address the crisis as of its 2018 report.
+        - On 19 May 2025 EPA announced that the city had completed all requirements of the emergency order and that the order would be lifted.
+      consequences: Lead exposure in a community that included many young children, long reliance on bottled water and filters, replacement of lead service lines across the city, criminal and civil proceedings, and lasting damage to public trust in tap water well beyond Flint.
+      findings:
+        - The Inspector General found implementation and oversight lapses at EPA, the State of Michigan, the Michigan Department of Environmental Quality and the City of Flint.
+        - It found that EPA management controls did not support earlier action and recommended stronger oversight of state drinking water programmes.
+        - The underlying technical failure was the lack of effective corrosion control treatment for the new source water.
+      unknowns:
+        - The full extent of individual lead exposure and long-term health effects cannot be precisely determined.
+        - Whether and how the source change contributed to cases of Legionnaires' disease in the area during the same period has been the subject of separate studies and legal proceedings not summarised here.
+      remediation: The city returned to its previous wholesale supply in October 2015, corrosion control treatment was optimised, and lead service lines were replaced under a court-supervised programme. Nationally, the crisis informed the revisions to the federal lead and copper requirements.
+    lessons:
+      - {lesson: "A change of source water or treatment is a major process change: study its effect on corrosion and distribution system chemistry before it is made, not after.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Customer complaints about colour, taste and odour are data; investigate them and report honestly on what is known.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Regulators at every level need clear criteria for when to intervene, and must act on credible evidence of risk rather than wait for certainty.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Decisions driven by short-term cost can create far larger public health and financial costs.", kind: safety_lesson, evidence_status: verified}
+    sources: [epa-flint, epa-oig-flint-2018, epa-lead]
+    related: ["chemical:lead", "chemical:orthophosphate", "family:metals-and-inorganics", "safety:corrosion-control", "safety:management-of-change", "safety:distribution-system-integrity", "regulation:lead-and-copper-rule", "regulation:safe-drinking-water-act", "regulation:state-primacy", "guidance:financial-resilience", "guidance:boil-water-and-public-notification", "course:lead-and-pfas", "org:epa"]
+    last_verified: 2026-12-20
+
+  - slug: elk-river-chemical-spill-2014
+    name: Elk River chemical spill (West Virginia, 2014)
+    category: Source water contamination
+    summary: On 9 January 2014 a chemical storage tank at a Freedom Industries site leaked into the Elk River upstream of the drinking water intake serving the Charleston, West Virginia area. Hundreds of thousands of people were told not to use their tap water.
+    date: "2014-01-09"
+    incident_category: Source water contamination (chemical release)
+    investigation_status: CSB investigation complete; final report released 11 May 2017
+    official_url: "https://www.csb.gov/freedom-industries-chemical-release-/"
+    details:
+      documented_facts:
+        - The CSB records the release as occurring on 9 January 2014 in Charleston, West Virginia, from a storage tank at Freedom Industries.
+        - The CSB states the leak contaminated the local water supply, leaving hundreds of thousands of West Virginia residents without clean drinking water.
+        - The chemical involved was a coal-processing product known as Crude MCHM, for which little toxicological information was available at the time.
+        - The CSB issued recommendations to the water utility's parent company, to the American Water Works Association and to others.
+      consequences: A do-not-use order for a regional water system lasting days, closures of businesses and schools, many people seeking medical advice, and loss of confidence in the water supply.
+      findings:
+        - The CSB reported shortcomings in tank inspection and maintenance at the storage site and in communicating risks to the public.
+        - It found that limited information about the chemical's properties and health effects hampered the response.
+        - It recommended that surface water utilities inventory hazardous chemicals stored in their most vulnerable source water protection areas, assess whether they could detect and treat them, and plan accordingly.
+      unknowns:
+        - Long-term health effects of the exposure are not established.
+      remediation: The storage site was closed and the operating company entered bankruptcy. West Virginia enacted aboveground storage tank and source water protection planning requirements. The CSB reports that its recommendation to the American Water Works Association was closed with acceptable action.
+    lessons:
+      - {lesson: "Know what is stored upstream: build and maintain an inventory of potential contaminant sources in the source water protection area.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Assess in advance whether a utility can detect and treat the chemicals most likely to reach its intake, and what it would do if it cannot.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "A single intake with no alternative source or adequate storage leaves little time to respond; redundancy and interconnections buy time.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Clear, consistent public communication is part of the response; mixed messages about safety erode trust.", kind: safety_lesson, evidence_status: verified}
+    sources: [csb-freedom-industries, csb, epa-source-water]
+    related: ["safety:source-water-protection", "guidance:source-and-intake-protection", "guidance:contamination-warning-and-response", "guidance:alternate-water-supply", "guidance:redundancy-and-interconnections", "guidance:boil-water-and-public-notification", "facility:surface-water-intake", "material:surface-water", "regulation:epcra", "sector:chemical", "org:american-water", "org:awwa", "incident:east-palestine-derailment-2023"]
+    last_verified: 2026-12-20
+
+  - slug: toledo-microcystin-2014
+    name: Toledo microcystin do-not-drink advisory (Ohio, 2014)
+    category: Source water contamination
+    summary: In August 2014 a harmful algal bloom in western Lake Erie produced the toxin microcystin at levels that passed through Toledo's treatment plant. The city issued a do-not-drink advisory covering nearly half a million people for about two days.
+    date: "2014-08-02"
+    incident_category: Source water contamination (harmful algal bloom)
+    investigation_status: Reviewed by Ohio EPA; community needs assessment published by the CDC in MMWR in September 2016
+    official_url: "https://www.cdc.gov/mmwr/volumes/65/wr/mm6535a1.htm"
+    details:
+      documented_facts:
+        - Ohio EPA's chronology states it was notified on the evening of 1 August 2014 of test results for microcystin above the state drinking water advisory threshold, and that repeat samples confirmed the result.
+        - The city issued a do-not-drink advisory early on 2 August 2014 for all users of Toledo water, which Ohio EPA described as nearly 500,000 people.
+        - The advisory warned people not to drink the water, not to boil it and not to use it for cooking or brushing teeth, because boiling does not remove the toxin.
+        - The Governor of Ohio declared a state of emergency for the affected counties.
+        - The advisory was lifted on 4 August 2014 after repeat sampling under an agreed protocol showed toxin levels below the threshold.
+      consequences: The CDC-supported community assessment recorded self-reported gastrointestinal symptoms, anxiety and stress, closures of schools and workplaces, interrupted medical care, financial burdens, and continued use of alternative water sources after the advisory was lifted.
+      findings:
+        - Ohio EPA stated that it suspected a sudden spike in the bloom, possibly combined with an unusual amount of toxin dissolved in the lake water, overwhelmed the treatment plant before treatment could be adjusted.
+        - Agencies had to agree sampling, handling and testing protocols during the event, which affected how quickly the advisory could be lifted.
+        - The CDC report concluded that agencies and community partners need joint prevention and response plans, timely communication, alternative water sources and health resources.
+      unknowns:
+        - The number of illnesses caused by the water, as opposed to self-reported symptoms, was not established.
+      remediation: Ohio adopted requirements for monitoring and responding to cyanotoxins at public water systems, the city invested in treatment improvements, and EPA published national health advisories for certain cyanotoxins in 2015. Nutrient reduction in the Lake Erie basin remains the long-term control.
+    lessons:
+      - {lesson: "Monitor source water for bloom conditions and toxins during the bloom season, and plan treatment adjustments before toxin reaches the plant.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Agree sampling and analytical methods, and the thresholds for issuing and lifting advisories, before an emergency.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "A do-not-drink advisory differs from a boil water notice; messages must say clearly what people should and should not do.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Source water protection extends to the whole watershed: nutrient loading from land drives algal toxin risk.", kind: safety_lesson, evidence_status: verified}
+    sources: [cdc-mmwr-toledo-2016, ohio-epa-toledo-chronology, epa-source-water]
+    related: ["chemical:microcystin", "family:algal-toxins", "chemical:phosphorus", "family:nutrients", "safety:source-water-protection", "guidance:boil-water-and-public-notification", "guidance:alternate-water-supply", "guidance:contamination-warning-and-response", "facility:surface-water-intake", "technology:real-time-water-quality-sensing", "sector:food-and-agriculture", "course:source-water-and-watersheds"]
+    last_verified: 2026-12-20
+
+  - slug: oldsmar-2021
+    name: Oldsmar water treatment plant incident (Florida, 2021)
+    category: Cybersecurity incidents
+    summary: On 5 February 2021 an operator at the water treatment plant in Oldsmar, Florida saw the setting for a treatment chemical changed to a dangerous level through remote access software and immediately corrected it. A federal alert described it as an unauthorised intrusion; later public statements questioned whether an outside attacker was involved.
+    date: "2021-02-05"
+    incident_category: Cybersecurity incident (contested account)
+    investigation_status: Investigated by local and federal law enforcement; no charges or final public report. CISA alert AA21-042A was published on 11 February 2021. Later statements by officials reported in the news media questioned the intrusion account
+    official_url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-042a"
+    details:
+      documented_facts:
+        - CISA alert AA21-042A states that on 5 February 2021 unidentified actors obtained unauthorised access to the supervisory control and data acquisition (SCADA) system at a U.S. drinking water treatment facility and used it to increase the amount of sodium hydroxide in the treatment process.
+        - The alert states that plant personnel noticed the change and corrected it before the system's own alarms detected it, and that the treatment process was unaffected.
+        - The alert states that the actors likely gained access by exploiting weaknesses including poor password security and an outdated operating system, and that desktop sharing software may have been used, while noting this could not be confirmed.
+        - Local officials said at the time that the public was never in danger and that other safeguards would have caught the change before water reached customers.
+      consequences: No harm to the public. The event drew national attention to remote access and basic cyber hygiene at small water systems.
+      findings:
+        - Whatever the origin, the conditions described in the alert (shared remote access software, weak password practices, unsupported operating systems) are common weaknesses that agencies advised all water systems to correct.
+        - An attentive operator and independent safeguards such as water quality alarms and the time water takes to reach customers limited the possible consequences.
+      unknowns:
+        - Who made the change is not publicly established. In 2023, news media reported statements by a former city manager that the event was likely an employee error and not an external intrusion, and reported that the FBI said it had not been able to confirm that the incident was initiated by a targeted cyber intrusion. This entry does not resolve the conflict between those statements and the 2021 alert.
+        - No technical findings from the investigation have been published.
+      remediation: Federal and state agencies issued guidance on securing remote access. The lessons below hold under either account of the event.
+    lessons:
+      - {lesson: "Remote access to control systems should be deliberate, limited, individually authenticated with multi-factor authentication, and removed when no longer needed.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Engineering limits and independent alarms on chemical feed should prevent any single action, whether malicious or mistaken, from producing unsafe water.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Trained operators who watch the process and act on anomalies are a real layer of protection.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Early public statements about cyber incidents can prove incomplete; describe what is known, what is not, and update the record.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [cisa-aa21-042a, cisa-aa21-287a, epa-water-cyber]
+    related: ["threat:remote-access-compromise", "threat:process-manipulation", "threat:default-and-weak-credentials", "threat:legacy-and-unsupported-systems", "control:secure-remote-access", "control:multi-factor-authentication", "control:setpoint-and-interlock-protection", "control:anomaly-and-process-alarm-correlation", "technology:remote-access-technologies", "technology:chemical-feed-control", "technology:hmi", "chemical:sodium-hydroxide", "course:cyber-hygiene-for-small-systems"]
+    last_verified: 2026-12-20
+
+  - slug: texas-winter-storm-2021
+    name: Texas winter storm and water system failures (2021)
+    category: Natural disasters
+    summary: In February 2021 prolonged extreme cold and widespread power outages in Texas disabled treatment plants and pumps and burst pipes across the state. At the peak, boil water notices covered more than 16 million people.
+    date: "2021-02-15"
+    incident_category: Natural disaster (extreme cold and power loss)
+    investigation_status: State after-action review of public water systems conducted by the Texas Commission on Environmental Quality (TCEQ); state legislation on emergency preparedness followed in 2021
+    official_url: "https://www.tceq.texas.gov/downloads/publications/gi/gi-598.pdf"
+    details:
+      documented_facts:
+        - TCEQ reported that nearly 40 percent of the state's 4,647 community public water systems issued a boil water notice during the storm.
+        - TCEQ reported 1,985 systems under boil water notices on the peak date of 19 February 2021 and a peak population under notice of 16,351,788 on 18 February 2021.
+        - Of the systems that issued notices, TCEQ reported that 78 percent were small systems serving fewer than 3,300 people.
+        - TCEQ listed the conditions that led to notices as loss of power, loss of pressure, damaged equipment and dangerous road conditions.
+      consequences: Loss of water service or pressure for millions of people during freezing weather, loss of firefighting water in places, strain on hospitals and other institutions, and extensive damage to plumbing and mains.
+      findings:
+        - Water and electricity failed together: power loss stopped treatment and pumping, while broken pipes and dripping taps drove demand beyond what remained of supply.
+        - TCEQ's review examined emergency power, weatherisation design standards, chemical and fuel supplies, staffing, communications and boil water notice procedures.
+        - Many affected systems were already subject to rules requiring emergency power or preparedness plans, which showed that having a requirement is not the same as being ready.
+      unknowns:
+        - A full accounting of water-related health effects and of the cost to water utilities was not verified for this entry.
+      remediation: Texas enacted legislation in 2021 requiring affected water utilities to prepare and submit emergency preparedness plans for maintaining service during extended power outages, and TCEQ updated its rules and guidance. Utilities added backup generation, weatherised exposed equipment and sought critical-load designation from power providers.
+    lessons:
+      - {lesson: "Plan for long power outages: backup generation and fuel sized for treatment and pumping, tested under load, and registration as a critical load with the electricity provider.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Weatherise exposed instruments, chemical feed lines and small-diameter piping; a frozen sensor can disable an otherwise working plant.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Hold enough treatment chemicals and fuel to ride through a period when roads are impassable.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Regional disasters stress mutual aid because neighbours are affected too; agreements should reach beyond the region.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [tceq-uri-after-action, epa-water-resilience]
+    related: ["guidance:cold-weather-preparedness", "guidance:power-outage-preparedness", "guidance:backup-power-resilience", "guidance:boil-water-and-public-notification", "guidance:mutual-aid-networks", "guidance:supply-chain-resilience", "technology:backup-power-and-energy-management", "material:electricity", "material:fuel-for-backup-power", "safety:pressure-management", "sector:energy", "course:cross-sector-dependencies"]
+    last_verified: 2026-12-20
+
+  - slug: jackson-water-crisis-2022
+    name: Jackson water crisis (Mississippi, 2022)
+    category: Water quality and infrastructure crises
+    summary: In late August 2022, after years of equipment failures, staffing shortages and boil water notices, most customers of the Jackson, Mississippi drinking water system lost running water when river flooding disrupted treatment. A federal court appointed an interim third-party manager to run the system.
+    date: "2022"
+    incident_category: Infrastructure failure
+    investigation_status: Federal enforcement case under the Safe Drinking Water Act; interim stipulated order entered 29 November 2022; consent decree negotiations ongoing when last checked. Reviewed by the EPA Office of Inspector General
+    official_url: "https://www.epa.gov/ms/jackson-ms-drinking-water"
+    details:
+      documented_facts:
+        - The Department of Justice told the court that in late August 2022 the majority of the system's customers completely lost access to running water after heavy rain caused the Pearl River to reach flood stage.
+        - The same filing describes years of frequent line breaks and equipment failures leading to outages and boil water notices, extended outages during extreme cold in early 2021, an electrical fire at a treatment plant in April 2021, and severe understaffing.
+        - EPA had issued an emergency administrative order effective 2 April 2020 and an administrative compliance order effective 1 July 2021.
+        - On 29 November 2022 the court entered an interim stipulated order, agreed by EPA, the Department of Justice, the Mississippi State Department of Health and the city, that set a priority projects list and appointed an interim third-party manager.
+        - EPA states that the system has more than 71,000 water connections.
+      consequences: Residents could not drink tap water, bathe or flush toilets; schools and businesses closed; bottled water was distributed at scale; and control of the system passed to a court-appointed manager.
+      findings:
+        - The Department of Justice attributed the crisis to long-standing problems with staffing, operations and maintenance, not to the flood alone.
+        - EPA reports that subsequent plant repairs, winterisation and leak repair improved reliability, and that leak repair reduced average daily demand by about a quarter.
+      unknowns:
+        - The long-term governance and funding arrangements for the system had not been settled when this entry was last verified.
+      remediation: Under the interim order the third-party manager is implementing a priority projects list covering plant repairs, winterisation, corrosion control, and repair and replacement of valves, pipes and hydrants. EPA reports awarding more than 148 million dollars in emergency funding.
+    lessons:
+      - {lesson: "Deferred maintenance and vacant operator posts accumulate into fragility; a moderate natural event can then cause a system-wide failure.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "A sustainable revenue base, working billing and asset management are public health controls, not just finance matters.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Recruiting, certifying and retaining operators deserves the same attention as capital projects.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Finding and fixing leaks restores pressure and capacity as well as saving water.", kind: safety_lesson, evidence_status: verified}
+    sources: [epa-jackson, doj-jackson-2022, epa-sdwa]
+    related: ["guidance:asset-management", "guidance:financial-resilience", "guidance:workforce-resilience", "guidance:flood-preparedness", "guidance:cold-weather-preparedness", "guidance:alternate-water-supply", "guidance:boil-water-and-public-notification", "safety:operator-certification", "safety:pressure-management", "material:skilled-workforce", "regulation:safe-drinking-water-act", "technology:billing-and-cis", "course:asset-management-basics", "course:water-infrastructure-finance"]
+    last_verified: 2026-12-20
+
+  - slug: aliquippa-unitronics-2023
+    name: Aliquippa and the Unitronics controller compromises (2023)
+    category: Cybersecurity incidents
+    summary: In late November 2023 a controller at a booster station of the Municipal Water Authority of Aliquippa, Pennsylvania displayed an attacker's message, one of many internet-exposed Unitronics devices compromised in the United States. Federal agencies attributed the campaign to actors affiliated with Iran's Islamic Revolutionary Guard Corps.
+    date: "2023-11-25"
+    incident_category: Cybersecurity incident
+    investigation_status: Joint advisory AA23-335A issued 1 December 2023 and updated 18 December 2024; U.S. Treasury sanctioned six officials in February 2024
+    official_url: "https://www.ic3.gov/CSA/2023/231201.pdf"
+    details:
+      documented_facts:
+        - The joint advisory states that beginning on 22 November 2023, IRGC-affiliated actors using the persona "CyberAv3ngers" accessed multiple U.S. water and wastewater facilities that operate Unitronics Vision Series programmable logic controllers with operator screens.
+        - The advisory states that the devices were likely compromised because they were reachable from the internet and had default passwords or no password.
+        - The affected devices displayed a defacement message.
+        - The updated advisory states that between November 2023 and January 2024 the actors compromised at least 75 devices, including at least 34 in the U.S. water and wastewater sector.
+        - The U.S. Treasury stated that this operation did not disrupt any critical services and that the incidents were quickly remediated with minimal impacts.
+      consequences: Affected utilities took devices offline and operated manually while they were restored. The Treasury statement stressed that unauthorised access to such devices could enable actions that harm the public, even though this operation did not.
+      findings:
+        - The compromises relied on basic weaknesses and not on advanced techniques - internet exposure and default or absent passwords.
+        - The targeting was driven by the device's country of manufacture and not by anything about the individual utilities, so small systems were affected as readily as large ones.
+        - The advisory urged manufacturers to ship devices without default passwords.
+      unknowns:
+        - The date of 25 November 2023 and operational details for the Aliquippa authority come from the authority's statements as reported by news media; the joint advisory does not describe individual victims.
+      remediation: The agencies recommended replacing default passwords, removing controllers from direct internet exposure, using multi-factor authentication for remote access, keeping backups of controller logic and configuration, and keeping the ability to operate manually.
+    lessons:
+      - {lesson: "Never leave a controller or operator panel reachable from the public internet; place it behind a firewall and a controlled remote access path.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Change every default password before a device goes into service, and inventory devices so none is missed.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Keep offline backups of controller programs and configuration so a device can be rebuilt quickly.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Small remote sites such as booster stations need the same basic protections as the main plant.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [cisa-aa23-335a, treasury-irgc-cec-2024, epa-water-cyber, cisa-cpg]
+    related: ["threat:internet-exposed-control-systems", "threat:default-and-weak-credentials", "control:internet-exposure-reduction", "control:default-password-elimination", "control:asset-inventory", "control:backup-and-restore", "control:manual-operation-capability", "control:incident-reporting", "technology:plc", "technology:hmi", "facility:pumping-and-booster-station", "regulation:cisa-cpgs", "guidance:remote-site-security", "course:water-cyber-threat-landscape"]
+    last_verified: 2026-12-20
+
+  - slug: post-rock-kansas-2019
+    name: Post Rock Rural Water District insider intrusion (Kansas, 2019)
+    category: Cybersecurity incidents
+    summary: In March 2019 a former employee of a rural water district in Kansas used remote access that had not been removed when he resigned to log in to the district's plant computer and interfere with treatment. He was later prosecuted under the Safe Drinking Water Act's tampering provision.
+    date: "2019-03-27"
+    incident_category: Cybersecurity incident (insider)
+    investigation_status: Federal criminal case; indictment announced in 2021 and a guilty plea announced by the U.S. Attorney's Office for the District of Kansas later that year
+    official_url: "https://www.justice.gov/usao-ks/pr/kansas-man-pleads-guilty-water-facility-tampering"
+    details:
+      documented_facts:
+        - The joint federal advisory AA21-287A states that in March 2019 a former employee at a Kansas-based water facility unsuccessfully attempted to threaten drinking water safety by using his user credentials, which had not been revoked at the time of his resignation, to remotely access a facility computer.
+        - The Department of Justice announced that the former employee pleaded guilty to tampering with a public water system and to reckless damage to a protected computer during unauthorised access.
+        - According to the Department of Justice, his duties had included monitoring the plant after hours through a remote login system, and he had resigned in January 2019.
+      consequences: The advisory characterises the attempt as unsuccessful, and no harm to customers was reported. The district had to investigate and restore normal operation.
+      findings:
+        - Access that should have ended with employment remained usable about two months later.
+        - Remote access set up for a legitimate operational need became the route for misuse.
+      unknowns:
+        - The final sentence imposed by the court was not verified against an official source for this entry.
+        - The Department of Justice press release pages could not be retrieved automatically during verification; the facts above were cross-checked against the joint advisory and search-engine excerpts of the releases.
+      remediation: The case is cited in federal guidance urging water systems to remove access promptly when people leave, avoid shared accounts, and log and review remote sessions.
+    lessons:
+      - {lesson: "Disable accounts and remote access on the day someone leaves, and review the list of people with access on a regular schedule.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Give each person their own login so that access can be removed individually and actions can be traced.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Very small systems are not exempt from insider risk; simple off-boarding checklists are effective and cost little.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Tampering with a public water system is a federal crime, and reporting incidents to law enforcement enables prosecution.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [cisa-aa21-287a, doj-ks-water-tampering, epa-water-cyber]
+    related: ["threat:insider-threat", "threat:remote-access-compromise", "control:account-lifecycle-management", "control:least-privilege", "control:secure-remote-access", "control:log-management", "control:small-system-security-program", "control:incident-reporting", "technology:remote-access-technologies", "category:rural-and-small-systems", "regulation:safe-drinking-water-act", "incident:maroochy-shire-2000", "course:cyber-hygiene-for-small-systems"]
+    last_verified: 2026-12-20
+
+  - slug: american-water-2024
+    name: American Water Works cybersecurity incident (2024)
+    category: Cybersecurity incidents
+    summary: In October 2024 the largest publicly traded water and wastewater utility company in the United States disclosed unauthorised activity in its computer networks. It disconnected some systems as a precaution and reported that water and wastewater operations were not affected.
+    date: "2024-10-03"
+    incident_category: Cybersecurity incident
+    investigation_status: Disclosed by the company in Form 8-K filings with the SEC in October 2024; referred to law enforcement. No public technical report
+    official_url: "https://www.sec.gov/Archives/edgar/data/1410636/000119312524233300/d869346d8k.htm"
+    details:
+      documented_facts:
+        - The company reported that on 3 October 2024 it learned of unauthorised activity within its computer networks and systems, which it determined to be the result of a cybersecurity incident.
+        - It reported that it immediately activated its incident response protocols and engaged third-party cybersecurity experts, and that it notified law enforcement.
+        - It reported that it took protective steps including disconnecting or deactivating certain systems.
+        - It stated its belief that none of its water or wastewater facilities or operations had been negatively impacted.
+        - It stated that it did not expect the incident to have a material effect on the company.
+      consequences: Temporary unavailability of some business systems while they were disconnected, and the cost of investigation and recovery. No effect on water or wastewater service was reported.
+      findings:
+        - The company's public filings describe a response in which business systems were deliberately taken offline to contain the incident while operations continued.
+        - The disclosure followed SEC rules that require public companies to report material or potentially material cybersecurity incidents, which makes investor filings a primary source for incidents at investor-owned utilities.
+      unknowns:
+        - The company has not publicly identified who was responsible, how access was gained, or whether the incident involved ransomware.
+        - Which specific systems were disconnected, and for how long, is described here only as far as the filings go.
+      remediation: The company reported containing the incident by disconnecting systems and working with outside experts and law enforcement. The timing of system restoration was not verified for this entry, and no regulator has published findings.
+    lessons:
+      - {lesson: "Separation between business networks and operational technology lets a utility isolate an enterprise incident without stopping water service.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Have a rehearsed plan for running without billing and customer portal systems, including how customers will be told.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Decide in advance who has authority to disconnect systems, so containment is not delayed.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Timely, factual disclosure limits speculation and supports customer trust.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [sec-awk-8k-2024-10-07, sec-awk-8k-2024-10-10, epa-water-cyber]
+    related: ["org:american-water", "category:private-and-investor-owned-utilities", "control:network-segmentation", "control:it-ot-dmz", "control:incident-response-plan", "control:isolation-procedures", "control:incident-reporting", "control:recovery-planning", "technology:enterprise-it", "technology:billing-and-cis", "guidance:business-continuity", "guidance:emergency-communications", "course:incident-response-for-utilities"]
+    last_verified: 2026-12-20
+
+  - slug: arkansas-city-2024
+    name: Arkansas City water treatment facility cybersecurity incident (Kansas, 2024)
+    category: Cybersecurity incidents
+    summary: On 22 September 2024 the City of Arkansas City, Kansas detected a cybersecurity issue affecting its water treatment facility and switched the plant to manual operation as a precaution. The city reported that the water remained safe and service was not disrupted.
+    date: "2024-09-22"
+    incident_category: Cybersecurity incident
+    investigation_status: Reported by the city; federal authorities were notified. No public technical report
+    official_url: "https://www.arkcity.org/"
+    details:
+      documented_facts:
+        - The city announced that a cybersecurity issue affecting the water treatment facility was detected early on Sunday 22 September 2024.
+        - The city stated that it switched the facility to manual operations as a precautionary measure while the situation was resolved.
+        - The city stated that the water supply remained safe and that there was no disruption to service.
+        - The city stated that cybersecurity experts and government authorities were working to resolve the issue.
+      consequences: A period of manual operation and the cost of investigation and recovery. No effect on water quality or service was reported.
+      findings:
+        - The ability to run the plant by hand allowed service to continue while computer systems were examined.
+      unknowns:
+        - The nature of the incident, how it began and who was responsible have not been officially published. News reports suggested ransomware; this is not confirmed here.
+        - The city's original statement was not retrieved from an official page during verification; the facts above rest on consistent contemporaneous news reports quoting the city. The official_url is the city's home page.
+        - How long manual operation lasted was not verified.
+      remediation: The city reported enhanced security measures while the incident was resolved. No further official detail is available.
+    lessons:
+      - {lesson: "Keep the practical ability to operate manually: enough trained staff, local gauges and written procedures, exercised regularly.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Small and mid-sized utilities should know in advance whom to call - state and federal agencies, WaterISAC and mutual aid partners.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Prompt, plain public statements that separate water safety from the computer problem help maintain confidence.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [arkansas-city-ks, epa-water-cyber, waterisac]
+    related: ["threat:ransomware", "control:manual-operation-capability", "control:incident-response-plan", "control:incident-reporting", "control:isolation-procedures", "control:system-rebuild-and-golden-images", "control:public-notification-coordination", "control:tabletop-exercises", "facility:conventional-water-treatment-plant", "guidance:emergency-communications", "org:waterisac", "course:incident-response-for-utilities"]
+    last_verified: 2026-12-20
+
+  - slug: texas-hacktivist-tank-overflows-2024
+    name: Hacktivist manipulation of small water systems and tank overflows (Texas, 2024)
+    category: Cybersecurity incidents
+    summary: In early 2024 several small U.S. water and wastewater systems had their internet-exposed operator interfaces manipulated by pro-Russia hacktivists, according to a joint government fact sheet. Some systems experienced minor tank overflows; news reports identified small communities in Texas among those affected.
+    date: "2024"
+    incident_category: Cybersecurity incident (contested attribution)
+    investigation_status: Described in a joint fact sheet issued by CISA, the FBI, NSA, EPA and other agencies on 1 May 2024; individual utilities are not named in it
+    official_url: "https://www.ic3.gov/CSA/2024/240501.pdf"
+    details:
+      documented_facts:
+        - The joint fact sheet states that in early 2024 CISA and the FBI responded to several U.S. water and wastewater victims who experienced limited physical disruptions from an unauthorised user remotely manipulating operator interfaces.
+        - It states that settings were altered so that pumps and blowers exceeded normal operating parameters, alarms were turned off, and administrative passwords were changed to lock operators out.
+        - It states that some victims experienced minor tank overflow events, and that most reverted to manual control and quickly restored operations.
+        - It states that these hacktivists have historically exaggerated their capabilities and impacts, and that the activity relied on internet-exposed interfaces with weak or default passwords and outdated remote access software.
+      consequences: Limited physical disruption, including minor overflows of water from storage tanks. No harm to drinking water quality was reported in the fact sheet.
+      findings:
+        - The agencies assessed the techniques as unsophisticated and dependent on basic security gaps.
+        - Manual operation was the effective immediate response.
+      unknowns:
+        - The fact sheet does not name the utilities. The identification of specific Texas communities, and the January 2024 timing, come from news reports and statements by local officials and were not verified against an official federal source.
+        - Attribution is contested in detail. The agencies describe the actors as pro-Russia hacktivists; a private security firm has publicly assessed that one of the personas involved has links to a Russian military intelligence unit. The agencies' fact sheet does not make that attribution.
+        - The hacktivists' own online claims about what they did are unreliable and are not repeated here.
+      remediation: The agencies recommended disconnecting operator interfaces and controllers from the public internet, replacing default and weak passwords, using multi-factor authentication for remote access, keeping remote access software up to date, and practising manual operation.
+    lessons:
+      - {lesson: "Operator interfaces should never be directly reachable from the internet; if remote viewing is needed, use a protected path with multi-factor authentication.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Independent physical protections, such as overflow routing and local high-level cut-outs that do not depend on the networked control system, limit the consequences of manipulated settings.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Be able to take local manual control quickly, and rehearse it.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Treat attackers' public claims with caution and rely on the utility's own evidence when describing impact.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [cisa-hacktivist-ot-2024, epa-water-cyber, cisa-cpg]
+    related: ["threat:internet-exposed-control-systems", "threat:process-manipulation", "threat:default-and-weak-credentials", "threat:remote-access-compromise", "control:internet-exposure-reduction", "control:default-password-elimination", "control:multi-factor-authentication", "control:setpoint-and-interlock-protection", "control:manual-operation-capability", "technology:hmi", "technology:safety-and-interlock-systems", "facility:treated-water-storage", "category:rural-and-small-systems", "incident:aliquippa-unitronics-2023"]
+    last_verified: 2026-12-20
+
+  - slug: hurricane-katrina-water-systems-2005
+    name: Hurricane Katrina and Gulf Coast water systems (2005)
+    category: Natural disasters
+    summary: Hurricane Katrina struck the Gulf Coast on 29 August 2005. Storm surge, flooding and loss of power disabled or impaired well over a thousand drinking water systems and many wastewater plants in Louisiana, Mississippi and Alabama, and recovery in the hardest-hit areas took months.
+    date: "2005-08-29"
+    incident_category: Natural disaster (hurricane and flooding)
+    investigation_status: Historical; documented in EPA response reports and in congressional and federal reviews of the response
+    official_url: "https://archive.epa.gov/emergency/katrina/web/html/october2005.html"
+    details:
+      documented_facts:
+        - In early September 2005 EPA estimated that the number of water systems affected was 73 in Alabama, 555 in Mississippi and 469 in Louisiana, and noted that many Alabama systems were disabled or impaired by loss of electrical power.
+        - EPA reported that boil water notices had been issued for more than 400 water systems in Mississippi in the first weeks.
+        - As of 25 October 2005 EPA reported that, of 1,591 drinking water facilities in Louisiana, 1,471 were operational, 40 were operating under a boil water notice and 76 were not operating.
+        - On the same date EPA reported that 13 of Louisiana's 317 publicly owned wastewater treatment works were not operating.
+        - EPA cautioned that facilities counted as operational might still need repair or reconstruction.
+      consequences: Loss of safe drinking water and sanitation for large populations, flooding of treatment plants and pumping stations, damage to distribution and collection systems, displacement of utility staff, and release of untreated wastewater.
+      findings:
+        - Loss of electricity was a leading cause of water system failure, separate from direct storm damage.
+        - Utility employees were themselves disaster victims, which limited the workforce available for recovery.
+        - Help from other utilities was valuable but was arranged ad hoc; the experience led the sector to set up intrastate mutual aid networks (WARNs).
+      unknowns:
+        - Counts of affected systems changed from one EPA update to the next as assessments proceeded; the figures above are snapshots, not final totals.
+        - Facility-level accounts of the New Orleans systems are not included in this entry.
+      remediation: Utilities rebuilt with elevated or flood-protected electrical equipment and added backup power. The water sector established Water/Wastewater Agency Response Networks, and emergency response planning for water systems was strengthened in later federal law.
+    lessons:
+      - {lesson: "Protect electrical and control equipment from flooding and plan for extended loss of grid power.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Set up mutual aid agreements before disasters, so that crews, generators and parts can be requested and reimbursed without delay.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Plan for the workforce: staff need housing, food and information about their families to be able to work during recovery.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Restoration of water and wastewater service is a precondition for reopening hospitals and for people returning home.", kind: safety_lesson, evidence_status: verified}
+    sources: [epa-katrina-archive, epa-warn, fema-preparedness]
+    related: ["guidance:hurricane-preparedness", "guidance:flood-preparedness", "guidance:mutual-aid-networks", "guidance:power-outage-preparedness", "guidance:backup-power-resilience", "guidance:workforce-resilience", "guidance:recovery-and-lessons-learned", "guidance:incident-command-system", "control:mutual-aid-agreements", "facility:wastewater-treatment-plant", "facility:pumping-and-booster-station", "sector:emergency-services", "sector:healthcare-and-public-health", "org:fema", "course:emergency-preparedness-and-mutual-aid"]
+    last_verified: 2026-12-20
+
+  - slug: hurricane-helene-asheville-2024
+    name: Hurricane Helene and the Asheville water system (North Carolina, 2024)
+    category: Natural disasters
+    summary: Flooding from Hurricane Helene in late September 2024 severely damaged the water system serving Asheville, North Carolina. Customers were without water or under a boil water notice for about seven weeks; the city lifted the notice on 18 November 2024.
+    date: "2024-09-27"
+    incident_category: Natural disaster (hurricane and flooding)
+    investigation_status: Recovery documented in City of Asheville updates and an EPA news release; long-term resilience projects under way when last checked
+    official_url: "https://www.epa.gov/newsreleases/city-asheville-lifts-systemwide-boil-water-notice-issued-after-hurricane-helene"
+    details:
+      documented_facts:
+        - The City of Asheville Water Resources Department lifted the systemwide boil water notice first issued after Hurricane Helene on 18 November 2024.
+        - The city stated that laboratory results from sampling on 16 and 17 November 2024 confirmed the water supply was free from contaminants.
+        - The city asked customers to avoid large-volume uses temporarily because it expected a surge in demand when the notice ended.
+        - The city advised customers, especially those with plumbing installed before 1988, to flush cold water taps before drawing water for consumption.
+      consequences: Prolonged loss of potable water for a city and surrounding communities, dependence on bottled and tanker water, disruption to hospitals, schools and businesses, and a long recovery for a tourism-dependent economy.
+      findings:
+        - The storm damaged transmission mains and left the main reservoir highly turbid, so restoring flow and restoring potable quality were separate stages of recovery.
+        - Water was returned for flushing and sanitation before it could be declared safe to drink, which required careful public messaging.
+      unknowns:
+        - Engineering details of the damage and of the treatment measures used during recovery are described here only in general terms; consult the city's own reports for specifics.
+        - No independent after-action report had been verified for this entry.
+      remediation: The city repaired transmission lines, treated the reservoir to reduce turbidity, carried out staged sampling before lifting the notice, and has pursued projects to make the system more resilient to similar events.
+    lessons:
+      - {lesson: "Identify single points of failure in transmission and treatment, and consider redundant routes and interconnections.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Plan for extreme source water turbidity after floods and landslides; a plant designed for a very clean source may have limited ability to treat a degraded one.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Communicate recovery in stages - no water, water for flushing only, boil water, safe to drink - with plain instructions at each stage.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "After a long outage, remind customers about flushing household plumbing, including the possibility of lead in older plumbing.", kind: safety_lesson, evidence_status: verified}
+    sources: [epa-asheville-2024, epa-water-resilience, epa-warn]
+    related: ["guidance:hurricane-preparedness", "guidance:flood-preparedness", "guidance:redundancy-and-interconnections", "guidance:alternate-water-supply", "guidance:boil-water-and-public-notification", "guidance:climate-adaptation", "guidance:recovery-and-lessons-learned", "guidance:mutual-aid-networks", "safety:turbidity-and-filtration-performance", "safety:distribution-system-integrity", "facility:raw-water-reservoir-and-dam", "facility:transmission-and-distribution-network", "course:climate-and-drought-resilience"]
+    last_verified: 2026-12-20
+
+  - slug: camp-fire-paradise-2018
+    name: Camp Fire and water system contamination in Paradise (California, 2018)
+    category: Natural disasters
+    summary: The Camp Fire of November 2018 destroyed most of the town of Paradise, California. Afterwards benzene and other volatile organic compounds were found in parts of the drinking water distribution system, a newly recognised consequence of urban wildfire.
+    date: "2018-11-08"
+    incident_category: Natural disaster (wildfire)
+    investigation_status: Managed by the water providers under the oversight of the California State Water Resources Control Board, Division of Drinking Water, which issued public advisories from December 2018
+    official_url: "https://www.waterboards.ca.gov/drinking_water/programs/documents/20190111_paradise_area_butte_cnty_water_advisory.pdf"
+    details:
+      documented_facts:
+        - The State Water Board stated that the fire destroyed about 14,000 homes in Paradise and nearby communities and damaged plastic pipes that supply water to dwellings.
+        - In its advisory of 11 January 2019 the State Water Board reported that a home served by the Paradise Irrigation District had tested above the drinking water standard for benzene, and that the district was advising customers to use bottled water for drinking, food preparation and brushing teeth.
+        - The State Water Board stated that a significant portion of the district's pipes were dry and that returning them to service would take months, with testing required as each segment was recommissioned.
+        - It stated that the link between damaged plastic pipes and benzene in water supplies first became apparent after the 2017 fire in Santa Rosa.
+      consequences: Loss of potable water for returning residents for an extended period, a large programme of testing and service line replacement, and delay to rebuilding.
+      findings:
+        - The State Water Board explained that benzene is readily absorbed into plastic, rubber and pipe biofilm, so contamination may persist after flushing and some components may need replacement.
+        - Loss of pressure during the fire, when many service connections were destroyed and left open, allowed contamination to spread within the network.
+      unknowns:
+        - The relative contribution of different contamination mechanisms (thermal damage to plastics versus smoke and combustion products drawn into depressurised pipes) is still being researched.
+        - Sampling totals and concentrations reported in news media were not verified for this entry and are omitted.
+      remediation: The district tested the system zone by zone, replaced contaminated service lines and meters, and returned areas to service as testing allowed. State and federal agencies have since issued guidance on post-wildfire water system assessment.
+    lessons:
+      - {lesson: "After an urban wildfire, test distribution systems and service lines for volatile organic compounds before declaring water safe; do not rely on bacteriological tests alone.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Be able to isolate burned areas quickly to maintain pressure for firefighting and limit backflow into the network.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Wildfire planning for water systems should cover power loss, staff evacuation, damaged tanks and long recovery, not only fire flow.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Boiling does not remove volatile chemicals; advisories after fires need different wording from boil water notices.", kind: safety_lesson, evidence_status: verified}
+    sources: [swrcb-camp-fire-advisory, epa-water-resilience]
+    related: ["chemical:benzene", "family:volatile-organic-compounds", "guidance:wildfire-preparedness", "guidance:boil-water-and-public-notification", "guidance:alternate-water-supply", "guidance:recovery-and-lessons-learned", "guidance:climate-adaptation", "safety:distribution-system-integrity", "safety:pressure-management", "safety:cross-connection-control", "material:pipe-and-fittings", "facility:transmission-and-distribution-network", "sector:emergency-services"]
+    last_verified: 2026-12-20
+
+  - slug: dc-lead-crisis-2001-2004
+    name: Washington, D.C. lead in drinking water crisis (2001-2004)
+    category: Water quality and infrastructure crises
+    summary: After the District of Columbia's water supply changed disinfectant from chlorine to chloramine in November 2000, lead levels in tap water rose sharply in many homes with lead service lines. The problem became widely known to the public only in 2004.
+    date: "2001"
+    incident_category: Water quality crisis
+    investigation_status: Investigated by the CDC, EPA and congressional committees; the CDC published an initial report in 2004 and notices in 2010 acknowledging its limitations
+    official_url: "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm53d330a1.htm"
+    details:
+      documented_facts:
+        - The CDC reported that of an estimated 130,000 residences in the District, approximately 23,000 had lead service pipes.
+        - The CDC reported that after the water authority expanded its testing in 2003 to homes with lead service pipes, results by late January 2004 showed that the majority of homes tested had water lead levels above the EPA action level of 15 parts per billion.
+        - The CDC noted that the increase was associated in time with the change in disinfection from chlorine to chloramines in November 2000.
+        - The District health department advised young children and pregnant and breast-feeding women not to drink unfiltered tap water.
+        - In 2010 the CDC published two Notices to Readers stating limitations in the methods of its 2004 report and in how its findings had been communicated.
+      consequences: Lead exposure for residents, including children, over several years; loss of public trust; congressional hearings; and a programme of lead service line replacement.
+      findings:
+        - Later research concluded that the change in disinfectant altered water chemistry in a way that released lead from pipe scales.
+        - Customers were not effectively told about high results for a long period.
+        - Replacing only the publicly owned part of a lead service line was later found to be ineffective and capable of raising lead levels temporarily.
+        - The CDC's initial 2004 assessment understated the health impact, as its 2010 notices and later studies showed.
+      unknowns:
+        - The full number of people affected and the extent of health effects cannot be precisely determined.
+      remediation: The water supplier added orthophosphate corrosion inhibitor in 2004, lead levels fell, and lead service line replacement continued. The episode led to changes in the federal lead and copper requirements and to greater caution about partial line replacement.
+    lessons:
+      - {lesson: "Changing disinfectant is a change to distribution system chemistry; assess the effect on lead and copper release beforehand and monitor closely afterwards.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Tell customers about elevated results promptly and plainly, with clear advice for the most vulnerable.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Replace the whole lead service line; partial replacement can make matters worse.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Solving one compliance problem (disinfection byproducts) can create another; rules interact and need to be considered together.", kind: safety_lesson, evidence_status: verified}
+    sources: [cdc-mmwr-dc-lead-2004, epa-lead, epa-npdwr]
+    related: ["chemical:lead", "chemical:chloramine", "chemical:orthophosphate", "family:disinfection-byproducts", "safety:corrosion-control", "safety:management-of-change", "regulation:lead-and-copper-rule", "regulation:disinfection-byproducts-rules", "regulation:consumer-confidence-report-rule", "incident:flint-water-crisis", "org:cdc", "course:lead-and-pfas"]
+    last_verified: 2026-12-20
+
+  - slug: volt-typhoon-advisories
+    name: Volt Typhoon advisories on pre-positioning in critical infrastructure (2023-2024)
+    category: Threat advisories
+    summary: This entry is an advisory campaign, not a single utility incident. In 2023 and 2024 U.S. and allied agencies warned that a state-sponsored group they call Volt Typhoon had compromised the IT networks of critical infrastructure organisations, including water and wastewater systems, to prepare for possible disruption in a future crisis.
+    date: "2024-02-07"
+    incident_category: Government advisory (campaign; not a single incident)
+    investigation_status: Ongoing government assessment; joint advisories issued 24 May 2023 and 7 February 2024 (AA24-038A), with accompanying guidance
+    official_url: "https://www.ic3.gov/CSA/2024/240207.pdf"
+    details:
+      documented_facts:
+        - The February 2024 advisory states that the U.S. authoring agencies confirmed the group had compromised the IT environments of multiple critical infrastructure organisations, primarily in the communications, energy, transportation systems, and water and wastewater systems sectors.
+        - The agencies assessed with high confidence that the actors were pre-positioning themselves on IT networks to enable movement to operational technology in order to disrupt functions.
+        - The agencies stated that the choice of targets and pattern of behaviour was not consistent with traditional espionage.
+        - The advisories describe the group's reliance on built-in system tools and valid accounts, which makes its activity hard to distinguish from normal administration.
+        - The advisory describes one confirmed compromise of a water and wastewater sector organisation in which access persisted for months and reached systems adjacent to operational technology.
+      consequences: No disruption of water service is attributed to this activity in the advisories. The concern is the potential for disruption during a geopolitical crisis.
+      findings:
+        - The agencies' priority recommendations were to patch internet-facing systems, implement phishing-resistant multi-factor authentication, and turn on and centrally store logs.
+        - Detection depends on knowing what normal administrative behaviour looks like and reviewing logs for departures from it.
+        - The agencies urged organisations to plan for operating, and recovering, if IT networks cannot be trusted.
+      unknowns:
+        - The advisories do not name affected organisations, and the number of water systems involved is not public.
+        - The assessment of intent is the agencies' judgement; the government named in the advisories has denied responsibility.
+      remediation: Agencies published detection guidance and a water sector incident response guide. In May 2024 EPA issued an enforcement alert asking drinking water systems to take basic cybersecurity steps and stating that it would increase inspections under the Safe Drinking Water Act.
+    lessons:
+      - {lesson: "Assume a capable intruder may already be present in business networks; design the separation between IT and operational technology accordingly.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Collect and retain logs centrally, and review privileged account use; quiet misuse of valid accounts leaves few other traces.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Keep internet-facing devices such as VPN gateways and firewalls patched, and retire those that are no longer supported.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Maintain and exercise the ability to run essential processes manually or in isolation for an extended period.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [cisa-aa24-038a, cisa-aa23-144a, epa-enforcement-alert-2024, epa-water-cyber]
+    related: ["threat:remote-access-compromise", "threat:legacy-and-unsupported-systems", "threat:supply-chain-compromise", "control:log-management", "control:network-segmentation", "control:it-ot-dmz", "control:multi-factor-authentication", "control:patch-management", "control:ot-network-monitoring", "control:threat-intelligence-sharing", "control:manual-operation-capability", "technology:zero-trust-for-ot", "regulation:epa-cybersecurity-sanitary-survey-memo", "sector:communications", "sector:energy", "org:cisa", "course:water-cyber-threat-landscape"]
+    last_verified: 2026-12-20
+
+  - slug: east-palestine-derailment-2023
+    name: East Palestine train derailment and water concerns (Ohio, 2023)
+    category: Source water contamination
+    summary: On 3 February 2023 a freight train carrying hazardous materials derailed in East Palestine, Ohio. Chemicals and firefighting runoff entered local streams that drain to the Ohio River, prompting extensive testing of private wells, the village water supply and downstream drinking water intakes.
+    date: "2023-02-03"
+    incident_category: Transportation hazardous materials release
+    investigation_status: NTSB investigation complete (probable cause determined in 2024); EPA-led cleanup in a long-term monitoring phase when last checked
+    official_url: "https://www.epa.gov/east-palestine-oh-train-derailment"
+    details:
+      documented_facts:
+        - The NTSB states that on 3 February 2023 the train derailed 38 railcars in East Palestine, that a fire followed, and that responders set a one-mile evacuation zone affecting about 2,000 residents.
+        - EPA states that twenty of the affected cars contained hazardous materials, including vinyl chloride, ethylene glycol, ethylhexyl acrylate, butyl acrylate and isobutylene.
+        - The NTSB states that on 6 February 2023 five vinyl chloride tank cars were deliberately breached and their contents burned (a vent and burn), and that no injuries were reported during the derailment or emergency response.
+        - EPA collected surface water samples in the streams leading from the site towards the Ohio River and supported sampling by Ohio EPA, the Ohio River Valley Water Sanitation Commission and the railroad.
+        - EPA reports that groundwater, surface water and drinking water continue to be sampled as part of long-term monitoring.
+      consequences: Evacuation, contamination of local streams with loss of aquatic life, prolonged community concern about air, soil and water, precautionary monitoring by drinking water utilities along the Ohio River, and a large cleanup.
+      findings:
+        - The NTSB determined that the probable cause of the derailment was the failure of a wheel bearing that overheated and caused an axle to separate.
+        - The NTSB found that the railroad and its contractors failed to communicate relevant expertise and dissenting opinions to the incident commander before the vent and burn.
+        - For water utilities, the event showed the value of river-wide monitoring networks that can track a contaminant plume and give downstream intakes time to act.
+      unknowns:
+        - Results for the village's municipal wells and for private wells are published by Ohio and federal agencies; they are not restated here because they were not individually verified for this entry.
+        - Long-term effects on groundwater and health are the subject of continuing monitoring and study.
+      remediation: Contaminated soil and water were removed under EPA orders, streams were cleaned, and monitoring continues. The NTSB issued safety recommendations on bearing defect detection, tank car standards and emergency response communication.
+    lessons:
+      - {lesson: "Rail lines, highways and pipelines that cross a watershed are potential contaminant sources and belong in source water assessments and emergency plans.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Downstream utilities benefit from shared monitoring and early warning across a river basin, and from knowing how long a spill takes to travel to their intake.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Decide in advance what a utility can do while a plume passes - additional treatment such as activated carbon, intake closure and use of storage.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Publishing test results openly and quickly helps address public concern when contamination is feared.", kind: safety_lesson, evidence_status: verified}
+    sources: [epa-east-palestine, ntsb-east-palestine, epa-source-water]
+    related: ["safety:source-water-protection", "guidance:source-and-intake-protection", "guidance:contamination-warning-and-response", "guidance:alternate-water-supply", "guidance:emergency-communications", "family:volatile-organic-compounds", "chemical:activated-carbon", "material:surface-water", "material:groundwater", "facility:surface-water-intake", "sector:transportation-systems", "sector:chemical", "incident:elk-river-chemical-spill-2014", "technology:real-time-water-quality-sensing"]
+    last_verified: 2026-12-20

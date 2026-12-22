@@ -1,0 +1,59 @@
+table: simulation_models
+items:
+  - slug: supply-disruption
+    name: Treatment outage and storage drawdown (Monte Carlo)
+    category: Monte Carlo simulation
+    summary: A fictional water utility loses part of its treatment capacity for an uncertain time. Compare how treated-water storage, an interconnection with a neighbour, spare capacity and emergency planning change how much demand is still met.
+    details:
+      method: "Monte Carlo simulation over a daily water balance. Each run draws the outage start, depth and duration and daily demand from probability distributions, then tracks stored water and unmet demand."
+      assumptions:
+        - One fictional system with one aggregate demand; demand is normally distributed around a constant mean.
+        - An outage removes a share of the system's own treatment capacity; supply through the interconnection is unaffected.
+        - Recovery is linear over the recovery period; emergency planning shortens the drawn duration.
+        - No hydraulics, pressure, water quality or real facilities - quantities are abstract units.
+      outputs: [Service level (share of demand met), "Storage trajectory with 5th-95th percentile band", Days with unmet demand, Time to refill storage]
+      limitations: "Illustrative only. Real systems have pressure zones, fire-flow reserves, demand management and water quality constraints that are not modelled."
+    sources: [applied-insight-synthetic]
+    last_verified: 2026-12-20
+  - slug: inventory-dynamics
+    name: Treatment chemical inventory and ordering (system dynamics)
+    category: System dynamics
+    summary: A stock-and-flow model of a fictional utility's treatment chemical store shows how delivery delays and a jump in use create inventory swings, and how ordering policy damps them.
+    details:
+      method: "System dynamics: two stocks (inventory on site and orders in transit) integrated with a fixed time step; orders follow an anchor-and-adjust rule."
+      assumptions:
+        - Deterministic; a single step change in daily chemical use (for example after a change in raw water quality).
+        - Deliveries arrive after a fixed delay.
+        - The decision maker corrects a fraction of the inventory gap each day and may or may not account for orders already placed.
+      outputs: [Inventory over time, Orders placed versus use, Peak-to-trough inventory swing, Unmet use]
+      limitations: "A teaching model of ordering dynamics (the bullwhip effect), not a forecast and not a model of any real chemical market."
+    sources: [applied-insight-synthetic]
+    last_verified: 2026-12-20
+  - slug: network-redundancy
+    name: Distribution network redundancy (network science)
+    category: Network science
+    summary: A randomly generated fictional water network with sources, treatment and pumping nodes, storage zones and service areas. See how added redundancy - loops and interconnections - changes the share of service areas that stay supplied when random links are interrupted.
+    details:
+      method: "Graph analysis with random link failures (percolation). Reachability from any source to each service area is evaluated across many random trials."
+      assumptions:
+        - The network is generated from the random seed; it resembles no real system.
+        - Failures are random and independent. The model does not rank, search for or optimise which links to remove.
+        - A service area is supplied if any path from any source remains.
+      outputs: [Share of service areas supplied versus share of links interrupted, Comparison of baseline and added-redundancy networks, Network diagram]
+      limitations: "Connectivity only; pressure, capacity, flow direction and water quality are not modelled."
+    sources: [applied-insight-synthetic]
+    last_verified: 2026-12-20
+  - slug: recovery-queue
+    name: Repair backlog after a freeze event (discrete-event simulation)
+    category: Discrete-event simulation
+    summary: After a fictional cold-weather event, repair crews work through a backlog of main-break work orders. Explore how the number of crews, workforce availability and mutual aid affect how quickly the backlog clears.
+    details:
+      method: "Discrete-event simulation (SimPy): work orders arrive at random, wait for a limited number of crews, and are completed; the event halts repairs for a period."
+      assumptions:
+        - Exponential inter-arrival and repair times.
+        - Workforce availability scales the number of crews.
+        - First-in, first-out; no prioritisation of critical customers.
+      outputs: [Backlog over time, Average and 95th percentile waiting time, Time until the backlog returns to normal]
+      limitations: "A queueing illustration; it does not represent any real utility's work management."
+    sources: [applied-insight-synthetic]
+    last_verified: 2026-12-20

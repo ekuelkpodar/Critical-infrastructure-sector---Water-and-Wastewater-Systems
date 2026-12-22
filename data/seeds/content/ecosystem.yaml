@@ -1,0 +1,291 @@
+# Ecosystem categories of the Water and Wastewater Systems Sector: who does what around the
+# utilities that are classified in NAICS 2213 (Water, Sewage and Other Systems).
+# Crosswalk codes and titles checked on 2026-12-20 against the official 2022 NAICS code file
+# (U.S. Census Bureau). A crosswalk entry means "organisations doing this activity are usually
+# classified here"; most listed industries also serve non-water customers, so their statistics must
+# never be added to water utility totals. The details key `relationship_to_statistics` holds the relationship to NAICS 2213 and to
+# official statistics.
+# Important caveat repeated throughout: most U.S. water and wastewater utilities are government-owned
+# and are therefore largely absent from private-sector business statistics such as County Business Patterns.
+table: industry_categories
+items:
+  - slug: source-water-and-watersheds
+    name: Source water and watersheds
+    category: Water resources
+    summary: The rivers, lakes, reservoirs and aquifers that supply water systems, and the agencies, districts and landowners whose decisions shape their quantity and quality.
+    details:
+      role: Everything a water utility delivers starts as source water. Organisations in this category measure, store, allocate and protect that water before any utility takes it. Their work decides how reliable a supply is in drought and how much treatment it needs.
+      examples: [State water resources agencies, River basin commissions and interstate compact bodies, Watershed councils and conservation districts, Groundwater management districts, Federal water science and reservoir-operating agencies, Land trusts and forest managers in supply watersheds]
+      relationship_to_statistics: Source water management is not part of NAICS 2213, which covers the operation of water supply and sewage systems. It is carried out mainly by government bodies. Where a statistical home exists it is public administration (NAICS 924110), which is outside the scope of most business surveys, so this category has almost no footprint in private-sector statistics.
+    crosswalk:
+      - {system: NAICS2022, code: "924110", title: Administration of Air and Water Resource and Solid Waste Management Programs, note: Government water resource programmes; also covers air and solid waste programmes.}
+    sources: [epa-source-water, usgs-water-resources, census-naics]
+    related: ["segment:water-resources", "material:surface-water", "material:groundwater", "material:snowpack-and-reservoir-storage", "safety:source-water-protection", "facility:raw-water-reservoir-and-dam", "category:federal-agencies", "category:regulators-and-primacy-agencies", "SUPPLIES_CATEGORY category:community-water-systems", "org:usgs", "org:usbr", "RELATED_TO industry:924110"]
+    last_verified: 2026-12-20
+
+  - slug: community-water-systems
+    name: Community water systems
+    category: Drinking water utilities
+    summary: Public water systems that supply the same population year-round - the city, district, investor-owned and association-run systems that most people mean by "the water utility".
+    details:
+      role: Community water systems obtain, treat and deliver drinking water to residents where they live. They are the core operators of the drinking water side of the sector and carry the main regulatory duties under the Safe Drinking Water Act, including water quality monitoring, annual consumer confidence reports and, for those serving more than 3,300 people, risk and resilience assessments and emergency response plans.
+      examples: [Municipal water departments, Independent water authorities and special districts, Investor-owned water utilities, Rural water associations and cooperatives, Homeowner-association and mobile-home-park systems, Tribal utility authorities]
+      relationship_to_statistics: Operating a community water system is the activity described by NAICS 221310 within NAICS 2213. However, most community water systems are owned by local governments, and government-owned establishments are largely outside private-sector business statistics. Counts under NAICS 2213 therefore describe mainly the privately owned minority and should not be read as the size of the sector; EPA's Safe Drinking Water Information System is the complete inventory.
+    crosswalk:
+      - {system: NAICS2022, code: "221310", title: Water Supply and Irrigation Systems, note: Also includes irrigation systems that do not supply drinking water.}
+    sources: [epa-sdwa, epa-sdwis, census-naics, census-govs]
+    related: ["segment:drinking-water", "CLASSIFIED_AS industry:221310", "REGULATED_BY regulation:safe-drinking-water-act", "REGULATED_BY regulation:awia-2018-section-2013", "REGULATED_BY regulation:consumer-confidence-report-rule", "facility:conventional-water-treatment-plant", "facility:transmission-and-distribution-network", "category:non-community-water-systems", "category:wholesale-and-regional-suppliers", "category:private-and-investor-owned-utilities", "category:rural-and-small-systems", "category:regulators-and-primacy-agencies", "DEPENDS_ON_CATEGORY category:chemical-suppliers", "DEPENDS_ON_CATEGORY category:source-water-and-watersheds", "org:awwa", "org:amwa"]
+    last_verified: 2026-12-20
+
+  - slug: non-community-water-systems
+    name: Non-community water systems
+    category: Drinking water utilities
+    summary: Public water systems that serve people where they work, study or visit rather than where they live - for example a school, factory, campground or roadside restaurant with its own well.
+    details:
+      role: These systems make sure that water is safe at places away from home. Non-transient non-community systems regularly serve the same people, such as pupils or employees, and so must control long-term exposure to chemicals as well as microbes. Transient non-community systems serve people passing through and concentrate on acute risks such as microbial contamination and nitrate. Supplying water is a side activity for the organisations that own them.
+      examples: [Schools and childcare centres with their own wells, Factories and office parks, Hospitals and institutions with their own supply, Campgrounds and parks, Restaurants and fuel stations, Churches and community halls]
+      relationship_to_statistics: Non-community systems are almost never classified in NAICS 2213. The owner is classified by its main activity (education, manufacturing, accommodation, food service and so on), so these systems are invisible in water utility business statistics. They appear in EPA's drinking water inventory, which is the appropriate source for counts. No crosswalk code is given for that reason.
+    crosswalk: []
+    sources: [epa-sdwa, epa-sdwis, cdc-drinking-water]
+    related: ["segment:drinking-water", "REGULATED_BY regulation:safe-drinking-water-act", "REGULATED_BY regulation:revised-total-coliform-rule", "REGULATED_BY regulation:ground-water-rule", "facility:groundwater-well-field", "category:community-water-systems", "category:rural-and-small-systems", "category:regulators-and-primacy-agencies", "control:small-system-security-program", "safety:operator-certification"]
+    last_verified: 2026-12-20
+
+  - slug: wholesale-and-regional-suppliers
+    name: Wholesale and regional suppliers
+    category: Drinking water utilities
+    summary: Agencies that develop large water supplies and sell water in bulk to other utilities, which then deliver it to customers.
+    details:
+      role: Wholesalers build and operate the reservoirs, aqueducts, large treatment plants and transmission mains that individual communities could not afford alone, and sell raw or treated water to retail utilities. They give a region economies of scale and shared drought reserves, and they also concentrate dependence, since many retail systems may rely on a single supplier.
+      examples: [Regional water authorities and metropolitan water districts, State water projects, Federal reclamation projects delivering to municipal contractors, Joint powers agencies formed by neighbouring cities, Cities that sell surplus treated water to neighbours]
+      relationship_to_statistics: Wholesale water supply is part of NAICS 221310 within NAICS 2213. Wholesalers are almost always public agencies, so they are largely absent from private-sector business statistics, and their output is an input to retail utilities rather than a separate final service - volumes should not be double-counted.
+    crosswalk:
+      - {system: NAICS2022, code: "221310", title: Water Supply and Irrigation Systems, note: Covers wholesale and retail water supply together.}
+    sources: [epa-sdwis, usbr, census-naics]
+    related: ["segment:drinking-water", "segment:water-resources", "CLASSIFIED_AS industry:221310", "SUPPLIES_CATEGORY category:community-water-systems", "DEPENDS_ON_CATEGORY category:source-water-and-watersheds", "facility:raw-water-reservoir-and-dam", "facility:transmission-and-distribution-network", "guidance:redundancy-and-interconnections", "guidance:alternate-water-supply", "org:amwa", "org:usbr"]
+    last_verified: 2026-12-20
+
+  - slug: wastewater-utilities
+    name: Wastewater utilities
+    category: Wastewater utilities
+    summary: The agencies that own and operate sewers, lift stations and treatment plants - in Clean Water Act terms, publicly owned treatment works.
+    details:
+      role: Wastewater utilities collect sewage, treat it to the limits in their discharge permits, manage the resulting biosolids and, increasingly, recover water, energy and nutrients. They also regulate industrial discharges into their sewers through pretreatment programmes.
+      examples: [Municipal sewer departments, Regional sanitation and sewerage districts, Combined water and sewer authorities, Clean water agencies and water reclamation districts, Small community lagoon and package-plant systems, Contract operators of publicly owned plants]
+      relationship_to_statistics: Operating sewer systems and sewage treatment plants is NAICS 221320 within NAICS 2213. Wastewater service is even more predominantly government-owned than drinking water, so private-sector statistics for NAICS 2213 capture only a small part of it. EPA's Clean Watersheds Needs Survey and discharge permit data give the fuller picture.
+    crosswalk:
+      - {system: NAICS2022, code: "221320", title: Sewage Treatment Facilities, note: Covers sewer systems and sewage treatment; privately operated establishments only in business statistics.}
+    sources: [epa-npdes, epa-cwns, census-naics, census-govs]
+    related: ["segment:wastewater", "segment:biosolids-and-resource-recovery", "CLASSIFIED_AS industry:221320", "REGULATED_BY regulation:clean-water-act", "REGULATED_BY regulation:npdes-program", "REGULATED_BY regulation:pretreatment-program", "facility:wastewater-treatment-plant", "facility:wastewater-collection-system", "facility:lift-station", "category:stormwater-utilities", "category:regulators-and-primacy-agencies", "DEPENDS_ON_CATEGORY category:chemical-suppliers", "DEPENDS_ON_CATEGORY category:equipment-and-technology-suppliers", "org:nacwa", "org:wef"]
+    last_verified: 2026-12-20
+
+  - slug: stormwater-utilities
+    name: Stormwater utilities
+    category: Wastewater utilities
+    summary: Local government programmes that manage runoff, drainage and urban flood risk, sometimes organised as a dedicated utility funded by a stormwater fee.
+    details:
+      role: Stormwater programmes maintain storm drains, channels, basins and green infrastructure, control pollution carried by runoff under municipal stormwater permits, and plan drainage improvements. Where a city has combined sewers the stormwater and wastewater functions are closely tied.
+      examples: [City stormwater utilities and public works departments, County drainage and flood control districts, Regional stormwater authorities, Combined sewer agencies running overflow control programmes]
+      relationship_to_statistics: Stormwater management is not separately identified in NAICS 2213 and is normally a general local government function, counted in government finance and employment statistics rather than business statistics. No industry code describes it cleanly, so no crosswalk is given.
+    crosswalk: []
+    sources: [epa-npdes, epa-green-infrastructure, census-govs]
+    related: ["segment:stormwater", "facility:stormwater-system", "facility:combined-sewer-system", "REGULATED_BY regulation:npdes-program", "REGULATED_BY regulation:cso-control-policy", "material:stormwater-runoff", "guidance:flood-preparedness", "category:wastewater-utilities", "category:regulators-and-primacy-agencies", "category:engineering-and-construction"]
+    last_verified: 2026-12-20
+
+  - slug: private-and-investor-owned-utilities
+    name: Private and investor-owned utilities
+    category: Ownership models
+    summary: Water and wastewater utilities owned by private companies, from publicly traded multi-state groups to small local firms, whose rates are regulated by state public utility commissions.
+    details:
+      role: Investor-owned utilities provide the same services as public ones but raise capital from shareholders and lenders and recover costs through rates approved by a state commission. Private companies also operate publicly owned systems under contract and acquire small systems that struggle to stay viable on their own.
+      examples: [Publicly traded water utility holding companies, Privately held regional water companies, Contract operations and maintenance firms, Small developer-owned water and sewer companies]
+      relationship_to_statistics: These are the establishments that private-sector statistics for NAICS 2213 actually measure. They serve a minority of U.S. customers, so NAICS 2213 business data describe this ownership group far better than they describe the sector as a whole. Publicly traded companies in the group also publish audited filings with the Securities and Exchange Commission.
+    crosswalk:
+      - {system: NAICS2022, code: "221310", title: Water Supply and Irrigation Systems, note: Privately owned water utilities.}
+      - {system: NAICS2022, code: "221320", title: Sewage Treatment Facilities, note: Privately owned or privately operated wastewater facilities.}
+    sources: [census-naics, census-cbp, epa-sdwis]
+    related: ["CLASSIFIED_AS industry:221310", "CLASSIFIED_AS industry:221320", "CLASSIFIED_AS industry:2213", "segment:drinking-water", "segment:wastewater", "category:community-water-systems", "category:wastewater-utilities", "category:financing-institutions", "category:regulators-and-primacy-agencies", "org:nawc", "org:american-water", "org:essential-utilities", "org:california-water-service-group", "org:american-states-water", "org:sjw-group", "org:veolia"]
+    last_verified: 2026-12-20
+
+  - slug: rural-and-small-systems
+    name: Rural and small systems
+    category: Ownership models
+    summary: The very large number of small water and wastewater systems that serve villages, rural areas and small developments, together with the assistance organisations that support them.
+    details:
+      role: Small systems deliver the same public health protection as large ones with far fewer staff and a small customer base to share the cost. Technical assistance providers, circuit riders and training programmes help them with operations, compliance, finance, emergency response and, increasingly, basic cybersecurity.
+      examples: [Rural water districts and associations, Small-town water and sewer departments, Mobile-home-park and subdivision systems, State rural water associations, Regional technical assistance partnerships, Contract and circuit-rider operators]
+      relationship_to_statistics: Small systems that are separately organised private entities fall in NAICS 221310 or 221320, but many are government-owned or are run by organisations classified elsewhere, so they are poorly represented in NAICS 2213 business statistics. EPA's system inventories, which classify systems by population served, are the reliable source.
+    crosswalk:
+      - {system: NAICS2022, code: "221310", title: Water Supply and Irrigation Systems, note: Only separately organised private or cooperative systems appear in business statistics.}
+      - {system: NAICS2022, code: "221320", title: Sewage Treatment Facilities, note: Only separately organised private systems appear in business statistics.}
+    sources: [epa-sdwis, nrwa, epa-water-resilience, census-naics]
+    related: ["segment:drinking-water", "segment:decentralized-systems", "control:small-system-security-program", "guidance:small-system-resilience", "course:cyber-hygiene-for-small-systems", "safety:operator-certification", "material:skilled-workforce", "category:community-water-systems", "category:non-community-water-systems", "category:tribal-systems", "category:financing-institutions", "org:nrwa", "org:rcap", "org:usda-rural-development", "CLASSIFIED_AS industry:221310"]
+    last_verified: 2026-12-20
+
+  - slug: tribal-systems
+    name: Tribal systems
+    category: Ownership models
+    summary: Water and wastewater systems that serve American Indian and Alaska Native communities, operated by tribal governments and tribal utility authorities with support from federal programmes.
+    details:
+      role: Tribal utilities provide drinking water and sanitation on tribal lands, often across large, sparsely populated areas. Tribes are sovereign governments; EPA generally implements the Safe Drinking Water Act and Clean Water Act programmes directly in Indian country unless a tribe has been approved to run a programme itself. The Indian Health Service builds sanitation facilities and several federal agencies provide funding and technical help.
+      examples: [Tribal utility authorities, Tribal public works and environmental departments, Alaska Native village water and sewer systems, Inter-tribal technical assistance organisations, Federal sanitation facilities construction programmes]
+      relationship_to_statistics: Tribal systems are government operations and are generally not captured in private-sector NAICS 2213 statistics. No industry code is given because tribal government activity is outside the business classifications used elsewhere in this Atlas; federal programme data and EPA inventories are the relevant sources.
+    crosswalk: []
+    sources: [epa-sdwa, epa-srf, epa-water-resilience]
+    related: ["segment:drinking-water", "segment:wastewater", "segment:decentralized-systems", "category:rural-and-small-systems", "category:federal-agencies", "category:financing-institutions", "guidance:small-system-resilience", "REGULATED_BY regulation:safe-drinking-water-act", "REGULATED_BY regulation:clean-water-act", "org:indian-health-service", "org:epa", "org:rcap", "org:usda-rural-development"]
+    last_verified: 2026-12-20
+
+  - slug: regulators-and-primacy-agencies
+    name: Regulators and primacy agencies
+    category: Government and oversight
+    summary: The federal, state, territorial and tribal agencies that set and enforce drinking water and clean water requirements, plus the state commissions that regulate private utility rates.
+    details:
+      role: EPA writes national regulations. States that hold primacy for drinking water, and states authorised to issue discharge permits, carry out most day-to-day oversight - reviewing plans, issuing permits, inspecting systems, certifying operators and laboratories, and enforcing. State public utility commissions set the rates and service standards of investor-owned utilities. Local health departments often regulate small systems and septic systems.
+      examples: [State drinking water programmes, State clean water and permitting agencies, EPA regional offices, State public utility commissions, Local and county health departments, State operator and laboratory certification boards]
+      relationship_to_statistics: Regulators are not part of NAICS 2213; they oversee it. Their activity is public administration, classified in NAICS 924110, which is outside the scope of business surveys. They matter to the statistics because the authoritative inventories of water systems and permitted facilities come from their compliance databases rather than from business registers.
+    crosswalk:
+      - {system: NAICS2022, code: "924110", title: Administration of Air and Water Resource and Solid Waste Management Programs, note: Government environmental and water programmes; public utility commissions are classified elsewhere in public administration.}
+    sources: [epa-sdwa, epa-cwa, asdwa, census-naics]
+    related: ["regulation:state-primacy", "regulation:safe-drinking-water-act", "regulation:clean-water-act", "regulation:npdes-program", "regulation:epa-cybersecurity-sanitary-survey-memo", "safety:operator-certification", "category:federal-agencies", "category:community-water-systems", "category:wastewater-utilities", "category:laboratories", "org:epa", "org:epa-office-of-water", "org:asdwa", "RELATED_TO industry:924110"]
+    last_verified: 2026-12-20
+
+  - slug: federal-agencies
+    name: Federal agencies
+    category: Government and oversight
+    summary: The national agencies that regulate, fund, measure, protect and support water and wastewater systems.
+    details:
+      role: EPA is the Sector Risk Management Agency for the Water and Wastewater Systems Sector as well as its environmental regulator. Other agencies contribute cybersecurity and infrastructure protection (CISA), water science (U.S. Geological Survey), storage and delivery projects (Bureau of Reclamation and U.S. Army Corps of Engineers), public health (Centers for Disease Control and Prevention), emergency management (FEMA), standards (NIST), rural and tribal funding (USDA Rural Development and the Indian Health Service) and energy efficiency research (Department of Energy).
+      examples: [Environmental regulator and Sector Risk Management Agency, Cybersecurity and infrastructure security agency, Water science and monitoring agencies, Reservoir and project operating agencies, Public health agencies, Emergency management agencies, Rural and tribal infrastructure funders]
+      relationship_to_statistics: Federal agencies are outside NAICS 2213. They are public administration, and where their water role is environmental it corresponds to NAICS 924110. They produce most of the public data this Atlas uses to describe the sector, precisely because business statistics alone miss government-owned utilities.
+    crosswalk:
+      - {system: NAICS2022, code: "924110", title: Administration of Air and Water Resource and Solid Waste Management Programs, note: Applies to environmental and water resource programmes only; other federal roles are classified elsewhere in public administration.}
+    sources: [cisa-water-sector, epa-water-sector-plan, cisa-sectors, census-naics]
+    related: ["regulation:ppd-21-nsm-22", "regulation:safe-drinking-water-act", "regulation:clean-water-act", "category:regulators-and-primacy-agencies", "category:information-sharing-organizations", "category:financing-institutions", "category:research-and-academia", "org:epa", "org:cisa", "org:usgs", "org:usbr", "org:usace", "org:cdc", "org:fema", "org:nist", "org:doe-water", "org:usda-rural-development", "org:indian-health-service", "org:gcc-water", "sector:water-and-wastewater", "RELATED_TO industry:924110"]
+    last_verified: 2026-12-20
+
+  - slug: sector-associations
+    name: Sector associations
+    category: Associations and knowledge
+    summary: Membership organisations that represent utilities, professionals and state regulators, and that produce much of the sector's standards, training and guidance.
+    details:
+      role: Associations develop consensus standards and manuals of practice, train and certify the workforce, publish research and guidance, represent members in policy discussions and coordinate with government on security and resilience through the Water Sector Coordinating Council. For small utilities in particular they are a main source of practical help.
+      examples: [Drinking water professional associations, Wastewater and water environment federations, Associations of large publicly owned utilities, Rural water associations, Associations of state drinking water administrators, Associations of investor-owned water companies, Civil engineering societies]
+      relationship_to_statistics: Associations are not NAICS 2213 establishments. They are classified with business, professional and civic organisations, for which no code is included in this Atlas's taxonomy, so no crosswalk is given. Their membership data and surveys can complement official statistics but are not official statistics themselves.
+    crosswalk: []
+    sources: [awwa, wef, amwa, nacwa, nrwa, asdwa]
+    related: ["org:awwa", "org:wef", "org:amwa", "org:nacwa", "org:nrwa", "org:asdwa", "org:nawc", "org:wateruse", "org:us-water-alliance", "org:asce", "org:wscc", "org:iwa", "regulation:awwa-cybersecurity-guidance", "regulation:awwa-j100", "regulation:awwa-g430", "regulation:awwa-g440", "category:information-sharing-organizations", "category:research-and-academia", "material:skilled-workforce"]
+    last_verified: 2026-12-20
+
+  - slug: equipment-and-technology-suppliers
+    name: Equipment and technology suppliers
+    category: Suppliers and services
+    summary: Manufacturers and distributors of the pumps, pipes, valves, meters, treatment equipment, instruments and control systems that water systems are built from.
+    details:
+      role: Suppliers design and make the physical and digital components of water infrastructure and often maintain them in service. Their products determine what is technically possible for utilities, and their lead times, product security and long-term support are part of every utility's supply chain and cyber risk.
+      examples: [Pump and motor manufacturers, Pipe and fitting manufacturers, Valve and hydrant makers, Water meter and metering-network providers, Membrane and treatment equipment makers, Instrumentation and analyser makers, Control system and SCADA vendors, Waterworks distributors]
+      relationship_to_statistics: Suppliers are outside NAICS 2213; they sell to it. They are spread across several manufacturing industries, each of which also serves other markets such as energy, buildings and general industry, so their statistics cannot be attributed to the water sector. Automation and software vendors fall in further industries not listed here.
+    crosswalk:
+      - {system: NAICS2022, code: "333914", title: "Measuring, Dispensing, and Other Pumping Equipment Manufacturing", note: Includes water and wastewater pumps along with many other pump types.}
+      - {system: NAICS2022, code: "333310", title: Commercial and Service Industry Machinery Manufacturing, note: Includes water treatment equipment among a wide range of other machinery.}
+      - {system: NAICS2022, code: "334513", title: "Instruments and Related Products Manufacturing for Measuring, Displaying, and Controlling Industrial Process Variables", note: Process instruments and controllers used across all process industries.}
+      - {system: NAICS2022, code: "334514", title: Totalizing Fluid Meter and Counting Device Manufacturing, note: Includes water meters along with other meters and counters.}
+      - {system: NAICS2022, code: "331210", title: Iron and Steel Pipe and Tube Manufacturing from Purchased Steel, note: Pipe for many uses; only part is waterworks pipe.}
+      - {system: NAICS2022, code: "326122", title: Plastics Pipe and Pipe Fitting Manufacturing, note: Plastic pipe for water, sewer, drainage and other uses.}
+    sources: [census-naics, nsf-ansi-60-61, epa-water-cyber]
+    related: ["SUPPLIES_CATEGORY category:community-water-systems", "SUPPLIES_CATEGORY category:wastewater-utilities", "material:pumps-and-motors", "material:pipe-and-fittings", "material:membranes-and-filter-media", "material:instrumentation-and-control-components", "material:replacement-parts-and-spares", "threat:supply-chain-compromise", "threat:third-party-and-vendor-risk", "control:supplier-risk-management", "control:secure-vendor-access", "guidance:supply-chain-resilience", "regulation:nsf-ansi-60-61", "regulation:isa-iec-62443", "org:xylem", "org:pentair", "org:badger-meter", "org:mueller-water-products", "org:core-and-main", "org:evoqua", "RELATED_TO industry:333914", "RELATED_TO industry:334514", "RELATED_TO industry:326122", "sector:critical-manufacturing"]
+    last_verified: 2026-12-20
+
+  - slug: chemical-suppliers
+    name: Chemical suppliers
+    category: Suppliers and services
+    summary: Producers and distributors of the treatment chemicals that water and wastewater plants need every day, such as disinfectants, coagulants and chemicals for pH and corrosion control.
+    details:
+      role: Most treatment plants cannot meet their regulatory requirements for long without regular chemical deliveries. Suppliers manufacture, certify, transport and deliver those chemicals, which makes them one of the sector's most important dependencies and the main link between the Water Sector and the Chemical Sector.
+      examples: [Chlor-alkali producers supplying chlorine and sodium hydroxide, Sodium hypochlorite manufacturers and regional bleach producers, Coagulant and polymer manufacturers, Lime and soda ash suppliers, Activated carbon producers, Chemical distributors and bulk delivery carriers, Carbon dioxide and industrial gas suppliers]
+      relationship_to_statistics: Chemical suppliers are outside NAICS 2213. They belong to chemical manufacturing and wholesale industries, of which only NAICS 325998 is included in this Atlas's taxonomy; the basic chemicals most used in water treatment are made in other chemical industries covered by the companion Chemical Intelligence Atlas. Water treatment is a small share of the market for most of these products, so chemical industry statistics must not be attributed to the water sector.
+    crosswalk:
+      - {system: NAICS2022, code: "325998", title: All Other Miscellaneous Chemical Product and Preparation Manufacturing, note: A residual industry that includes some water treatment compounds; most bulk treatment chemicals are classified in other chemical industries.}
+    sources: [census-naics, nsf-ansi-60-61, epa-water-resilience]
+    related: ["SUPPLIES_CATEGORY category:community-water-systems", "SUPPLIES_CATEGORY category:wastewater-utilities", "material:treatment-chemicals", "material:activated-carbon-supply", "material:carbon-dioxide-supply", "family:disinfectants", "family:coagulants-and-flocculants", "family:ph-and-corrosion-control", "chemical:chlorine", "chemical:sodium-hypochlorite", "safety:chemical-handling-and-storage", "guidance:chemical-delivery-security", "guidance:supply-chain-resilience", "regulation:nsf-ansi-60-61", "org:ecolab", "org:nsf", "RELATED_TO industry:325998", "sector:chemical"]
+    last_verified: 2026-12-20
+
+  - slug: engineering-and-construction
+    name: Engineering and construction
+    category: Suppliers and services
+    summary: Consulting engineers, contractors and programme managers that plan, design, build and rehabilitate water and wastewater infrastructure.
+    details:
+      role: Few utilities design or build major facilities themselves. Engineering firms prepare master plans, designs, hydraulic models, risk and resilience assessments and control system designs; contractors build treatment plants and lay and rehabilitate pipelines. Decisions made at design stage fix much of a facility's safety, resilience and cybersecurity for decades.
+      examples: [Consulting engineering firms, Design-build and construction management firms, Pipeline and utility contractors, Trenchless rehabilitation specialists, Systems integrators for instrumentation and control, Owner's advisers and programme managers]
+      relationship_to_statistics: Engineering and construction firms are outside NAICS 2213. Water and sewer line construction has its own industry, NAICS 237110, which is the closest statistical indicator of capital work for the sector. Engineering Services (NAICS 541330) covers all engineering disciplines and markets, so only an unknown fraction relates to water.
+    crosswalk:
+      - {system: NAICS2022, code: "237110", title: Water and Sewer Line and Related Structures Construction, note: "Includes water and sewage treatment plant, pumping station and pipeline construction."}
+      - {system: NAICS2022, code: "541330", title: Engineering Services, note: All engineering disciplines and client sectors; not water-specific.}
+    sources: [census-naics, asce-report-card, epa-dwinsa]
+    related: ["SUPPLIES_CATEGORY category:community-water-systems", "SUPPLIES_CATEGORY category:wastewater-utilities", "CLASSIFIED_AS industry:237110", "RELATED_TO industry:541330", "control:cyber-informed-capital-planning", "guidance:asset-management", "technology:hydraulic-modeling", "technology:gis", "regulation:ten-states-standards", "category:financing-institutions", "category:equipment-and-technology-suppliers", "org:aecom", "org:jacobs", "org:tetra-tech", "org:black-and-veatch", "org:asce"]
+    last_verified: 2026-12-20
+
+  - slug: laboratories
+    name: Laboratories
+    category: Suppliers and services
+    summary: Utility, state and commercial laboratories that analyse water and wastewater samples for compliance, process control and public health protection.
+    details:
+      role: Laboratories turn samples into the results that show whether water is safe and permits are met. Drinking water compliance samples must be analysed by laboratories certified by the state or EPA using approved methods. State public health and environmental laboratories also provide reference testing and emergency response capacity, and some laboratories support wastewater-based disease surveillance.
+      examples: [Utility in-house laboratories, Commercial environmental testing laboratories, State public health and environmental laboratories, University and research laboratories, Product testing and certification laboratories]
+      relationship_to_statistics: Independent commercial laboratories are outside NAICS 2213 and are classified in NAICS 541380, an industry that tests many things besides water. A laboratory run by a utility is counted as part of that utility, and state laboratories are part of government, so no single statistic measures water testing capacity.
+    crosswalk:
+      - {system: NAICS2022, code: "541380", title: Testing Laboratories and Services, note: All kinds of testing laboratories; environmental water testing is one part.}
+    sources: [epa-dwreginfo, census-naics, cdc-nwss]
+    related: ["facility:water-quality-laboratory", "technology:lims", "technology:wastewater-based-epidemiology", "safety:sampling-and-laboratory-quality", "material:laboratory-supplies", "control:water-quality-surveillance", "regulation:ucmr", "regulation:revised-total-coliform-rule", "SUPPLIES_CATEGORY category:community-water-systems", "SUPPLIES_CATEGORY category:wastewater-utilities", "category:regulators-and-primacy-agencies", "org:cdc", "org:nsf", "RELATED_TO industry:541380"]
+    last_verified: 2026-12-20
+
+  - slug: financing-institutions
+    name: Financing institutions
+    category: Finance
+    summary: The programmes and markets that supply capital for water infrastructure - state revolving funds, federal loan and grant programmes, the municipal bond market and private investors.
+    details:
+      role: Water infrastructure is capital-intensive and long-lived, so utilities borrow to build and repay from rates over decades. State revolving funds, capitalised by federal grants and state matches, offer below-market loans and some subsidy. Federal programmes add long-term credit (WIFIA) and rural and tribal grants and loans. The municipal bond market funds a large share of public utility investment, and investor-owned utilities raise equity and debt in capital markets.
+      examples: [Drinking Water and Clean Water State Revolving Fund programmes, State infrastructure finance authorities, Federal water infrastructure credit programmes, Rural development water and waste programmes, Municipal bond underwriters and rating agencies, Infrastructure investors and commercial lenders]
+      relationship_to_statistics: Financing institutions are outside NAICS 2213 and outside this Atlas's taxonomy, so no crosswalk is given. They matter to interpretation - capital spending by government-owned utilities is recorded in government finance statistics, not in private-sector NAICS 2213 data.
+    crosswalk: []
+    sources: [epa-srf, epa-wifia, epa-dwinsa, epa-cwns, cbo-infrastructure]
+    related: ["regulation:srf-programs", "regulation:wifia", "regulation:iija-water-provisions", "guidance:financial-resilience", "guidance:asset-management", "control:cyber-informed-capital-planning", "course:water-infrastructure-finance", "category:community-water-systems", "category:wastewater-utilities", "category:rural-and-small-systems", "category:tribal-systems", "category:federal-agencies", "org:epa-office-of-water", "org:usda-rural-development", "sector:financial-services"]
+    last_verified: 2026-12-20
+
+  - slug: research-and-academia
+    name: Research and academia
+    category: Associations and knowledge
+    summary: Universities, research foundations, national laboratories and agency research programmes that study water treatment, water quality, infrastructure, security and management.
+    details:
+      role: Research organisations develop and test new treatment technologies, study contaminants and health effects, improve asset management and resilience methods, and train the engineers and scientists the sector employs. Utility-funded research foundations connect that work to operating needs.
+      examples: [Utility-supported research foundations, University water research centres and institutes, Federal agency research offices and national laboratories, State water resources research institutes, International research and professional networks]
+      relationship_to_statistics: Research organisations are outside NAICS 2213. Independent research establishments are classified in NAICS 541715, which spans all physical, engineering and life sciences, while universities are classified in education. Their output is measured here through publication data, not industry statistics.
+    crosswalk:
+      - {system: NAICS2022, code: "541715", title: "Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)", note: All scientific fields; water research is a small part.}
+    sources: [water-research-foundation, openalex, census-naics]
+    related: ["org:water-research-foundation", "org:usgs", "org:doe-water", "org:nist", "org:iwa", "org:who", "technology:pfas-treatment-technologies", "technology:ai-and-machine-learning", "technology:digital-twins", "family:emerging-contaminants", "category:sector-associations", "category:federal-agencies", "category:laboratories", "RELATED_TO industry:541715"]
+    last_verified: 2026-12-20
+
+  - slug: information-sharing-organizations
+    name: Information-sharing organizations
+    category: Security and resilience
+    summary: The bodies through which utilities and government exchange threat information, coordinate security policy and help one another in emergencies.
+    details:
+      role: No utility sees the whole threat picture alone. The Water Information Sharing and Analysis Center distributes threat and incident information to members. The Water Sector Coordinating Council (utilities and associations) and the Water Government Coordinating Council (federal, state and other government partners) are the sector's formal partnership bodies for security and resilience. Water and Wastewater Agency Response Networks provide utility-to-utility mutual aid within states, and state fusion centres and federal agencies share alerts and advisories.
+      examples: [Sector information sharing and analysis centres, Sector and government coordinating councils, Utility mutual aid and assistance networks, State fusion centres and emergency management agencies, Federal cybersecurity advisory services]
+      relationship_to_statistics: These organisations are outside NAICS 2213 and have no meaningful industry classification, so no crosswalk is given. Their value to the Atlas is qualitative - they are the channels through which defensive guidance reaches utilities.
+    crosswalk: []
+    sources: [waterisac, cisa-water-sector, epa-warn, epa-water-sector-plan]
+    related: ["control:threat-intelligence-sharing", "control:incident-reporting", "control:mutual-aid-agreements", "guidance:mutual-aid-networks", "regulation:waterisac-fundamentals", "regulation:ppd-21-nsm-22", "regulation:circia", "incident:volt-typhoon-advisories", "category:sector-associations", "category:federal-agencies", "org:waterisac", "org:wscc", "org:gcc-water", "org:cisa", "org:epa", "sector:water-and-wastewater"]
+    last_verified: 2026-12-20
+
+  - slug: customers-and-communities
+    name: Customers and communities
+    category: Customers
+    summary: The households, businesses, institutions and other critical infrastructure that depend on water and wastewater service, and whose bills and trust sustain it.
+    details:
+      role: Customers pay for the system through rates, shape demand through how they use water, and are the people protected by every safeguard in it. Some customers are themselves critical - hospitals, dialysis centres, power plants, food processors, data centres and firefighters cannot function without water - which is why the sector is treated as a lifeline for other sectors. Clear public communication during incidents and affordable access for low-income households are part of the service.
+      examples: [Residential customers, Hospitals and care facilities, Schools and public buildings, Commercial and industrial users, Power generation and other critical infrastructure, Fire services, Agricultural and landscape irrigators, Households on private wells and septic systems]
+      relationship_to_statistics: Customers are outside NAICS 2213; they are every other industry and household in the economy. Their water use is measured in U.S. Geological Survey water-use estimates and utility billing data rather than in industry statistics, and what they pay appears in consumer price data for water and sewerage services.
+    crosswalk: []
+    sources: [usgs-water-use, epa-watersense, bls-cpi, cdc-drinking-water]
+    related: ["guidance:boil-water-and-public-notification", "guidance:emergency-communications", "control:public-notification-coordination", "regulation:consumer-confidence-report-rule", "safety:legionella-and-premise-plumbing", "safety:cross-connection-control", "technology:ami-smart-metering", "technology:billing-and-cis", "segment:decentralized-systems", "course:water-use-and-conservation", "course:cross-sector-dependencies", "category:community-water-systems", "category:wastewater-utilities", "sector:healthcare-and-public-health", "sector:energy", "sector:emergency-services", "sector:food-and-agriculture"]
+    last_verified: 2026-12-20

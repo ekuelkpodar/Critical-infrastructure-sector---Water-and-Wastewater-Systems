@@ -1,0 +1,944 @@
+table: threat_categories
+items:
+  - slug: ransomware
+    name: Ransomware
+    category: Extortion and disruption
+    summary: Ransomware is malicious software that makes systems or data unusable, usually by encrypting them, so that criminals can demand payment. For a water or wastewater utility it most often hits business systems first, but it can also take away the operator's view of the plant and force a move to manual operation.
+    details:
+      business_consequences:
+        - Loss of billing, customer service, email and work order systems, sometimes for weeks
+        - Loss of view or loss of control if SCADA servers or operator workstations share the affected network, leading to manual operation
+        - Precautionary disconnection of control systems from business systems while the extent of the intrusion is established
+        - Delays to regulatory reporting and laboratory data handling when supporting systems are unavailable
+        - Exposure of customer and employee information, with notification duties
+        - Recovery cost and loss of public confidence, even when water quality was never affected
+      defensive_principles:
+        - Assume business IT could be lost and design treatment and pumping to keep running safely without it
+        - Limit how far an intrusion can spread through separation of IT and OT and least privilege
+        - Make recovery dependable through backups an intruder cannot reach or alter
+        - Keep the ability to operate by hand, and practise it
+        - Decide in advance who has authority to isolate networks
+      prevention:
+        - Require multifactor authentication for remote access, email and privileged accounts
+        - Fix known exploited vulnerabilities on internet-facing systems promptly
+        - Separate the control system network from the business network and restrict the connections between them
+        - Reduce exposure to malicious email and train staff to report it
+        - Keep offline, tested copies of data, control logic, HMI projects and system images
+      detection:
+        - Centralise logs and alert on unusual authentication and administrative activity
+        - Watch for unexpected large-scale file changes or data transfers
+        - Monitor the IT/OT boundary for traffic that does not match approved flows
+        - Use endpoint protection on business systems, and on OT hosts where it is operationally suitable and tested
+      incident_response:
+        - Activate the incident response plan and establish clear leadership early
+        - Isolate affected systems, involving operations staff in any decision that touches treatment or pumping
+        - Move to manual operation under existing procedures if view or control is unreliable
+        - Confirm water quality through sampling and independent instruments and coordinate with the primacy agency
+        - Preserve evidence and report to CISA, the FBI and WaterISAC as planned, and meet any regulatory notification duties
+      recovery:
+        - Restore in a priority order agreed beforehand, with control and monitoring functions first
+        - Rebuild or verify systems from known-good images before reconnecting them
+        - Reset credentials that may have been exposed
+        - Return to automatic operation step by step, checking instruments and setpoints
+        - Review lessons learned and update plans
+      workforce_education:
+        - How to recognise and report suspicious messages and system behaviour
+        - What to do, and not do, when a ransom note or unusual lockout appears
+        - Manual operating procedures and paper-based fallbacks for billing and customer contact
+      guidance:
+        - CISA StopRansomware Guide
+        - EPA Cybersecurity for the Water Sector resources, including incident response guidance
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - WaterISAC Cybersecurity Fundamentals for Water and Wastewater Utilities
+        - NIST SP 800-82 Rev. 3 for OT considerations
+    sources: [cisa-stopransomware, epa-water-cyber, cisa-cpg, waterisac, nist-sp-800-82r3]
+    related:
+      - threat:phishing-and-social-engineering
+      - threat:remote-access-compromise
+      - threat:default-and-weak-credentials
+      - technology:billing-and-cis
+      - technology:enterprise-it
+      - technology:scada
+      - incident:post-rock-kansas-2019
+      - incident:american-water-2024
+      - incident:arkansas-city-2024
+      - "MITIGATED_BY control:backup-and-restore"
+      - "MITIGATED_BY control:network-segmentation"
+      - "MITIGATED_BY control:it-ot-dmz"
+      - "MITIGATED_BY control:multi-factor-authentication"
+      - "MITIGATED_BY control:incident-response-plan"
+      - "MITIGATED_BY control:manual-operation-capability"
+      - "MITIGATED_BY control:system-rebuild-and-golden-images"
+      - "GUIDED_BY regulation:cisa-cpgs"
+      - "GUIDED_BY regulation:waterisac-fundamentals"
+    last_verified: 2026-12-20
+
+  - slug: phishing-and-social-engineering
+    name: Phishing and social engineering
+    category: Social engineering
+    summary: Phishing and social engineering use deceptive emails, texts, phone calls or websites to trick people into giving up passwords, opening harmful files or doing something they should not. Utilities are frequent targets because staff lists, board minutes and contracts are often public.
+    details:
+      business_consequences:
+        - Stolen usernames and passwords that open the way to further intrusion
+        - Malware introduced onto business computers, and from there a possible path towards control systems
+        - Fraudulent payments or changes to bank details
+        - Disclosure of customer, employee or operational information
+        - Staff time lost to clean-up, and reduced public trust if customers receive messages that appear to come from the utility
+      defensive_principles:
+        - Expect that some deceptive messages will get through and that someone will eventually be fooled
+        - Make one mistaken click insufficient to cause serious harm
+        - Encourage fast, blame-free reporting
+        - Keep operators' control system accounts and devices separate from email and web browsing
+      prevention:
+        - Use email authentication and filtering to reduce spoofed and malicious messages
+        - Require multifactor authentication, phishing-resistant where feasible
+        - Verify requests for payments, credentials or remote access through a separate, known channel
+        - Do not read email or browse the web on control system workstations
+        - Limit what staff and system information is published beyond what transparency rules require
+      detection:
+        - Give staff a simple way to report suspicious messages and act on reports quickly
+        - Monitor for logins from unusual locations or devices
+        - Alert on new mail-forwarding rules and similar account changes
+      incident_response:
+        - Remove the malicious message from other mailboxes
+        - Reset affected credentials and end active sessions
+        - Check for follow-on activity from the affected account, including any remote access it holds
+        - Warn customers through official channels if they are being impersonated
+      recovery:
+        - Restore or rebuild affected devices
+        - Review the access granted to the compromised account
+        - Share what happened with staff as a learning example
+      workforce_education:
+        - Common signs of deceptive messages, including urgency and unusual requests
+        - Callers who pose as vendors, regulators or IT support and ask for access
+        - Reporting promptly even after clicking
+        - Extra care for operators, engineers and finance staff, whose access is most valuable
+      guidance:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - WaterISAC Cybersecurity Fundamentals for Water and Wastewater Utilities
+        - AWWA Cybersecurity Guidance and Assessment Tool
+        - NIST Cybersecurity Framework 2.0
+    sources: [cisa-cpg, waterisac, awwa-cyber, nist-csf-2]
+    related:
+      - threat:business-email-compromise
+      - threat:ransomware
+      - threat:remote-access-compromise
+      - technology:enterprise-it
+      - course:cyber-hygiene-for-small-systems
+      - "MITIGATED_BY control:security-awareness-training"
+      - "MITIGATED_BY control:multi-factor-authentication"
+      - "MITIGATED_BY control:least-privilege"
+      - "MITIGATED_BY control:endpoint-detection"
+      - "MITIGATED_BY control:incident-reporting"
+      - "GUIDED_BY regulation:cisa-cpgs"
+    last_verified: 2026-12-20
+
+  - slug: remote-access-compromise
+    name: Remote access compromise
+    category: Unauthorised access
+    summary: Remote access compromise is the misuse of the tools that let staff, on-call operators and vendors reach utility systems from elsewhere. Remote access is valuable to utilities with small teams and many unstaffed sites, which is why weakly protected remote access is one of the sector's most discussed risks.
+    details:
+      business_consequences:
+        - An unauthorised person seeing, or being able to change, operator screens and setpoints
+        - Precautionary shutdown of remote access, leaving on-call staff to attend sites in person
+        - A stepping stone from one system to others that trust it
+        - Reporting obligations, public concern and a need to demonstrate that water quality was not affected
+      defensive_principles:
+        - Treat every remote connection as a privilege that is granted, time-limited and recorded
+        - Never rely on a single password to protect a path into the control system
+        - Prefer view-only access where it meets the need
+        - Ensure physical and automatic safeguards do not depend on the remote path being trustworthy
+      prevention:
+        - Inventory every remote access method, including those installed by vendors and those long forgotten
+        - Require multifactor authentication and individual, named accounts
+        - Route remote sessions through a managed gateway in a demilitarised zone instead of directly to control equipment
+        - Remove shared remote desktop tools and shared passwords
+        - Keep remote access software and gateways patched, and disable access when not needed
+      detection:
+        - Log every remote session with who, when and from where, and review the record
+        - Alert on connections outside approved hours or from unexpected locations
+        - Train operators to treat unexplained cursor movement or setpoint changes as a security event
+        - Correlate process alarms with remote session activity
+      incident_response:
+        - Disable the affected access path and confirm that the process is under local control
+        - Check setpoints, alarm limits and control logic against known-good records
+        - Confirm water quality using independent instruments and sampling
+        - Report as planned and notify the primacy agency where required
+      recovery:
+        - Rebuild affected hosts from trusted images and reset credentials
+        - Restore remote access only through the approved, hardened design
+        - Review what the operator noticed, how quickly, and what would have happened without that vigilance
+      workforce_education:
+        - Why convenience tools installed without approval create risk
+        - How to request and use approved remote access
+        - What unusual screen behaviour looks like and whom to call
+      guidance:
+        - CISA and EPA water sector cybersecurity resources on securing remote access
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-82 Rev. 3
+        - WaterISAC Cybersecurity Fundamentals for Water and Wastewater Utilities
+    sources: [cisa-water-cyber, epa-water-cyber, cisa-cpg, nist-sp-800-82r3, waterisac]
+    related:
+      - threat:default-and-weak-credentials
+      - threat:internet-exposed-control-systems
+      - threat:third-party-and-vendor-risk
+      - threat:process-manipulation
+      - technology:remote-access-technologies
+      - technology:hmi
+      - technology:scada
+      - incident:oldsmar-2021
+      - incident:post-rock-kansas-2019
+      - "MITIGATED_BY control:secure-remote-access"
+      - "MITIGATED_BY control:multi-factor-authentication"
+      - "MITIGATED_BY control:secure-vendor-access"
+      - "MITIGATED_BY control:account-lifecycle-management"
+      - "MITIGATED_BY control:it-ot-dmz"
+      - "MITIGATED_BY control:log-management"
+      - "MITIGATED_BY control:setpoint-and-interlock-protection"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-20
+
+  - slug: internet-exposed-control-systems
+    name: Internet-exposed control systems
+    category: Unauthorised access
+    summary: An internet-exposed control system is a controller, operator screen or telemetry device that can be reached directly from the public internet. Such devices can be found by anyone using public search services, and government advisories have repeatedly asked water utilities to find and remove them.
+    details:
+      business_consequences:
+        - Unauthorised viewing or alteration of operator screens or controller settings at unstaffed sites
+        - Defacement of a device display and loss of automatic control at the affected site, with staff reverting to manual operation
+        - Emergency site visits and equipment replacement
+        - Public alarm and regulator attention out of proportion to the technical impact
+      defensive_principles:
+        - Control equipment should not be reachable from the internet at all
+        - Know what the utility looks like from the outside before someone else checks
+        - Treat exposure as a design fault to be removed, not a risk to be monitored
+      prevention:
+        - Check the utility's public internet addresses and cellular connections for exposed devices, and repeat the check regularly
+        - Place control equipment behind a firewall or virtual private network with multifactor authentication
+        - Change default passwords and disable unused services before any device is connected
+        - Specify private cellular or carrier network options for telemetry instead of public addresses
+        - Ask integrators and vendors to confirm in writing that nothing they install is publicly reachable
+      detection:
+        - Use free vulnerability scanning services offered to utilities by government partners
+        - Monitor firewall and device logs for connection attempts from unknown sources
+        - Alarm on unexpected controller mode changes, program changes or communication loss
+      incident_response:
+        - Disconnect the exposed device from the internet and operate the site locally
+        - Verify controller logic and settings against a trusted backup
+        - Report to CISA, the FBI and WaterISAC so that other utilities with the same equipment can be warned
+      recovery:
+        - Restore the device from a known-good configuration or replace it
+        - Reconnect only through the approved architecture
+        - Search for similar exposures elsewhere in the system
+      workforce_education:
+        - Why a device that "just works" over the internet is a hazard
+        - How to ask for remote monitoring to be set up safely
+        - Recognising defaced or unusual device screens and reporting them
+      guidance:
+        - CISA, EPA and FBI joint guidance on reducing internet exposure of water sector operational technology
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - EPA Cybersecurity for the Water Sector resources
+        - AWWA Cybersecurity Guidance and Assessment Tool
+    sources: [cisa-water-cyber, epa-water-cyber, cisa-advisories, cisa-cpg, awwa-cyber]
+    related:
+      - threat:default-and-weak-credentials
+      - threat:remote-access-compromise
+      - threat:process-manipulation
+      - technology:plc
+      - technology:hmi
+      - technology:telemetry-networks
+      - incident:aliquippa-unitronics-2023
+      - incident:texas-hacktivist-tank-overflows-2024
+      - "MITIGATED_BY control:internet-exposure-reduction"
+      - "MITIGATED_BY control:default-password-elimination"
+      - "MITIGATED_BY control:asset-inventory"
+      - "MITIGATED_BY control:network-segmentation"
+      - "MITIGATED_BY control:vulnerability-management"
+      - "MITIGATED_BY control:secure-configuration"
+      - "GUIDED_BY regulation:cisa-cpgs"
+    last_verified: 2026-12-20
+
+  - slug: default-and-weak-credentials
+    name: Default and weak credentials
+    category: Unauthorised access
+    summary: Default and weak credentials are passwords that were set at the factory, are shared by a whole team, are easy to guess or have never been changed. They are among the most common weaknesses reported in water sector assessments and one of the cheapest to fix.
+    details:
+      business_consequences:
+        - Unauthorised access to controllers, operator screens, telemetry devices or business accounts
+        - No way of telling who made a change when everyone uses the same login
+        - Access that persists after staff or contractors leave
+        - Findings in sanitary surveys, audits or insurance reviews
+      defensive_principles:
+        - Every person has their own account and every device has a unique, non-default password
+        - A password alone should not protect anything reachable from outside
+        - Access ends when the need for it ends
+      prevention:
+        - Change default passwords during commissioning and record that it was done
+        - Replace shared logins with individual accounts where the equipment supports it, and control shared ones tightly where it does not
+        - Set a minimum password length and use a password manager approved by the utility
+        - Add multifactor authentication for remote access, email and administrator accounts
+        - Remove or disable accounts promptly when people change role or leave
+      detection:
+        - Review account lists on control and business systems on a schedule
+        - Alert on repeated failed logins and on use of dormant or built-in accounts
+        - Include default-password checks in vulnerability assessments
+      incident_response:
+        - Change the affected credentials and any others that share the same password
+        - Review what the account could reach and what it did
+        - Check for newly created accounts or changed settings
+      recovery:
+        - Complete the move to unique credentials across the same device family
+        - Update commissioning checklists and procurement language so that the weakness is not reintroduced
+      workforce_education:
+        - Why shared and written-down passwords in the control room are a problem, and what to use instead
+        - Creating long passphrases
+        - Never reusing a utility password elsewhere
+      guidance:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - CISA and EPA water sector guidance on top cyber actions for water systems
+        - WaterISAC Cybersecurity Fundamentals for Water and Wastewater Utilities
+        - AWWA Cybersecurity Guidance and Assessment Tool
+    sources: [cisa-cpg, cisa-water-cyber, epa-water-cyber, waterisac, awwa-cyber]
+    related:
+      - threat:internet-exposed-control-systems
+      - threat:remote-access-compromise
+      - threat:insider-threat
+      - technology:plc
+      - technology:hmi
+      - technology:rtu
+      - incident:aliquippa-unitronics-2023
+      - course:cyber-hygiene-for-small-systems
+      - "MITIGATED_BY control:default-password-elimination"
+      - "MITIGATED_BY control:multi-factor-authentication"
+      - "MITIGATED_BY control:account-lifecycle-management"
+      - "MITIGATED_BY control:least-privilege"
+      - "MITIGATED_BY control:secure-configuration"
+      - "MITIGATED_BY control:small-system-security-program"
+      - "GUIDED_BY regulation:cisa-cpgs"
+    last_verified: 2026-12-20
+
+  - slug: insider-threat
+    name: Insider threat
+    category: Trusted access misuse
+    summary: Insider threat is harm caused, deliberately or by mistake, by someone who has or once had legitimate access, such as an employee, contractor or former staff member. In small utilities a handful of people hold wide access, so honest mistakes and unrevoked accounts matter as much as malice.
+    details:
+      business_consequences:
+        - Unauthorised or mistaken changes to setpoints, alarms or control logic
+        - Disabled monitoring or deleted records
+        - Loss or disclosure of sensitive information
+        - Damage to working relationships and to public trust
+        - Investigation, legal and personnel costs
+      defensive_principles:
+        - Give people the access their job needs and no more
+        - Make important actions attributable to an individual
+        - Remove access on the day it is no longer needed
+        - Support staff so that concerns surface early, and treat errors as learning opportunities
+      prevention:
+        - Use individual accounts and role-based permissions on control and business systems
+        - Apply account lifecycle management that covers employees, contractors and vendors
+        - Require a second person or formal change approval for changes to safety-related settings
+        - Protect engineered limits and interlocks so that routine accounts cannot alter them
+        - Control physical access to control rooms, panels and remote sites
+      detection:
+        - Log configuration and setpoint changes with user and time
+        - Review use of privileged accounts and remote sessions
+        - Alert on access outside normal patterns, especially by accounts that should be inactive
+        - Compare running control logic with the approved version periodically
+      incident_response:
+        - Suspend the relevant access while facts are established
+        - Verify process settings against approved records
+        - Involve human resources and legal counsel alongside operations and security
+        - Preserve logs and records
+      recovery:
+        - Restore approved configurations
+        - Close the gaps in access removal or change control that allowed the event
+        - Communicate with staff in a way that preserves a reporting culture
+      workforce_education:
+        - Why access controls protect staff as well as the utility
+        - How to raise concerns about unsafe practice or behaviour
+        - Following change procedures even for small adjustments
+      guidance:
+        - CISA insider threat mitigation resources
+        - NIST SP 800-82 Rev. 3
+        - ANSI/AWWA G430 Security Practices for Operation and Management
+        - AWWA Cybersecurity Guidance and Assessment Tool
+    sources: [nist-sp-800-82r3, awwa-g430, awwa-cyber, cisa-water-cyber]
+    related:
+      - threat:default-and-weak-credentials
+      - threat:process-manipulation
+      - threat:third-party-and-vendor-risk
+      - technology:engineering-workstation
+      - incident:maroochy-shire-2000
+      - incident:post-rock-kansas-2019
+      - guidance:security-culture
+      - safety:management-of-change
+      - "MITIGATED_BY control:account-lifecycle-management"
+      - "MITIGATED_BY control:least-privilege"
+      - "MITIGATED_BY control:change-management"
+      - "MITIGATED_BY control:log-management"
+      - "MITIGATED_BY control:physical-access-to-control-systems"
+      - "MITIGATED_BY control:setpoint-and-interlock-protection"
+      - "GUIDED_BY regulation:awwa-g430"
+    last_verified: 2026-12-20
+
+  - slug: supply-chain-compromise
+    name: Supply chain compromise
+    category: Third-party and supply chain
+    summary: Supply chain compromise is an attack that reaches a utility through something it bought or downloaded, such as software, a firmware update or a hardware component, that was tampered with before it arrived. Utilities rely on a small number of automation, metering and software suppliers, so one compromised product can affect many systems at once.
+    details:
+      business_consequences:
+        - Malicious or vulnerable code running inside trusted systems
+        - Many utilities affected at the same time, stretching vendor and responder capacity
+        - Emergency patching or replacement of widely deployed devices
+        - Uncertainty about what can be trusted while the supplier investigates
+      defensive_principles:
+        - Know which products and suppliers the utility depends on
+        - Limit what any one product can reach if it turns out to be compromised
+        - Ask suppliers about their security practices before buying, not after
+        - Keep the ability to run without a given product for a period
+      prevention:
+        - Include cybersecurity requirements in procurement and service contracts
+        - Obtain software and firmware only from the supplier's official channels and verify integrity where the supplier provides a means
+        - Test updates before applying them to control systems, and apply them under change management
+        - Maintain an inventory that records product, version and supplier
+        - Favour products from suppliers that publish security advisories and support secure-by-design practices
+      detection:
+        - Subscribe to supplier advisories, CISA alerts and WaterISAC notifications for the products in the inventory
+        - Monitor for unexpected outbound connections from control and business systems
+        - Watch for changes in device behaviour after updates
+      incident_response:
+        - Identify affected products quickly using the asset inventory
+        - Follow supplier and government mitigation advice, isolating affected components where that can be done safely
+        - Share observations with WaterISAC and peers
+      recovery:
+        - Apply verified fixes or replace affected components
+        - Re-establish trust through rebuilds from known-good media where necessary
+        - Revisit supplier requirements and concentration of dependence
+      workforce_education:
+        - Why updates are obtained only through approved routes
+        - How procurement, operations and IT each contribute to supplier assurance
+        - Reporting unexpected behaviour after maintenance or upgrades
+      guidance:
+        - NIST Cybersecurity Framework 2.0 (supply chain risk management category)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - ISA/IEC 62443 series, which addresses supplier and product requirements
+        - AWWA Cybersecurity Guidance and Assessment Tool
+    sources: [nist-csf-2, cisa-cpg, isa-62443, awwa-cyber]
+    related:
+      - threat:third-party-and-vendor-risk
+      - threat:legacy-and-unsupported-systems
+      - threat:removable-media-and-transient-devices
+      - technology:plc
+      - technology:ami-smart-metering
+      - technology:cloud-and-managed-services
+      - material:instrumentation-and-control-components
+      - guidance:supply-chain-resilience
+      - category:equipment-and-technology-suppliers
+      - "MITIGATED_BY control:supplier-risk-management"
+      - "MITIGATED_BY control:asset-inventory"
+      - "MITIGATED_BY control:patch-management"
+      - "MITIGATED_BY control:change-management"
+      - "MITIGATED_BY control:threat-intelligence-sharing"
+      - "MITIGATED_BY control:network-segmentation"
+      - "GUIDED_BY regulation:isa-iec-62443"
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-20
+
+  - slug: third-party-and-vendor-risk
+    name: Third-party and vendor risk
+    category: Third-party and supply chain
+    summary: Third-party and vendor risk arises when integrators, equipment vendors, managed service providers or consultants hold access to utility systems or data. Most utilities depend on outside firms for control system work, and a weakness at the firm can become a weakness at every utility it serves.
+    details:
+      business_consequences:
+        - Unauthorised access through a vendor's account, laptop or remote support tool
+        - Changes made without the utility's knowledge or records
+        - Loss of utility data held by a provider
+        - Dependence on one firm for knowledge of how the control system works
+        - Outages at a service provider interrupting billing, telemetry hosting or customer contact
+      defensive_principles:
+        - The utility remains accountable for its systems even when others work on them
+        - Vendor access is specific, supervised and temporary
+        - The utility holds its own copies of documentation, logic and passwords
+      prevention:
+        - Write security expectations, notification duties and access rules into contracts
+        - Provide vendor access through the utility's own controlled gateway, enabled on request and disabled afterwards
+        - Require individual vendor accounts with multifactor authentication
+        - Require up-to-date as-built documentation and backups at the end of every job
+        - Check vendor laptops and media before they connect to control networks, or supply utility-owned equipment
+      detection:
+        - Log and review vendor sessions
+        - Reconcile changes found on systems against approved work orders
+        - Ask providers to notify the utility promptly of their own security incidents
+      incident_response:
+        - Disable vendor access paths while the situation is assessed
+        - Obtain facts from the provider about what was accessed
+        - Verify control system configurations after any suspect session
+      recovery:
+        - Reissue credentials and re-enable access only as needed
+        - Revisit contract terms and the utility's oversight of the work
+        - Reduce single-vendor knowledge dependence through documentation and training
+      workforce_education:
+        - Escorting and supervising contractors, on site and online
+        - Whom to ask before granting a vendor's request for access
+        - Why "the integrator knows the password" is not acceptable
+      guidance:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - AWWA Cybersecurity Guidance and Assessment Tool
+        - WaterISAC Cybersecurity Fundamentals for Water and Wastewater Utilities
+        - NIST SP 800-82 Rev. 3
+    sources: [cisa-cpg, awwa-cyber, waterisac, nist-sp-800-82r3]
+    related:
+      - threat:supply-chain-compromise
+      - threat:remote-access-compromise
+      - threat:cloud-and-telemetry-misconfiguration
+      - technology:remote-access-technologies
+      - technology:cloud-and-managed-services
+      - technology:engineering-workstation
+      - guidance:visitor-and-contractor-management
+      - category:engineering-and-construction
+      - "MITIGATED_BY control:secure-vendor-access"
+      - "MITIGATED_BY control:supplier-risk-management"
+      - "MITIGATED_BY control:account-lifecycle-management"
+      - "MITIGATED_BY control:network-architecture-documentation"
+      - "MITIGATED_BY control:change-management"
+      - "MITIGATED_BY control:removable-media-control"
+      - "GUIDED_BY regulation:awwa-cybersecurity-guidance"
+    last_verified: 2026-12-20
+
+  - slug: process-manipulation
+    name: Process manipulation
+    category: Operational impact
+    summary: Process manipulation is an unauthorised change to how treatment, pumping or storage is controlled, for example to setpoints, alarm limits, equipment states or control logic. It is the cyber consequence utilities worry about most, and the one against which engineering safeguards and attentive operators provide the strongest protection.
+    details:
+      business_consequences:
+        - Treatment or pumping operating outside its intended range until noticed and corrected
+        - Tank overflows, loss of pressure or equipment damage
+        - Possible effect on water quality or on effluent compliance, requiring investigation and regulator involvement
+        - Precautionary public notices and lasting loss of public confidence
+        - Loss of trust in automation, with extended manual operation
+      defensive_principles:
+        - No single digital action should be able to create a public health hazard
+        - Use physical and hard-wired limits that cannot be changed from a screen
+        - Keep independent measurement so that operators are not relying on one source of truth
+        - Preserve the skill and staffing to run by hand
+      prevention:
+        - Apply engineering limits to setpoints and protect interlocks from routine accounts
+        - Size and configure equipment so that its physical capability bounds what a wrong command could do, a practice often called cyber-informed engineering
+        - Restrict who can change logic and require formal change management
+        - Use controller key switches or equivalent protections that prevent remote program changes
+        - Segment networks and secure remote access so that few paths lead to controllers
+      detection:
+        - Alarm on setpoint and mode changes as well as on process values
+        - Correlate process alarms with network and login events
+        - Use independent analysers, grab sampling and operator rounds to cross-check what screens show
+        - Compare running logic with the approved master copy
+      incident_response:
+        - Take local or manual control and return settings to approved values
+        - Follow emergency response plan steps for a possible water quality event, including sampling
+        - Notify the primacy agency and coordinate any public notification
+        - Preserve controller, HMI and network records for investigation
+      recovery:
+        - Restore verified logic and configurations
+        - Confirm instrument calibration and alarm function before returning to automatic control
+        - Review which safeguard caught the event and whether an independent one would have done so too
+      workforce_education:
+        - Normal operating ranges and what an implausible value looks like
+        - Authority to take manual control without waiting for permission
+        - Reporting unexplained changes as possible security events
+      guidance:
+        - NIST SP 800-82 Rev. 3
+        - EPA Cybersecurity for the Water Sector resources
+        - MITRE ATT&CK for Industrial Control Systems, as a defensive reference for impact categories
+        - ISA/IEC 62443 series
+        - AWWA Cybersecurity Guidance and Assessment Tool
+    sources: [nist-sp-800-82r3, epa-water-cyber, mitre-attack-ics, isa-62443, awwa-cyber]
+    related:
+      - threat:data-integrity-and-telemetry-tampering
+      - threat:remote-access-compromise
+      - threat:insider-threat
+      - technology:chemical-feed-control
+      - technology:safety-and-interlock-systems
+      - technology:plc
+      - technology:online-water-quality-analyzers
+      - incident:oldsmar-2021
+      - incident:maroochy-shire-2000
+      - incident:texas-hacktivist-tank-overflows-2024
+      - safety:multiple-barrier-approach
+      - guidance:contamination-warning-and-response
+      - "MITIGATED_BY control:setpoint-and-interlock-protection"
+      - "MITIGATED_BY control:manual-operation-capability"
+      - "MITIGATED_BY control:anomaly-and-process-alarm-correlation"
+      - "MITIGATED_BY control:water-quality-surveillance"
+      - "MITIGATED_BY control:change-management"
+      - "MITIGATED_BY control:network-segmentation"
+      - "MITIGATED_BY control:emergency-response-plan-integration"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-20
+
+  - slug: data-integrity-and-telemetry-tampering
+    name: Data integrity and telemetry tampering
+    category: Operational impact
+    summary: Data integrity and telemetry tampering covers any unauthorised alteration of the measurements, records or reports a utility relies on, from tank levels arriving over radio to laboratory results and compliance records. Operators make decisions from data, so data that is wrong but believable can be as disruptive as a system that is down.
+    details:
+      business_consequences:
+        - Operators acting on false readings, or failing to act on real ones
+        - Loss of confidence in instruments, forcing manual checks and site visits
+        - Doubt over compliance monitoring records and regulatory reports
+        - Incorrect bills where meter data is affected
+        - Difficulty reconstructing events when historical records cannot be trusted
+      defensive_principles:
+        - Important decisions should be supported by more than one independent source of information
+        - Records should show who changed them and when
+        - Field communication should be protected in proportion to what depends on it
+      prevention:
+        - Protect telemetry links with authentication and encryption where equipment supports it
+        - Restrict write access to historians, laboratory systems and reporting databases
+        - Keep audit trails on laboratory and compliance data
+        - Maintain instrument calibration and verification programmes
+        - Back up historical data to a location separated from the live system
+      detection:
+        - Cross-check related measurements, such as flow against level change, for plausibility
+        - Alarm on frozen, flat-lined or out-of-range signals and on communication loss
+        - Compare online analyser readings with grab samples
+        - Review audit trails for unexpected edits
+      incident_response:
+        - Treat suspect data as unreliable and move to independent verification
+        - Send staff to affected sites to read local gauges
+        - Inform the laboratory and the primacy agency if compliance data may be affected
+        - Preserve original records
+      recovery:
+        - Restore data from trusted backups and document any gaps
+        - Recalibrate or replace affected instruments and re-key communication devices where relevant
+        - Add redundancy for measurements that proved to be single points of trust
+      workforce_education:
+        - Questioning readings that do not fit the physical situation
+        - Good record-keeping and why edits must be traceable
+        - Reporting unexplained data gaps or changes
+      guidance:
+        - NIST SP 800-82 Rev. 3
+        - MITRE ATT&CK for Industrial Control Systems, as a defensive reference
+        - EPA guidance on online water quality monitoring and surveillance and response systems
+        - AWWA Cybersecurity Guidance and Assessment Tool
+    sources: [nist-sp-800-82r3, mitre-attack-ics, epa-water-resilience, awwa-cyber]
+    related:
+      - threat:process-manipulation
+      - threat:cloud-and-telemetry-misconfiguration
+      - threat:denial-of-service
+      - technology:telemetry-networks
+      - technology:historian
+      - technology:lims
+      - technology:online-water-quality-analyzers
+      - technology:industrial-protocols
+      - safety:sampling-and-laboratory-quality
+      - facility:water-quality-laboratory
+      - "MITIGATED_BY control:data-encryption-in-transit"
+      - "MITIGATED_BY control:water-quality-surveillance"
+      - "MITIGATED_BY control:anomaly-and-process-alarm-correlation"
+      - "MITIGATED_BY control:ot-network-monitoring"
+      - "MITIGATED_BY control:backup-and-restore"
+      - "MITIGATED_BY control:least-privilege"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-20
+
+  - slug: denial-of-service
+    name: Denial of service
+    category: Extortion and disruption
+    summary: Denial of service is any action that makes a system or communication link unavailable to the people who need it, whether by flooding it with traffic, interfering with a radio or cellular link, or crashing a fragile device. For utilities the main concern is losing sight of remote sites and losing public-facing services.
+    details:
+      business_consequences:
+        - Loss of view of remote pump stations, tanks and lift stations, requiring staff to attend sites
+        - Automatic control between sites falling back to local or default modes
+        - Customer portal, payment and telephone services unavailable
+        - Public messaging channels unavailable when they are needed during another emergency
+      defensive_principles:
+        - Remote sites should fail to a safe, predictable state when communication is lost
+        - Critical communication should have a second path
+        - Public-facing services should be separated from operational ones
+      prevention:
+        - Configure controllers with sensible local fallback behaviour on communication loss
+        - Provide alternate telemetry paths for the most important sites
+        - Use hosting or network providers' protection services for public websites
+        - Keep control traffic off shared networks that outsiders can load
+        - Harden and patch devices known to fail under malformed traffic
+      detection:
+        - Alarm on communication failure and stale data for each site
+        - Monitor link quality and bandwidth use
+        - Distinguish equipment failure from interference by tracking patterns across sites
+      incident_response:
+        - Dispatch staff to priority sites according to a pre-agreed list
+        - Switch to alternate communication paths
+        - Work with the carrier or service provider
+        - Use backup channels for public information
+      recovery:
+        - Confirm that sites have returned to normal automatic operation and that data gaps are understood
+        - Review whether fallback behaviour performed as designed
+        - Address the single points of failure revealed
+      workforce_education:
+        - What each site does when it loses communication
+        - Priority order for site visits
+        - Alternative ways to reach colleagues and the public
+      guidance:
+        - NIST SP 800-82 Rev. 3
+        - CISA guidance on understanding and responding to distributed denial-of-service attacks
+        - ANSI/AWWA G440 Emergency Preparedness Practices
+        - WaterISAC Cybersecurity Fundamentals for Water and Wastewater Utilities
+    sources: [nist-sp-800-82r3, cisa-advisories, awwa-g440, waterisac]
+    related:
+      - threat:data-integrity-and-telemetry-tampering
+      - threat:ransomware
+      - threat:cloud-and-telemetry-misconfiguration
+      - technology:telemetry-networks
+      - technology:rtu
+      - technology:billing-and-cis
+      - guidance:emergency-communications
+      - facility:lift-station
+      - facility:pumping-and-booster-station
+      - "MITIGATED_BY control:manual-operation-capability"
+      - "MITIGATED_BY control:network-segmentation"
+      - "MITIGATED_BY control:ot-network-monitoring"
+      - "MITIGATED_BY control:recovery-planning"
+      - "MITIGATED_BY control:isolation-procedures"
+      - "MITIGATED_BY control:public-notification-coordination"
+      - "GUIDED_BY regulation:awwa-g440"
+    last_verified: 2026-12-20
+
+  - slug: legacy-and-unsupported-systems
+    name: Legacy and unsupported systems
+    category: Systemic weakness
+    summary: Legacy and unsupported systems are controllers, operating systems and software that no longer receive security fixes from their maker. Control equipment in water utilities is often kept in service for decades, so most utilities run at least some technology that cannot be patched and must be protected in other ways.
+    details:
+      business_consequences:
+        - Known weaknesses that remain open indefinitely
+        - Difficulty obtaining spare parts or expertise after a failure, prolonging outages
+        - Incompatibility with modern security tools and authentication
+        - Higher cost and urgency when replacement is finally forced by an incident
+      defensive_principles:
+        - Unsupported does not have to mean unprotected, provided the system is isolated and watched
+        - Replacement is a capital planning matter and should be scheduled, not left to failure
+        - The most exposed and most consequential legacy systems come first
+      prevention:
+        - Identify unsupported hardware and software in the asset inventory with their end-of-support dates
+        - Isolate legacy systems in their own network zones with tightly limited connections
+        - Remove internet access, email and unnecessary services from legacy hosts
+        - Use application allowlisting where the platform supports it
+        - Include control system renewal in the capital improvement plan and in funding applications
+      detection:
+        - Monitor traffic to and from legacy zones for anything outside the expected pattern
+        - Track advisories that mention the legacy products in use
+      incident_response:
+        - Isolate the affected legacy component and operate around it if possible
+        - Use spares and stored images to restore function
+      recovery:
+        - Restore from verified images and consider whether the event should bring forward replacement
+        - Document compensating controls and review them yearly
+      workforce_education:
+        - Why old systems must not be used for general computing
+        - Care with removable media and vendor laptops around legacy equipment
+        - Preserving knowledge of older systems as experienced staff retire
+      guidance:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series (zones, conduits and compensating countermeasures)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - AWWA Cybersecurity Guidance and Assessment Tool
+    sources: [nist-sp-800-82r3, isa-62443, cisa-cpg, awwa-cyber]
+    related:
+      - threat:supply-chain-compromise
+      - threat:removable-media-and-transient-devices
+      - threat:ransomware
+      - technology:plc
+      - technology:hmi
+      - technology:industrial-protocols
+      - technology:industrial-firewalls-and-data-diodes
+      - guidance:asset-management
+      - material:replacement-parts-and-spares
+      - "MITIGATED_BY control:asset-inventory"
+      - "MITIGATED_BY control:network-segmentation"
+      - "MITIGATED_BY control:cyber-informed-capital-planning"
+      - "MITIGATED_BY control:application-allowlisting"
+      - "MITIGATED_BY control:vulnerability-management"
+      - "MITIGATED_BY control:patch-management"
+      - "MITIGATED_BY control:system-rebuild-and-golden-images"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-20
+
+  - slug: cloud-and-telemetry-misconfiguration
+    name: Cloud and telemetry misconfiguration
+    category: Systemic weakness
+    summary: Cloud and telemetry misconfiguration is the accidental exposure or weakening of hosted services, such as cloud SCADA, remote monitoring dashboards, metering platforms and data storage, through wrong settings instead of a software flaw. Small utilities increasingly use hosted services, which shifts some security work to the provider but leaves configuration and account control with the utility.
+    details:
+      business_consequences:
+        - Operational dashboards or data visible to people who should not see them
+        - Customer or metering data exposed, with notification duties
+        - Accounts with more privilege than intended, including the ability to send commands
+        - Loss of monitoring if the service or the internet link is interrupted
+        - Unclear responsibility between utility, integrator and provider when something goes wrong
+      defensive_principles:
+        - Understand which security tasks belong to the provider and which remain with the utility
+        - Hosted monitoring should not become an uncontrolled path for hosted control
+        - Local automatic control should continue safely if the cloud service is unreachable
+      prevention:
+        - Require multifactor authentication and individual accounts on every hosted service
+        - Review sharing, public-link and access settings at set-up and after every change
+        - Separate view-only roles from roles that can issue commands, and limit the latter
+        - Use secured, outbound-only connections from sites to the service where the design allows
+        - Record hosted services and their data flows in the asset inventory and network documentation
+      detection:
+        - Enable and review the provider's audit logs and sign-in alerts
+        - Check periodically for publicly reachable dashboards or storage
+        - Alarm on loss of data from sites
+      incident_response:
+        - Correct the setting, revoke exposed keys or links and reset affected accounts
+        - Ask the provider for access records to establish what was viewed or changed
+        - Meet any data breach notification duties
+      recovery:
+        - Re-baseline configuration against the provider's security guidance
+        - Add configuration review to the change process
+        - Clarify contractual responsibilities
+      workforce_education:
+        - Basics of the shared responsibility model
+        - Care with sharing links and with adding users
+        - Whom to tell when a dashboard seems to be open without a login
+      guidance:
+        - NIST Cybersecurity Framework 2.0
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-82 Rev. 3 (cloud and remote connectivity considerations for OT)
+        - AWWA Cybersecurity Guidance and Assessment Tool
+    sources: [nist-csf-2, cisa-cpg, nist-sp-800-82r3, awwa-cyber]
+    related:
+      - threat:internet-exposed-control-systems
+      - threat:third-party-and-vendor-risk
+      - threat:data-integrity-and-telemetry-tampering
+      - technology:cloud-and-managed-services
+      - technology:telemetry-networks
+      - technology:ami-smart-metering
+      - technology:smart-water-networks
+      - category:rural-and-small-systems
+      - "MITIGATED_BY control:secure-configuration"
+      - "MITIGATED_BY control:multi-factor-authentication"
+      - "MITIGATED_BY control:least-privilege"
+      - "MITIGATED_BY control:supplier-risk-management"
+      - "MITIGATED_BY control:network-architecture-documentation"
+      - "MITIGATED_BY control:log-management"
+      - "MITIGATED_BY control:data-encryption-in-transit"
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-20
+
+  - slug: business-email-compromise
+    name: Business email compromise
+    category: Social engineering
+    summary: Business email compromise is fraud in which a criminal takes over or imitates a trusted email account to redirect payments or obtain sensitive information. Utilities pay large construction and chemical invoices and publish much about their contracts, which makes them attractive targets for payment fraud.
+    details:
+      business_consequences:
+        - Direct financial loss from misdirected payments, often hard to recover
+        - Delays to capital projects or supplier relationships while losses are resolved
+        - Exposure of the mailbox contents, which may include customer or personnel data
+        - Use of the compromised account to deceive other utilities, suppliers or customers
+        - Audit findings and questions from boards, councils and ratepayers
+      defensive_principles:
+        - No payment detail changes on the strength of an email alone
+        - Financial controls and cyber controls work together
+        - Fast reporting improves the chance of stopping a transfer
+      prevention:
+        - Require multifactor authentication on all email accounts
+        - Verify new or changed bank details by calling a number already on file
+        - Use dual approval for payments above a set value
+        - Apply email authentication standards to the utility's domain and flag external messages
+        - Limit publication of staff roles and payment processes beyond what is required
+      detection:
+        - Alert on new forwarding rules, unusual sign-ins and mass mailbox access
+        - Train finance staff to notice changes in tone, timing or account details
+        - Reconcile supplier master data changes regularly
+      incident_response:
+        - Contact the bank immediately to attempt recall of the transfer
+        - Report to the FBI Internet Crime Complaint Center and local law enforcement
+        - Secure the compromised mailbox and review its rules and access history
+        - Notify affected suppliers and partners
+      recovery:
+        - Review and tighten payment procedures
+        - Assess whether mailbox data exposure triggers notification duties
+        - Brief governing bodies openly
+      workforce_education:
+        - Typical payment fraud patterns involving contractors and executives
+        - The call-back rule and why it has no exceptions
+        - Reporting immediately when a payment looks wrong
+      guidance:
+        - FBI Internet Crime Complaint Center advice on business email compromise
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST Cybersecurity Framework 2.0
+        - WaterISAC Cybersecurity Fundamentals for Water and Wastewater Utilities
+    sources: [cisa-cpg, nist-csf-2, waterisac]
+    related:
+      - threat:phishing-and-social-engineering
+      - threat:third-party-and-vendor-risk
+      - technology:enterprise-it
+      - technology:billing-and-cis
+      - guidance:financial-resilience
+      - "MITIGATED_BY control:multi-factor-authentication"
+      - "MITIGATED_BY control:security-awareness-training"
+      - "MITIGATED_BY control:security-policy"
+      - "MITIGATED_BY control:roles-and-responsibilities"
+      - "MITIGATED_BY control:log-management"
+      - "MITIGATED_BY control:incident-reporting"
+      - "GUIDED_BY regulation:cisa-cpgs"
+    last_verified: 2026-12-20
+
+  - slug: removable-media-and-transient-devices
+    name: Removable media and transient devices
+    category: Systemic weakness
+    summary: Removable media and transient devices are USB drives, portable hard disks, maintenance laptops and phones that move between networks. They are how files reach control systems that are otherwise isolated, which makes them a common route for malware to cross a boundary that looks solid on a diagram.
+    details:
+      business_consequences:
+        - Malware introduced directly onto control system hosts, bypassing network defences
+        - Unplanned downtime of operator workstations or servers while they are cleaned or rebuilt
+        - Unapproved software or configuration changes carried in on a contractor's laptop
+        - Loss of sensitive files on a misplaced drive
+      defensive_principles:
+        - Anything that connects to the control system is controlled by the utility
+        - Isolation is only as good as the handling of what crosses it
+        - Provide a safe, convenient way to move files so that people do not improvise
+      prevention:
+        - Disable unused USB ports and automatic execution on control system hosts
+        - Issue utility-owned, labelled media for OT use only, and scan it on a dedicated station before use
+        - Provide utility-managed maintenance laptops, or check vendor laptops before connection
+        - Prohibit charging phones from control system equipment
+        - Use application allowlisting on operator and engineering workstations
+      detection:
+        - Log and alert on connection of removable media and new devices
+        - Use network monitoring to notice unknown devices on control networks
+        - Run malware scans on OT hosts during maintenance windows where suitable
+      incident_response:
+        - Disconnect the device and isolate the affected host
+        - Check other hosts the media or laptop touched
+        - Verify control logic and HMI projects against trusted copies
+      recovery:
+        - Rebuild affected hosts from trusted images
+        - Replace or sanitise the media
+        - Improve the approved file transfer route if staff found it impractical
+      workforce_education:
+        - Never plugging found or personal drives into utility systems
+        - The approved way to bring files and updates into the control system
+        - Supervising contractors' devices
+      guidance:
+        - NIST SP 800-82 Rev. 3
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - ISA/IEC 62443 series
+        - WaterISAC Cybersecurity Fundamentals for Water and Wastewater Utilities
+    sources: [nist-sp-800-82r3, cisa-cpg, isa-62443, waterisac]
+    related:
+      - threat:supply-chain-compromise
+      - threat:third-party-and-vendor-risk
+      - threat:legacy-and-unsupported-systems
+      - threat:insider-threat
+      - technology:engineering-workstation
+      - technology:hmi
+      - technology:industrial-firewalls-and-data-diodes
+      - guidance:visitor-and-contractor-management
+      - "MITIGATED_BY control:removable-media-control"
+      - "MITIGATED_BY control:application-allowlisting"
+      - "MITIGATED_BY control:secure-configuration"
+      - "MITIGATED_BY control:physical-access-to-control-systems"
+      - "MITIGATED_BY control:endpoint-detection"
+      - "MITIGATED_BY control:secure-vendor-access"
+      - "MITIGATED_BY control:security-awareness-training"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-20

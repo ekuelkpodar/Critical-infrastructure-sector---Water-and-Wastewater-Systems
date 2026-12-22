@@ -1,0 +1,219 @@
+# Substance groups used to organise the Water Quality Encyclopedia. Educational groupings, not an official
+# classification: a substance can belong to several groups. Numeric limits are not stated here; they live on the
+# individual substance entries with their verification date.
+table: chemical_families
+items:
+  - slug: disinfectants
+    name: Disinfectants
+    category: Treatment chemicals
+    summary: Chemicals and processes that kill or inactivate disease-causing microbes in water. Disinfection is the single most important barrier against waterborne disease.
+    details:
+      what_they_are: Chlorine in its gas and hypochlorite forms, chloramine, chlorine dioxide and ozone, together with ultraviolet light, which disinfects without adding a chemical.
+      why_they_matter: Routine disinfection of drinking water ended large-scale outbreaks of cholera and typhoid in the countries that adopted it. A disinfectant residual also protects water as it travels through the pipes. The trade-off is that disinfectants react with natural matter in water to form byproducts, so utilities balance the two.
+      typical_uses: [Primary disinfection at drinking water treatment plants, Maintaining a residual in distribution systems and storage tanks, Disinfecting wastewater effluent and reclaimed water, Disinfecting new or repaired mains and tanks]
+      regulatory_context: Drinking water rules set maximum residual disinfectant levels and minimum disinfection performance; see the individual entries and the Surface Water Treatment and Disinfection Byproducts rule pages.
+    sources: [epa-npdwr, epa-dwreginfo, cdc-drinking-water, applied-insight-editorial]
+    related: ["chemical:chlorine", "chemical:sodium-hypochlorite", "chemical:calcium-hypochlorite", "chemical:chloramine", "chemical:chlorine-dioxide", "chemical:ozone", "safety:disinfection-and-ct", "REGULATED_BY regulation:surface-water-treatment-rules", "REGULATED_BY regulation:disinfection-byproducts-rules", "family:disinfection-byproducts", "family:microbial-contaminants", "family:oxidants", "course:drinking-water-treatment-basics"]
+    last_verified: 2026-12-20
+  - slug: coagulants-and-flocculants
+    name: Coagulants and flocculants
+    category: Treatment chemicals
+    summary: Chemicals that make the tiny particles suspended in water clump together so they can settle out and be filtered. This is what turns cloudy river water clear.
+    details:
+      what_they_are: Aluminum salts (alum, polyaluminum chloride) and iron salts (ferric chloride, ferric sulfate) that neutralise the charge on particles, plus long-chain polymers that bind the clumps into larger, heavier floc.
+      why_they_matter: Removing particles also removes many of the microbes attached to them, including chlorine-resistant parasites, and takes out natural organic matter that would otherwise form disinfection byproducts. In wastewater the same chemicals remove phosphorus and help thicken sludge.
+      typical_uses: [Coagulation and clarification in drinking water treatment, Enhanced coagulation to remove organic matter, Phosphorus removal at wastewater plants, Sludge thickening and dewatering]
+      regulatory_context: Performance is regulated indirectly through turbidity limits in the Surface Water Treatment Rules. Products are certified to NSF/ANSI/CAN 60.
+    sources: [epa-dwreginfo, nsf-ansi-60-61, applied-insight-editorial]
+    related: ["chemical:aluminum-sulfate", "chemical:ferric-chloride", "chemical:ferric-sulfate", "chemical:polyaluminum-chloride", "safety:turbidity-and-filtration-performance", "facility:conventional-water-treatment-plant", "GUIDED_BY regulation:nsf-ansi-60-61", "material:treatment-chemicals", "family:nutrients"]
+    last_verified: 2026-12-20
+  - slug: ph-and-corrosion-control
+    name: pH and corrosion control chemicals
+    category: Treatment chemicals
+    summary: Acids, alkalis and corrosion inhibitors that set the pH and mineral balance of water so treatment works properly and the water does not dissolve metal from pipes.
+    details:
+      what_they_are: Alkalis such as caustic soda, lime and soda ash that raise pH; carbon dioxide and sulfuric acid that lower it; and orthophosphate, which forms a protective layer on pipe walls.
+      why_they_matter: Water that is too acidic or too low in minerals corrodes plumbing and can release lead and copper at the tap. The Flint and Washington, D.C. lead crises both followed changes in water chemistry that disturbed protective pipe scale. pH also controls how well coagulation and disinfection work.
+      typical_uses: [Corrosion control treatment under the Lead and Copper Rule, pH adjustment before coagulation and after softening, Stabilising desalinated and membrane-treated water, pH and alkalinity control in wastewater treatment]
+      regulatory_context: States designate water quality parameters such as pH, alkalinity and inhibitor residual for systems with corrosion control treatment under the Lead and Copper Rule.
+    sources: [epa-lead, epa-dwreginfo, applied-insight-editorial]
+    related: ["chemical:sodium-hydroxide", "chemical:calcium-hydroxide", "chemical:calcium-oxide", "chemical:sodium-carbonate", "chemical:carbon-dioxide", "chemical:sulfuric-acid", "chemical:orthophosphate", "safety:corrosion-control", "REGULATED_BY regulation:lead-and-copper-rule", "incident:flint-water-crisis", "incident:dc-lead-crisis-2001-2004", "chemical:lead", "chemical:copper"]
+    last_verified: 2026-12-20
+  - slug: oxidants
+    name: Oxidants
+    category: Treatment chemicals
+    summary: Chemicals that break down or transform unwanted substances in water, such as iron, manganese, taste and odour compounds and some trace organic contaminants.
+    details:
+      what_they_are: Chlorine, chlorine dioxide, ozone, potassium permanganate and hydrogen peroxide. Combinations such as ozone or ultraviolet light with hydrogen peroxide are called advanced oxidation.
+      why_they_matter: Oxidation converts dissolved iron and manganese into particles that filters can catch, destroys many compounds that cause taste and odour, and in advanced forms breaks down contaminants that pass through conventional treatment. Several oxidants are also disinfectants.
+      typical_uses: [Iron and manganese removal, Taste and odour control, Pre-oxidation at raw water intakes, Advanced oxidation in potable reuse and for contaminants such as 1,4-dioxane, Odour control in sewers]
+    sources: [epa-dwreginfo, applied-insight-editorial]
+    related: ["chemical:ozone", "chemical:hydrogen-peroxide", "chemical:potassium-permanganate", "chemical:chlorine-dioxide", "chemical:chlorine", "technology:advanced-oxidation-and-membranes", "family:disinfectants", "family:disinfection-byproducts", "chemical:manganese", "chemical:iron"]
+    last_verified: 2026-12-20
+  - slug: fluoridation-chemicals
+    name: Fluoridation chemicals and fluoride
+    category: Treatment chemicals
+    summary: Additives used by communities that adjust the fluoride level of drinking water to help prevent tooth decay, together with fluoride itself, which also occurs naturally.
+    details:
+      what_they_are: Fluorosilicic acid, sodium fluorosilicate and sodium fluoride, which all release the fluoride ion in water.
+      why_they_matter: Community water fluoridation has been practised in the United States since 1945 as a dental public health measure. Whether to fluoridate is decided by states and communities, and that policy has been actively debated and changed in some places since 2025. Separately, naturally high fluoride in some groundwater has to be reduced to meet the drinking water standard.
+      typical_uses: [Community water fluoridation, Monitoring and reporting of fluoride levels to customers, Removal of excess natural fluoride from some groundwater supplies]
+      regulatory_context: EPA sets a maximum contaminant level and a secondary standard for fluoride; the recommended level for fluoridating systems comes from the U.S. Public Health Service. Current local and state policy should be checked.
+    sources: [cdc-fluoridation, epa-npdwr, applied-insight-editorial]
+    related: ["chemical:fluorosilicic-acid", "chemical:sodium-fluoride", "chemical:fluoride", "REGULATED_BY regulation:npdwr", "org:cdc", "regulation:consumer-confidence-report-rule", "regulation:state-primacy"]
+    last_verified: 2026-12-20
+  - slug: adsorbents-and-media
+    name: Adsorbents and treatment media
+    category: Treatment chemicals
+    summary: Solid materials that remove contaminants by trapping them on their surface or exchanging them for harmless ions, rather than by chemical reaction in the water.
+    details:
+      what_they_are: Granular and powdered activated carbon, ion exchange resins, and specialty media such as iron-based arsenic adsorbents, together with the sand, anthracite and membranes used for physical filtration.
+      why_they_matter: They are the main tools for contaminants that conventional treatment cannot remove, including PFAS, pesticides, solvents, algal toxins and arsenic. Media are consumed over time and must be replaced or regenerated, so they are both a cost and a supply-chain dependency.
+      typical_uses: [PFAS removal with granular activated carbon or ion exchange, Seasonal taste, odour and algal toxin control with powdered activated carbon, Arsenic, nitrate and radium removal with selective media and resins, Home point-of-use filters]
+    sources: [epa-pfas, epa-dwreginfo, applied-insight-editorial]
+    related: ["chemical:activated-carbon", "material:activated-carbon-supply", "material:membranes-and-filter-media", "technology:pfas-treatment-technologies", "family:pfas", "family:algal-toxins", "chemical:arsenic", "GUIDED_BY regulation:nsf-ansi-60-61"]
+    last_verified: 2026-12-20
+  - slug: nutrients
+    name: Nutrients (nitrogen and phosphorus)
+    category: Contaminants
+    summary: Nitrogen and phosphorus are essential for life, but too much in rivers, lakes and coastal waters fuels algal blooms. Removing them is a central job of modern wastewater treatment.
+    details:
+      what_they_are: Nitrogen in the forms of ammonia, nitrite, nitrate and organic nitrogen, and phosphorus as orthophosphate and bound forms.
+      why_they_matter: Nutrient pollution causes harmful algal blooms, low-oxygen dead zones and fish kills, and can lead to toxins in drinking water sources. Nitrate is also a direct drinking water health concern for infants. Sources include farms, urban runoff, septic systems and wastewater discharges.
+      typical_uses: [Biological nitrogen removal (nitrification and denitrification) at wastewater plants, Biological or chemical phosphorus removal, Nutrient recovery as fertilizer products, Watershed nutrient management and source water protection]
+      regulatory_context: Nitrate and nitrite have drinking water limits. Discharges are controlled through NPDES permits based on state water quality standards and nutrient criteria.
+    sources: [epa-npdes, epa-npdwr, epa-source-water, applied-insight-editorial]
+    related: ["chemical:nitrate", "chemical:nitrite", "chemical:ammonia", "chemical:phosphorus", "chemical:orthophosphate", "family:algal-toxins", "REGULATED_BY regulation:npdes-program", "REGULATED_BY regulation:clean-water-act", "technology:resource-recovery-technologies", "safety:source-water-protection", "segment:wastewater", "sector:food-and-agriculture"]
+    last_verified: 2026-12-20
+  - slug: metals-and-inorganics
+    name: Metals and inorganic contaminants
+    category: Contaminants
+    summary: Metals and mineral ions that enter water from natural geology, corroding plumbing or industrial sources. Some are toxic at low levels; others mainly affect taste, colour and staining.
+    details:
+      what_they_are: Health-related contaminants such as lead, copper, arsenic, chromium, mercury, nitrate and fluoride, and aesthetic ones such as iron and manganese.
+      why_they_matter: Unlike microbes they cannot be disinfected away and unlike many organics they do not break down. Lead and copper come mostly from the plumbing itself, so they are controlled by managing water chemistry and replacing lead pipes rather than by treatment at the plant alone.
+      typical_uses: [Corrosion control and lead service line replacement for lead and copper, Adsorption, coagulation or membranes for arsenic and chromium, Oxidation and filtration for iron and manganese, Monitoring and public reporting in Consumer Confidence Reports]
+      regulatory_context: Most have maximum contaminant levels under the National Primary Drinking Water Regulations; lead and copper are regulated by a treatment technique; iron and manganese have non-enforceable secondary standards.
+    sources: [epa-npdwr, epa-lead, applied-insight-editorial]
+    related: ["chemical:lead", "chemical:copper", "chemical:arsenic", "chemical:chromium", "chemical:mercury", "chemical:manganese", "chemical:iron", "chemical:fluoride", "chemical:nitrate", "REGULATED_BY regulation:npdwr", "REGULATED_BY regulation:lead-and-copper-rule", "safety:corrosion-control", "course:lead-and-pfas"]
+    last_verified: 2026-12-20
+  - slug: disinfection-byproducts
+    name: Disinfection byproducts
+    category: Contaminants
+    summary: Chemicals formed unintentionally when disinfectants react with natural organic matter, bromide or other substances already in the water.
+    details:
+      what_they_are: Trihalomethanes and haloacetic acids from chlorine, bromate from ozone, and chlorite from chlorine dioxide, along with many other byproducts that are studied but not individually regulated.
+      why_they_matter: Long-term exposure to some byproducts is associated with increased health risks, so utilities must limit them without weakening disinfection, which protects against far more immediate risks. Managing this balance shapes plant design, choice of disinfectant and how long water sits in the system.
+      typical_uses: [Removing organic precursors before disinfection, Optimising disinfectant type and dose, Reducing water age in tanks and pipes, Routine monitoring at distribution system locations]
+      regulatory_context: Regulated under the Stage 1 and Stage 2 Disinfectants and Disinfection Byproducts Rules; limits are on the individual entries.
+    sources: [epa-npdwr, epa-dwreginfo, applied-insight-editorial]
+    related: ["chemical:trihalomethanes", "chemical:chloroform", "chemical:haloacetic-acids", "chemical:bromate", "chemical:chlorite", "REGULATED_BY regulation:disinfection-byproducts-rules", "family:disinfectants", "safety:disinfection-and-ct", "facility:treated-water-storage"]
+    last_verified: 2026-12-20
+  - slug: pfas
+    name: PFAS (per- and polyfluoroalkyl substances)
+    category: Contaminants
+    summary: A very large family of human-made chemicals with strong carbon-fluorine bonds. They resist heat, water and oil, which made them useful, and they barely break down, which is why they are called forever chemicals.
+    details:
+      what_they_are: Thousands of related substances including PFOA, PFOS, PFHxS, PFNA, PFBS and replacement chemicals such as HFPO-DA (GenX). They have been used in non-stick and stain-resistant products, food packaging, industrial processes and fire-fighting foams.
+      why_they_matter: PFAS are found at trace levels in many water sources, pass through conventional drinking water and wastewater treatment, and some are linked to health effects at very low concentrations. Removing them requires activated carbon, ion exchange or high-pressure membranes, a major new cost for affected utilities. PFAS in biosolids is a related, developing issue.
+      typical_uses: [Monitoring of drinking water sources and finished water, Treatment with granular activated carbon, ion exchange or reverse osmosis, Source investigation and control near industrial and fire-training sites, Management of spent media and biosolids]
+      regulatory_context: EPA issued the first national drinking water regulation for six PFAS in April 2024. In May 2026 EPA proposed to keep the PFOA and PFOS limits with an optional compliance extension and to rescind the others; those proposals had not been shown as final on EPA's pages when checked on 2026-12-20. Check the PFAS regulation page for current status.
+    sources: [epa-pfas, epa-npdwr, applied-insight-editorial]
+    related: ["chemical:pfoa", "chemical:pfos", "chemical:pfhxs", "chemical:genx-hfpo-da", "REGULATED_BY regulation:pfas-npdwr", "technology:pfas-treatment-technologies", "chemical:activated-carbon", "regulation:ucmr", "regulation:biosolids-part-503", "family:emerging-contaminants", "course:lead-and-pfas"]
+    last_verified: 2026-12-20
+  - slug: microbial-contaminants
+    name: Microbial contaminants and indicators
+    category: Contaminants
+    summary: Bacteria, viruses and parasites that can cause illness through water, and the indicator organisms that utilities test for to show whether contamination may have occurred.
+    details:
+      what_they_are: Pathogens such as Cryptosporidium, Giardia, Legionella, enteric viruses and disease-causing strains of E. coli, and indicators such as total coliforms and E. coli that signal a possible pathway for faecal contamination.
+      why_they_matter: Microbial contamination is the most immediate drinking water risk because a single exposure can cause illness and outbreaks can affect many people quickly. Protection relies on multiple barriers - source protection, filtration, disinfection and a sound distribution system - rather than on testing alone.
+      typical_uses: [Routine total coliform and E. coli sampling in distribution systems, Filtration and disinfection requirements for surface water, Boil water notices when contamination is confirmed or likely, Building water management to control Legionella, Wastewater disinfection and recreational water monitoring]
+      regulatory_context: Covered by the Surface Water Treatment Rules, the Ground Water Rule and the Revised Total Coliform Rule; most pathogens are regulated by treatment technique rather than a numeric limit.
+    sources: [epa-npdwr, epa-dwreginfo, cdc-drinking-water, applied-insight-editorial]
+    related: ["chemical:e-coli", "chemical:total-coliforms", "chemical:cryptosporidium", "chemical:giardia", "chemical:legionella", "REGULATED_BY regulation:surface-water-treatment-rules", "REGULATED_BY regulation:revised-total-coliform-rule", "REGULATED_BY regulation:ground-water-rule", "safety:multiple-barrier-approach", "incident:milwaukee-cryptosporidium-1993", "incident:walkerton-2000", "guidance:boil-water-and-public-notification", "technology:wastewater-based-epidemiology", "course:water-quality-and-public-health"]
+    last_verified: 2026-12-20
+  - slug: volatile-organic-compounds
+    name: Volatile organic compounds
+    category: Contaminants
+    summary: Carbon-based chemicals that evaporate easily, including industrial solvents and fuel components. They reach water mainly through spills, leaks and past disposal practices.
+    details:
+      what_they_are: Chlorinated solvents such as trichloroethylene and tetrachloroethylene, fuel-related compounds such as benzene, and some disinfection byproducts such as chloroform.
+      why_they_matter: They are among the most common groundwater contaminants at industrial and waste sites and can persist for decades. Because they are volatile, people can be exposed by breathing them during showering as well as by drinking. They have also been found in distribution systems damaged by wildfire.
+      typical_uses: [Groundwater monitoring near industrial and fuel sites, Removal by air stripping or granular activated carbon, Wellhead protection and source control, Post-wildfire testing of distribution systems]
+      regulatory_context: Many have maximum contaminant levels under the National Primary Drinking Water Regulations (the chemical contaminant rules).
+    sources: [epa-npdwr, epa-dwreginfo, applied-insight-editorial]
+    related: ["chemical:trichloroethylene", "chemical:tetrachloroethylene", "chemical:benzene", "chemical:chloroform", "chemical:1-4-dioxane", "REGULATED_BY regulation:npdwr", "material:groundwater", "safety:source-water-protection", "incident:camp-fire-paradise-2018", "chemical:activated-carbon"]
+    last_verified: 2026-12-20
+  - slug: pesticides-and-synthetic-organics
+    name: Pesticides and synthetic organic chemicals
+    category: Contaminants
+    summary: Human-made organic chemicals such as herbicides and insecticides that can wash from farms, lawns and roadsides into rivers, reservoirs and shallow groundwater.
+    details:
+      what_they_are: Herbicides such as atrazine and glyphosate, insecticides, and other manufactured organic chemicals that do not evaporate readily.
+      why_they_matter: Concentrations in surface water often peak seasonally after application and rain, so utilities in agricultural regions adjust treatment through the year. Controlling them at the source through land management is usually cheaper than removing them at the plant.
+      typical_uses: [Seasonal source water monitoring, Powdered or granular activated carbon treatment, Watershed partnerships with agricultural producers, Reporting in Consumer Confidence Reports]
+      regulatory_context: Many have maximum contaminant levels; pesticide use itself is regulated separately through product registration.
+    sources: [epa-npdwr, epa-source-water, applied-insight-editorial]
+    related: ["chemical:atrazine", "chemical:glyphosate", "REGULATED_BY regulation:npdwr", "safety:source-water-protection", "material:surface-water", "material:stormwater-runoff", "sector:food-and-agriculture", "chemical:activated-carbon"]
+    last_verified: 2026-12-20
+  - slug: radionuclides
+    name: Radionuclides
+    category: Contaminants
+    summary: Radioactive elements, mostly natural, that dissolve into groundwater from certain rock formations.
+    details:
+      what_they_are: Radium, uranium, and the emitters measured as gross alpha and beta activity; radon gas is a related concern in some groundwater.
+      why_they_matter: Long-term exposure raises cancer risk, and uranium also affects the kidneys. Occurrence is highly regional and depends on geology, so it mainly affects particular groundwater systems and private wells. Treatment concentrates radioactivity into residuals that need careful handling.
+      typical_uses: [Periodic monitoring of groundwater sources, Treatment by ion exchange, lime softening or reverse osmosis, Blending with other sources, Management of treatment residuals]
+      regulatory_context: Regulated under the Radionuclides Rule within the National Primary Drinking Water Regulations.
+    sources: [epa-npdwr, epa-dwreginfo, applied-insight-editorial]
+    related: ["chemical:radium", "chemical:uranium", "REGULATED_BY regulation:npdwr", "material:groundwater", "facility:groundwater-well-field"]
+    last_verified: 2026-12-20
+  - slug: emerging-contaminants
+    name: Emerging contaminants
+    category: Contaminants
+    summary: Substances that are being detected in water and studied for health or ecological effects but are not yet, or only recently, covered by national standards.
+    details:
+      what_they_are: A changing list that currently includes many PFAS, 1,4-dioxane, perchlorate, cyanotoxins, pharmaceuticals and personal care products, and microplastics.
+      why_they_matter: Better laboratory methods keep revealing substances at ever lower concentrations, and utilities need to decide how to respond before regulations exist. National monitoring programmes gather the occurrence data that regulators use to decide what to regulate next.
+      typical_uses: [National occurrence monitoring under the Unregulated Contaminant Monitoring Rule, Health advisories and state-level standards, Research on treatment such as advanced oxidation and membranes, Risk communication with customers]
+      regulatory_context: EPA uses the Contaminant Candidate List, the Unregulated Contaminant Monitoring Rule and regulatory determinations to move contaminants toward regulation; states sometimes act first. Status differs by substance and changes over time.
+    sources: [epa-dwreginfo, epa-pfas, water-research-foundation, applied-insight-editorial]
+    related: ["chemical:1-4-dioxane", "chemical:perchlorate", "chemical:microcystin", "chemical:genx-hfpo-da", "family:pfas", "REGULATED_BY regulation:ucmr", "regulation:safe-drinking-water-act", "regulation:state-primacy", "technology:advanced-oxidation-and-membranes", "technology:real-time-water-quality-sensing", "org:water-research-foundation"]
+    last_verified: 2026-12-20
+  - slug: wastewater-process-chemicals
+    name: Wastewater process chemicals and gases
+    category: Treatment chemicals
+    summary: Chemicals added at wastewater plants to remove nutrients, neutralise chlorine, control odour and condition sludge, together with the hazardous gases that sewage itself generates.
+    details:
+      what_they_are: Dechlorination agents such as sodium bisulfite and sulfur dioxide, carbon sources such as methanol, iron salts, alkalis and polymers, and the gases hydrogen sulfide and methane that form when wastewater and sludge break down without oxygen.
+      why_they_matter: They allow plants to meet discharge permit limits and to handle solids. The gases matter for a different reason - hydrogen sulfide and methane are the main toxic and explosive hazards for wastewater workers, and hydrogen sulfide corrodes sewers, while methane in biogas is a useful energy source.
+      typical_uses: [Dechlorination before discharge, Supplemental carbon for nitrogen removal, Odour and corrosion control in collection systems, Sludge conditioning and biosolids stabilisation, Biogas capture for heat and power]
+      regulatory_context: Use is driven by NPDES permit limits; storage of some chemicals is covered by accident-prevention rules, and worker exposure to sewer gases by confined-space and other safety standards.
+    sources: [epa-npdes, wef, osha-confined-spaces, applied-insight-editorial]
+    related: ["chemical:sodium-bisulfite", "chemical:sulfur-dioxide", "chemical:methanol", "chemical:hydrogen-sulfide", "chemical:methane", "chemical:ferric-chloride", "safety:hydrogen-sulfide-and-biogas-safety", "safety:confined-space-entry", "REGULATED_BY regulation:npdes-program", "facility:wastewater-treatment-plant", "segment:wastewater", "course:wastewater-treatment-basics"]
+    last_verified: 2026-12-20
+  - slug: algal-toxins
+    name: Algal toxins (cyanotoxins)
+    category: Contaminants
+    summary: Toxins produced by cyanobacteria, often called blue-green algae, during harmful algal blooms in lakes, reservoirs and slow rivers.
+    details:
+      what_they_are: Microcystins, cylindrospermopsin, anatoxins and saxitoxins, produced by certain cyanobacteria when warm, calm, nutrient-rich conditions let them multiply.
+      why_they_matter: A bloom at a drinking water intake can force a do-not-drink advisory, as happened in Toledo, Ohio in 2014. Boiling does not make affected water safe. Blooms are becoming a more frequent planning concern as waters warm and nutrient loads persist.
+      typical_uses: [Bloom monitoring at reservoirs and intakes, including by satellite, Treatment adjustments such as powdered activated carbon and careful oxidant use, Public advisories for drinking and recreational water, Watershed nutrient reduction]
+      regulatory_context: No national drinking water standard; EPA has published health advisories for some cyanotoxins and several states have their own response rules.
+    sources: [epa-dwreginfo, epa-source-water, applied-insight-editorial]
+    related: ["chemical:microcystin", "chemical:phosphorus", "chemical:nitrate", "family:nutrients", "incident:toledo-microcystin-2014", "safety:source-water-protection", "technology:satellite-and-remote-sensing", "guidance:contamination-warning-and-response", "material:surface-water", "regulation:ucmr"]
+    last_verified: 2026-12-20
+  - slug: salts-and-minerals
+    name: Salts and minerals
+    category: Water chemistry
+    summary: The dissolved salts and minerals that give water its hardness, taste and corrosiveness, and that at high levels make water brackish or saline.
+    details:
+      what_they_are: Sodium, chloride, sulfate, calcium, magnesium and bicarbonate, measured together as total dissolved solids, with calcium and magnesium making up hardness.
+      why_they_matter: They are mostly aesthetic rather than health concerns, but they determine whether water tastes salty, leaves scale, or corrodes pipes. Road salt, seawater intrusion and drought are raising salinity in some supplies, and conventional treatment does not remove dissolved salts; that takes membranes or blending. Salt is also a treatment input for on-site hypochlorite generation and softening.
+      typical_uses: [Softening of hard water, Desalination of brackish water and seawater, Monitoring of chloride and dissolved solids in source water, Remineralising very pure water after membranes so it is not corrosive]
+      regulatory_context: Chloride, sulfate and total dissolved solids have non-enforceable secondary standards for drinking water; states set surface water criteria.
+    sources: [epa-dwreginfo, usgs-water-science, applied-insight-editorial]
+    related: ["chemical:sodium-chloride", "chemical:calcium-hydroxide", "chemical:sodium-carbonate", "material:seawater-and-brackish-water", "segment:desalination", "facility:desalination-plant", "safety:corrosion-control", "family:ph-and-corrosion-control", "material:stormwater-runoff"]
+    last_verified: 2026-12-20

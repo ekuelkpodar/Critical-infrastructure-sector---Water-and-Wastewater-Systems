@@ -1,0 +1,423 @@
+# Educational profiles of generic water and wastewater facility and asset TYPES. Nothing here describes a real site.
+# No locations, layouts, capacities, system details or security postures are included by design.
+# In `details`, `economic_role` means the role in the water system and community, `product_categories` means the
+# services or outputs, and `manufacturing_functions` means the unit processes or functions performed.
+table: facility_types
+items:
+  # ---------------------------------------------------------------- source and intake
+  - slug: surface-water-intake
+    name: Surface water intake
+    category: Source and intake
+    summary: The structure where a utility draws untreated (raw) water from a river, lake or reservoir and sends it toward the treatment plant. It is the first engineered point in a surface water supply.
+    details:
+      purpose: Withdraw raw water reliably and at the best available quality, keep out debris and aquatic life, and deliver the water to treatment.
+      economic_role: Surface water supplies a large share of the people served by community water systems in the United States. An intake is often a single point that a whole community depends on, so its reliability and the quality of the water reaching it shape everything downstream.
+      product_categories: [Raw water delivered to treatment, Early information about source water quality, Flow data used for water rights and withdrawal reporting]
+      resource_requirements: [A dependable river or lake or reservoir source, Electricity for raw water pumps, Screens and cleaning equipment, Access for inspection and maintenance, Source water monitoring instruments, Permits or water rights for the withdrawal]
+      workforce_roles: [Water treatment operators, Maintenance mechanics and electricians, Instrumentation technicians, Source water and watershed specialists, Divers or specialist inspection contractors]
+      manufacturing_functions: [Withdrawal at one or more depths, Coarse and fine screening, Raw water pumping, Raw water conveyance to the plant, Source water quality monitoring, Optional pre-treatment such as oxidant addition]
+      typical_process_flow: [Water enters through an intake opening sited away from the bank and bottom sediments, Screens remove debris and protect aquatic life, Pumps or gravity move the raw water into a pipeline or channel, Instruments and samples record raw water quality, Raw water arrives at the treatment plant headworks]
+      environmental_considerations: Intakes are designed and operated to limit harm to fish and other aquatic life and to respect minimum stream flows. Raw water quality changes with storms, drought, algal blooms, wildfire and upstream spills, so operators watch conditions in the watershed as well as at the intake.
+      safety_practices: [Working-over-water and drowning prevention measures, Lockout and tagout before work on screens and pumps, Confined space procedures for wet wells and vaults, Safe handling of any pre-treatment chemicals, Winter and flood access planning, Two-person or check-in rules for remote work]
+      cybersecurity_requirements: [Include intake pumps and instruments in the control system asset inventory, Protect telemetry links between the intake and the plant, Remove default passwords from remote controllers, Keep the ability to run pumps locally by hand, Alarm on loss of communication as well as on process conditions]
+      regulations: [safe-drinking-water-act, surface-water-treatment-rules, clean-water-act, awia-2018-section-2013, state-primacy, ten-states-standards, awwa-g430, nist-sp-800-82]
+      sustainability_opportunities: [Watershed protection partnerships that reduce treatment needs, Fish-friendly screen designs, Efficient pumps and variable speed drives, Multiple intake depths to adapt to changing water quality, Planning for lower and more variable water levels]
+    sources: [epa-source-water, epa-sdwa, usgs-water-science, epa-water-resilience, applied-insight-editorial]
+    related: ["BELONGS_TO segment:drinking-water", "DEPENDS_ON_CATEGORY material:surface-water", "safety:source-water-protection", "guidance:source-and-intake-protection", "facility:conventional-water-treatment-plant", "facility:raw-water-reservoir-and-dam", "REGULATED_BY regulation:surface-water-treatment-rules", "incident:elk-river-chemical-spill-2014", "incident:toledo-microcystin-2014", "course:source-water-and-watersheds"]
+    last_verified: 2026-12-20
+
+  - slug: groundwater-well-field
+    name: Groundwater well field
+    category: Source and intake
+    summary: A group of wells that pump water from an aquifer for public supply. Groundwater is often cleaner and steadier than surface water, but it still needs protection, monitoring and usually some treatment.
+    details:
+      purpose: Withdraw groundwater from one or more aquifers and deliver it, often after disinfection or other treatment, to the distribution system.
+      economic_role: Most of the public water systems in the United States, and especially small and rural ones, rely on groundwater. Wells let a community develop supply in steps and close to where the water is used.
+      product_categories: [Raw or treated groundwater for public supply, Aquifer level and water quality records, Seasonal or emergency supply that backs up surface sources]
+      resource_requirements: [A productive aquifer and the right to pump from it, Electricity for well pumps, Well casings and screens and pumps, Disinfection and any needed treatment equipment, Land control around each wellhead, Periodic well rehabilitation]
+      workforce_roles: [Water system operators, Well drillers and pump contractors, Hydrogeologists, Electricians and instrumentation technicians, Samplers and laboratory analysts]
+      manufacturing_functions: [Pumping from the aquifer, Wellhead protection, Disinfection, Treatment for local issues such as iron or manganese or arsenic or nitrate or PFAS, Blending of wells with different quality, Monitoring of water levels and quality]
+      typical_process_flow: [A submersible or vertical turbine pump lifts water up the well, Water passes the sanitary wellhead and a sample tap and meter, Treatment chemicals or processes are applied where needed, Water enters a storage tank or the distribution system, Operators track pumping rates and water levels and quality over time]
+      environmental_considerations: Pumping more than an aquifer is recharged lowers water levels and can cause wells to fail, land to subside or salt water to move inland near coasts. Land uses near wells, such as septic systems, fuel storage, agriculture and industry, influence groundwater quality, which is why wellhead protection areas are mapped and managed.
+      safety_practices: [Electrical safety and lockout and tagout for pump work, Safe storage and handling of disinfection chemicals, Sanitary practices during well construction and repair, Disinfection and testing before a well returns to service, Lifting and rigging safety when pulling pumps]
+      cybersecurity_requirements: [Change default credentials on well controllers and radios, Avoid exposing well controls directly to the internet, Use secure and logged remote access, Keep local manual control available at each well, Record normal operating ranges so abnormal behaviour is noticed]
+      regulations: [safe-drinking-water-act, ground-water-rule, revised-total-coliform-rule, npdwr, pfas-npdwr, state-primacy, ten-states-standards, awia-2018-section-2013, nsf-ansi-60-61]
+      sustainability_opportunities: [Managed aquifer recharge, Conjunctive use of surface water and groundwater, High-efficiency pumps and motors, Wellhead protection through land management, Regular rehabilitation to extend well life]
+    sources: [epa-source-water, epa-dwreginfo, usgs-water-science, usgs-water-use, applied-insight-editorial]
+    related: ["BELONGS_TO segment:drinking-water", "DEPENDS_ON_CATEGORY material:groundwater", "REGULATED_BY regulation:ground-water-rule", "safety:source-water-protection", "guidance:source-and-intake-protection", "guidance:remote-site-security", "category:rural-and-small-systems", "incident:walkerton-2000", "control:default-password-elimination"]
+    last_verified: 2026-12-20
+
+  - slug: raw-water-reservoir-and-dam
+    name: Raw water reservoir and dam
+    category: Source and intake
+    summary: A dam and the lake behind it, used to store untreated water so that supply is available through dry seasons and droughts. Many reservoirs also serve flood control, hydropower, recreation or irrigation.
+    details:
+      purpose: Capture water when it is plentiful and release or withdraw it when it is needed, smoothing out the natural swings in river flow.
+      economic_role: Storage is what turns a variable river into a dependable supply. Reservoirs can serve many communities at once and are often owned or operated by a different body from the water utility, such as a federal agency, a regional authority or a wholesale supplier.
+      product_categories: [Stored raw water for public supply, Drought reserve, Flood attenuation, Regulated downstream releases, Hydropower and recreation at multi-purpose sites]
+      resource_requirements: [A watershed that yields enough runoff or snowmelt, A dam with spillway and outlet works, Land or agreements protecting the watershed, Instrumentation for dam safety monitoring, Skilled inspection and engineering support]
+      workforce_roles: [Reservoir and dam operators, Dam safety engineers, Watershed managers and rangers, Limnologists and water quality scientists, Maintenance crews]
+      manufacturing_functions: [Storage of runoff and snowmelt, Controlled release and withdrawal, Selective withdrawal from different depths, Reservoir water quality management, Dam surveillance and maintenance, Flood and drought operations]
+      environmental_considerations: Reservoirs change river flow, temperature and sediment movement, and they affect fish passage. Stored water can stratify in warm months and can develop algal blooms, low oxygen and taste and odour problems. Sedimentation gradually reduces storage volume.
+      safety_practices: [A dam safety programme with routine inspection and instrument readings, Emergency action plans coordinated with downstream communities, Public safety measures around spillways and outlets, Working-over-water safety for staff, Clear authority for operating gates in floods]
+      cybersecurity_requirements: [Protect control of gates and valves with strong authentication and local overrides, Separate monitoring networks from business networks, Keep dam safety instruments readable if the main system is unavailable, Restrict and log remote access, Coordinate cyber and dam safety emergency procedures]
+      regulations: [safe-drinking-water-act, clean-water-act, awia-2018-section-2013, awwa-j100, state-primacy, nist-sp-800-82, cisa-cpgs]
+      sustainability_opportunities: [Forest and watershed management that protects water quality, Environmental flow releases, Sediment management, Forecast-informed reservoir operations, Hydropower recovery at outlets]
+    sources: [usbr, usace, usgs-water-science, epa-source-water, applied-insight-editorial]
+    related: ["BELONGS_TO segment:water-resources", "RELATED_TO sector:dams", "material:snowpack-and-reservoir-storage", "material:surface-water", "org:usbr", "org:usace", "guidance:drought-contingency", "guidance:flood-preparedness", "facility:surface-water-intake", "safety:source-water-protection"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- drinking water treatment
+  - slug: conventional-water-treatment-plant
+    name: Conventional water treatment plant
+    category: Drinking water treatment
+    summary: A plant that cleans surface water using the classic sequence of coagulation, flocculation, sedimentation, filtration and disinfection. It is the most common design for larger surface water systems.
+    details:
+      purpose: Remove particles, microbes and many chemical contaminants from raw water and disinfect it so that it is safe to drink and stable in the pipes.
+      economic_role: The treatment plant is the main public health barrier between a source and a community. Homes, hospitals, schools, firefighting and most businesses rely on it running every hour of the year, and there is usually little or no substitute if it stops.
+      product_categories: [Treated drinking water, Treatment residuals that must be managed, Water quality and compliance data, Fire protection supply through the distribution system]
+      resource_requirements: [Raw water of manageable quality, Electricity with backup power, Treatment chemicals such as coagulants and disinfectants and pH adjusters, Filter media, Certified operators on shift, Laboratory and online monitoring, Spare parts for pumps and valves and instruments]
+      workforce_roles: [Certified water treatment operators, Plant superintendent, Maintenance mechanics and electricians, Instrumentation and control technicians, Laboratory analysts, Process engineers, SCADA and IT staff]
+      manufacturing_functions: [Screening and raw water pumping, Coagulation and rapid mixing, Flocculation, Sedimentation or other clarification, Granular media filtration, Disinfection, Corrosion control and pH adjustment, Fluoridation where practised, Clearwell storage and high-service pumping, Residuals handling]
+      typical_process_flow: [Raw water arrives and is screened, A coagulant is mixed in so that fine particles can clump together, Gentle stirring grows the clumps into larger floc, Floc settles out in sedimentation basins, Water passes through filters that remove remaining particles, A disinfectant is added and given contact time, The chemistry is adjusted to protect pipes and a disinfectant residual is maintained, Finished water is stored in a clearwell and pumped to the distribution system]
+      environmental_considerations: Plants produce residuals, mainly settled solids and filter backwash water, which are treated, recycled within limits, or sent to a sewer or landfill. Energy use is dominated by pumping. Chemical storage needs containment so that spills do not reach waterways.
+      safety_practices: [Chemical handling procedures with compatible storage and clear labelling, Chlorine gas safety programme where gas is used, Confined space entry controls for basins and tanks and vaults, Lockout and tagout for mechanical and electrical work, Fall and drowning protection around open basins, Management of change for process and chemical changes, Emergency response planning with local responders]
+      cybersecurity_requirements: [Maintain an inventory of control system assets, Separate the control network from business systems and the internet, Require multi-factor authentication for any remote access, Protect chemical feed setpoints with limits and alarms that do not depend on one screen, Keep tested offline backups of controller programs and configurations, Practise manual operation of critical processes, Review control changes with operations staff before applying them]
+      regulations: [safe-drinking-water-act, npdwr, surface-water-treatment-rules, disinfection-byproducts-rules, lead-and-copper-rule, revised-total-coliform-rule, awia-2018-section-2013, epa-rmp-rule, osha-psm-standard, epcra, nsf-ansi-60-61, state-primacy, ten-states-standards, nist-csf-2, nist-sp-800-82, awwa-cybersecurity-guidance, cisa-cpgs]
+      sustainability_opportunities: [Optimised coagulant and energy use, Recovery and reuse of backwash water within regulatory limits, High-efficiency pumping, On-site solar or other renewable generation, Beneficial use of residuals, Source water protection to reduce treatment burden]
+    sources: [epa-dwreginfo, epa-npdwr, cdc-drinking-water, awwa, epa-water-cyber, applied-insight-editorial]
+    related: ["BELONGS_TO segment:drinking-water", "BELONGS_TO industry:221310", "safety:multiple-barrier-approach", "safety:disinfection-and-ct", "safety:turbidity-and-filtration-performance", "family:coagulants-and-flocculants", "family:disinfectants", "technology:scada", "technology:chemical-feed-control", "guidance:treatment-plant-security", "REGULATED_BY regulation:surface-water-treatment-rules", "GUIDED_BY regulation:nist-sp-800-82", "incident:milwaukee-cryptosporidium-1993", "incident:oldsmar-2021", "course:drinking-water-treatment-basics"]
+    last_verified: 2026-12-20
+
+  - slug: membrane-and-advanced-treatment-plant
+    name: Membrane and advanced treatment plant
+    category: Drinking water treatment
+    summary: A plant that uses membranes, advanced oxidation, activated carbon, ion exchange or similar processes, either instead of or in addition to conventional treatment, to deal with contaminants that are harder to remove.
+    details:
+      purpose: Provide a more complete or more targeted barrier against microbes, dissolved organic matter, PFAS, taste and odour compounds, algal toxins and other contaminants that conventional treatment handles poorly.
+      economic_role: Advanced processes let communities use more challenging sources and meet newer standards, but they cost more to build and run. Their spread is closely tied to regulation, to funding programmes and to what customers can afford.
+      product_categories: [Treated drinking water, Concentrate or spent media that must be managed, Detailed process performance data]
+      resource_requirements: [Feed water with suitable pre-treatment, More electricity than conventional treatment for pressure-driven membranes, Membrane modules and cleaning chemicals, Granular activated carbon or ion exchange resin, Ultraviolet lamps or ozone generation equipment, Operators trained on the specific processes, A dependable supply of replacement media and parts]
+      workforce_roles: [Certified water treatment operators with advanced process training, Process engineers, Instrumentation and control technicians, Maintenance staff, Laboratory analysts, Vendor service technicians]
+      manufacturing_functions: [Pre-treatment and fine screening, Microfiltration or ultrafiltration, Nanofiltration or reverse osmosis, Ozonation or advanced oxidation, Granular activated carbon adsorption, Ion exchange, Ultraviolet disinfection, Membrane integrity testing, Post-treatment stabilisation and disinfection]
+      typical_process_flow: [Raw or pre-treated water is strained to protect the membranes, Low-pressure membranes remove particles and most microbes, Optional high-pressure membranes or adsorbents or ion exchange remove dissolved contaminants, Oxidation or ultraviolet light provides further treatment, Routine integrity tests confirm that the membrane barrier is intact, The water is stabilised and disinfected and sent to storage]
+      environmental_considerations: Membrane concentrate, spent carbon and spent resin carry the contaminants that were removed, so their handling and final disposal or regeneration matter. Higher energy use increases the carbon footprint unless it is offset by efficiency or cleaner power.
+      safety_practices: [Safe handling of cleaning chemicals including acids and caustics, Ozone and oxygen system safety, Ultraviolet lamp handling including mercury precautions, Pressure system safety, Confined space controls for contactors and vessels, Management of change when media or membranes or chemicals are changed]
+      cybersecurity_requirements: [Treat vendor-supplied skid controllers as part of the control system inventory, Control and time-limit vendor remote access, Segment process units so that a problem in one does not spread, Protect integrity test results and other compliance data from alteration, Keep offline backups of controller logic and recipes, Patch on a planned schedule agreed with operations]
+      regulations: [safe-drinking-water-act, npdwr, surface-water-treatment-rules, pfas-npdwr, disinfection-byproducts-rules, nsf-ansi-60-61, state-primacy, awia-2018-section-2013, nist-sp-800-82, isa-iec-62443, awwa-cybersecurity-guidance]
+      sustainability_opportunities: [Energy recovery and efficient pumps, Longer membrane and media life through good pre-treatment, Regeneration and reuse of activated carbon, Higher water recovery to reduce concentrate volume, Renewable power supply]
+    sources: [epa-dwreginfo, epa-pfas, water-research-foundation, awwa, applied-insight-editorial]
+    related: ["BELONGS_TO segment:drinking-water", "technology:advanced-oxidation-and-membranes", "technology:pfas-treatment-technologies", "family:pfas", "family:adsorbents-and-media", "material:membranes-and-filter-media", "material:activated-carbon-supply", "REGULATED_BY regulation:pfas-npdwr", "facility:conventional-water-treatment-plant", "facility:desalination-plant", "control:secure-vendor-access", "incident:toledo-microcystin-2014"]
+    last_verified: 2026-12-20
+
+  - slug: desalination-plant
+    name: Desalination plant
+    category: Drinking water treatment
+    summary: A plant that removes dissolved salts from seawater or brackish groundwater to make fresh water, most often using reverse osmosis.
+    details:
+      purpose: Create a drinking water supply from salty sources that are largely independent of rainfall.
+      economic_role: Desalination adds a drought-resistant source in coastal and arid regions and where brackish groundwater is available inland. It is usually one of the more expensive supplies a utility can develop, so it tends to complement rather than replace other sources.
+      product_categories: [Desalinated drinking water, Concentrate (brine) requiring disposal, A drought-resilient share of regional supply]
+      resource_requirements: [Seawater or brackish source water, Large and reliable electricity supply, Reverse osmosis membranes and high-pressure pumps, Pre-treatment and cleaning chemicals, Post-treatment minerals for stabilisation, A permitted route for concentrate disposal]
+      workforce_roles: [Certified treatment operators, Membrane process engineers, Mechanical and electrical maintenance staff, Instrumentation technicians, Environmental compliance specialists, Laboratory analysts]
+      manufacturing_functions: [Intake and screening, Pre-treatment to protect membranes, High-pressure reverse osmosis, Energy recovery, Post-treatment remineralisation and disinfection, Concentrate management]
+      typical_process_flow: [Salty water is drawn from the sea or a brackish aquifer, Pre-treatment removes particles and organisms that would foul the membranes, High-pressure pumps push water through reverse osmosis membranes that hold back salts, Energy recovery devices capture pressure from the concentrate stream, Minerals are added back so the water is not corrosive and a disinfectant is applied, Fresh water goes to the distribution system and the concentrate goes to its permitted disposal route]
+      environmental_considerations: Open intakes can harm marine life, and concentrate discharges must be managed so that salinity and treatment chemicals do not damage receiving waters. Inland plants often have limited options for concentrate, such as deep wells or evaporation. Energy demand is the main contributor to cost and emissions.
+      safety_practices: [High-pressure system safety and guarding, Chemical handling for acids and antiscalants and cleaning solutions, Electrical safety for large motors and drives, Confined space controls, Corrosion monitoring in a salt environment, Management of change]
+      cybersecurity_requirements: [Segment high-pressure trains and energy recovery controls, Protect variable frequency drives and their engineering access, Manage vendor remote support through approved and monitored paths, Monitor for abnormal commands and setpoint changes, Maintain offline backups and tested restoration procedures]
+      regulations: [safe-drinking-water-act, npdwr, clean-water-act, npdes-program, nsf-ansi-60-61, state-primacy, awia-2018-section-2013, nist-sp-800-82, isa-iec-62443]
+      sustainability_opportunities: [Energy recovery devices and efficient membranes, Renewable electricity, Subsurface intakes where geology allows, Research into mineral recovery from concentrate, Pairing with water reuse to diversify supply]
+    sources: [usbr, epa-dwreginfo, usgs-water-science, water-research-foundation, applied-insight-editorial]
+    related: ["BELONGS_TO segment:desalination", "DEPENDS_ON_CATEGORY material:seawater-and-brackish-water", "DEPENDS_ON_CATEGORY sector:energy", "technology:advanced-oxidation-and-membranes", "technology:variable-frequency-drives", "family:salts-and-minerals", "material:membranes-and-filter-media", "REGULATED_BY regulation:npdes-program", "facility:membrane-and-advanced-treatment-plant", "guidance:drought-contingency", "course:water-reuse-and-future-supply"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- storage and conveyance
+  - slug: treated-water-storage
+    name: Treated water storage
+    category: Storage and conveyance
+    summary: Tanks and covered reservoirs that hold finished drinking water within the distribution system. They balance daily swings in demand, keep pressure steady and hold a reserve for fires and emergencies.
+    details:
+      purpose: Store treated water close to customers so that supply and pressure hold up during peak use, pump or main outages and firefighting.
+      economic_role: Storage lets treatment plants and pumps run at steadier and more efficient rates, and it is the main reason water is available at the hydrant when a fire starts. Elevated tanks also provide pressure by gravity for a time when power is lost.
+      product_categories: [Pressure stability, Peak-hour supply, Fire protection reserve, Emergency reserve]
+      resource_requirements: [Elevated or ground-level tanks or covered reservoirs, Coatings and corrosion protection, Level and pressure and water quality instruments, Screened vents and overflows and secure hatches, Periodic inspection and cleaning services]
+      workforce_roles: [Distribution system operators, Tank inspectors and coating contractors, Instrumentation technicians, Water quality staff, Maintenance crews]
+      manufacturing_functions: [Filling and drawing in a daily cycle, Level control, Mixing and turnover to keep water fresh, Maintenance of disinfectant residual, Inspection and cleaning and recoating]
+      environmental_considerations: Water that sits too long loses its disinfectant residual and can form more disinfection byproducts or support microbial growth, so operators manage water age. Draining and cleaning discharges need dechlorination before reaching streams.
+      safety_practices: [Fall protection for climbing and roof work, Confined space entry procedures for tank interiors, Sanitary protection of vents and hatches and overflows, Disinfection and testing before returning a tank to service, Lead-safe practices when old coatings are disturbed]
+      cybersecurity_requirements: [Protect level signals and the pump controls that depend on them, Alarm on implausible or frozen level readings, Give operators an independent way to confirm levels, Secure telemetry cabinets and radios at tank sites, Remove default credentials from remote devices]
+      regulations: [safe-drinking-water-act, revised-total-coliform-rule, disinfection-byproducts-rules, nsf-ansi-60-61, state-primacy, ten-states-standards, awia-2018-section-2013, awwa-g430]
+      sustainability_opportunities: [Mixing systems that reduce flushing and water loss, Pumping schedules that use off-peak electricity, Long-life coating systems, Careful siting of communications equipment on tanks so that sanitary integrity is kept]
+    sources: [epa-dwreginfo, awwa, cdc-drinking-water, epa-water-resilience, applied-insight-editorial]
+    related: ["BELONGS_TO segment:drinking-water", "safety:distribution-system-integrity", "safety:pressure-management", "guidance:distribution-and-storage-security", "guidance:remote-site-security", "facility:pumping-and-booster-station", "facility:transmission-and-distribution-network", "technology:telemetry-networks", "REGULATED_BY regulation:revised-total-coliform-rule", "incident:texas-hacktivist-tank-overflows-2024", "threat:data-integrity-and-telemetry-tampering"]
+    last_verified: 2026-12-20
+
+  - slug: pumping-and-booster-station
+    name: Pumping and booster station
+    category: Storage and conveyance
+    summary: A station whose pumps move drinking water from the plant into the system (high-service pumping) or raise pressure for higher ground and distant areas (booster pumping).
+    details:
+      purpose: Add the energy needed to move water through pipes, fill storage tanks and keep adequate pressure across different elevations.
+      economic_role: Pumping is the largest use of electricity in most water systems, so stations drive both operating cost and dependence on the power grid. Many are unstaffed and spread across the service area.
+      product_categories: [Flow and pressure for the distribution system, Tank filling, Transfer between pressure zones]
+      resource_requirements: [Reliable electricity and backup generation or portable generator connections, Pumps and motors and drives, Valves and surge protection, Telemetry and controls, Spare parts and maintenance access]
+      workforce_roles: [Distribution operators, Pump mechanics, Electricians, Instrumentation and control technicians, Energy managers]
+      manufacturing_functions: [Pumping, Pressure and flow control, Surge and transient control, Optional booster disinfection, Remote monitoring and control]
+      environmental_considerations: Energy use and the emissions that go with it are the main footprint. Backup generators bring fuel storage and air permitting duties, and noise can matter in residential areas.
+      safety_practices: [Electrical safety and arc-flash awareness, Lockout and tagout, Guarding of rotating equipment, Confined space procedures for vaults and wet wells, Safe fuel handling for generators, Lone-worker check-in procedures]
+      cybersecurity_requirements: [Inventory controllers and drives and communication devices at each station, Use authenticated and encrypted telemetry where the technology allows, Limit who can change pump setpoints and sequences, Provide local manual control that staff practise using, Alarm on unexpected starts and stops and on communication loss]
+      regulations: [safe-drinking-water-act, state-primacy, ten-states-standards, awia-2018-section-2013, awwa-g430, nist-sp-800-82, cisa-cpgs]
+      sustainability_opportunities: [High-efficiency pumps and motors, Variable frequency drives matched to demand, Pump scheduling against storage and electricity tariffs, Pressure management to cut leakage and energy, Regular pump testing and refurbishment]
+    sources: [epa-water-resilience, awwa, nist-sp-800-82r3, applied-insight-editorial]
+    related: ["BELONGS_TO segment:drinking-water", "DEPENDS_ON_CATEGORY sector:energy", "material:electricity", "material:pumps-and-motors", "technology:variable-frequency-drives", "technology:backup-power-and-energy-management", "technology:rtu", "safety:pressure-management", "guidance:power-outage-preparedness", "guidance:remote-site-security", "control:manual-operation-capability", "incident:texas-winter-storm-2021"]
+    last_verified: 2026-12-20
+
+  - slug: transmission-and-distribution-network
+    name: Transmission and distribution network
+    category: Storage and conveyance
+    summary: The buried pipes, valves, hydrants, service lines and meters that carry treated drinking water from the plant to every tap. It is usually the largest and least visible asset a water utility owns.
+    details:
+      purpose: Deliver safe water at adequate pressure and flow to homes, businesses, institutions and fire hydrants, and keep it safe along the way.
+      economic_role: The network represents most of the replacement value of a typical drinking water system. Much of it is ageing, and the cost of renewing it is the largest part of the drinking water investment needs that national surveys report.
+      product_categories: [Delivered drinking water, Fire protection flow, Metered consumption data, Pressure at the customer connection]
+      resource_requirements: [Pipe and fittings and valves and hydrants, Excavation and repair crews and equipment, Maps and asset records, Metering, Flushing and valve exercising programmes, Capital funding for renewal]
+      workforce_roles: [Distribution operators, Pipe crews and equipment operators, Meter technicians, GIS and asset management analysts, Hydraulic modellers, Cross-connection control specialists, Customer service staff]
+      manufacturing_functions: [Transmission in large mains, Distribution in smaller mains, Pressure zone management, Valve and hydrant operation, Main repair and replacement, Flushing, Service connection and metering, Water quality monitoring in the system]
+      environmental_considerations: Leaks and breaks waste treated water and the energy and chemicals already invested in it. Discharges from flushing and breaks need care because of chlorine. Lead service lines and older plumbing materials remain a public health concern that corrosion control and replacement programmes address.
+      safety_practices: [Trench and excavation safety, Traffic control at work sites, Sanitary main repair and disinfection practices, Maintaining positive pressure, Backflow prevention at hazardous connections, Underground utility locating before digging]
+      cybersecurity_requirements: [Protect metering and customer systems as business-critical data, Secure remotely operated valves and pressure control devices, Keep sensitive network maps and models on a need-to-know basis, Separate smart metering networks from control networks, Include distribution telemetry in monitoring and incident response plans]
+      regulations: [safe-drinking-water-act, revised-total-coliform-rule, lead-and-copper-rule, disinfection-byproducts-rules, nsf-ansi-60-61, state-primacy, ten-states-standards, awia-2018-section-2013, iija-water-provisions, srf-programs]
+      sustainability_opportunities: [Water loss auditing and leak detection, Pressure management, Risk-based pipe renewal, Trenchless rehabilitation, Lead service line replacement, Advanced metering to help customers find leaks]
+    sources: [epa-dwinsa, epa-lead, awwa, asce-report-card, epa-dwreginfo, applied-insight-editorial]
+    related: ["BELONGS_TO segment:drinking-water", "BELONGS_TO industry:237110", "safety:distribution-system-integrity", "safety:cross-connection-control", "safety:corrosion-control", "safety:pressure-management", "material:pipe-and-fittings", "technology:ami-smart-metering", "technology:hydraulic-modeling", "technology:advanced-leak-detection", "technology:gis", "guidance:asset-management", "guidance:distribution-and-storage-security", "REGULATED_BY regulation:lead-and-copper-rule", "incident:flint-water-crisis", "incident:jackson-water-crisis-2022", "course:distribution-systems"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- wastewater collection
+  - slug: wastewater-collection-system
+    name: Wastewater collection system
+    category: Wastewater collection
+    summary: The network of sewers, manholes and force mains that carries used water from homes and businesses to a treatment plant. Most of it flows by gravity.
+    details:
+      purpose: Remove wastewater from the community quickly and without leaks or overflows, protecting public health and local waterways.
+      economic_role: Sewers made dense cities liveable, and they remain a basic condition for development. Like water mains, they are long-lived buried assets with large renewal needs, and their condition determines how much rain and groundwater reaches the treatment plant.
+      product_categories: [Conveyance of wastewater to treatment, Protection of streets and buildings from sewage backups, Flow data for planning and billing, Samples for wastewater-based public health surveillance]
+      resource_requirements: [Gravity sewers and manholes and force mains, Lift stations where gravity is not enough, Cleaning and inspection equipment, Maps and condition records, Capital funding for rehabilitation]
+      workforce_roles: [Collection system operators, Sewer cleaning and CCTV inspection crews, Construction and repair crews, Pretreatment inspectors, Engineers and asset managers, GIS analysts]
+      manufacturing_functions: [Gravity conveyance, Pumped conveyance through force mains, Cleaning and root control, Inspection and condition assessment, Rehabilitation and replacement, Control of fats and oils and grease, Odour and corrosion control, Flow monitoring]
+      environmental_considerations: Blockages, pipe failures and excess wet-weather flow can cause sanitary sewer overflows that release untreated sewage. Cracked pipes let groundwater in and sewage out. Hydrogen sulfide generated in sewers causes odour and corrodes concrete and metal.
+      safety_practices: [Confined space entry procedures with atmospheric testing, Hydrogen sulfide and oxygen-deficiency awareness, Traffic control, Trench safety, Hygiene and vaccination programmes for workers, Safe operation of high-pressure cleaning equipment]
+      cybersecurity_requirements: [Include flow monitors and remote sensors in the asset inventory, Secure cellular and radio telemetry, Protect overflow monitoring data from alteration, Keep lift station controls separate from business systems, Plan for manual response if remote visibility is lost]
+      regulations: [clean-water-act, npdes-program, pretreatment-program, cso-control-policy, state-primacy, ten-states-standards, awwa-j100, nist-sp-800-82]
+      sustainability_opportunities: [Reducing inflow and infiltration, Trenchless pipe lining, Heat recovery from sewage, Sensor-based cleaning schedules, Fats and oils and grease recovery programmes]
+    sources: [epa-npdes, epa-cwns, wef, asce-report-card, cdc-nwss, applied-insight-editorial]
+    related: ["BELONGS_TO segment:wastewater", "BELONGS_TO industry:221320", "safety:sanitary-sewer-overflow-prevention", "safety:confined-space-entry", "safety:hydrogen-sulfide-and-biogas-safety", "safety:wastewater-worker-health", "facility:lift-station", "facility:wastewater-treatment-plant", "facility:combined-sewer-system", "technology:wastewater-based-epidemiology", "REGULATED_BY regulation:npdes-program", "regulation:pretreatment-program", "course:collection-systems"]
+    last_verified: 2026-12-20
+
+  - slug: lift-station
+    name: Lift station
+    category: Wastewater collection
+    summary: A pumping station that raises wastewater from a low point so it can continue flowing toward the treatment plant. A community may have a handful or many hundreds.
+    details:
+      purpose: Move wastewater uphill or across flat ground where gravity sewers alone would have to be impractically deep.
+      economic_role: Lift stations make it possible to serve low-lying and spread-out areas. They are numerous, mostly unstaffed and dependent on electricity, which makes them a common point of failure in storms and power outages.
+      product_categories: [Pumped wastewater conveyance, Level and run-time data, Alarm notification]
+      resource_requirements: [Electricity and a backup power arrangement, Submersible or dry-pit pumps, Wet well and valves, Level sensors and a controller, Telemetry or an alarm dialler, Access for vacuum trucks and cranes]
+      workforce_roles: [Collection system operators, Pump mechanics, Electricians, Instrumentation technicians, On-call response crews]
+      manufacturing_functions: [Collection in a wet well, Level-based pump control, Pumping into a force main, Screening or grinding of debris, Odour control, Alarm and telemetry reporting]
+      environmental_considerations: A station that stops can overflow to streets and streams within a short time, so backup power, spare pumps and alarms are central. Wet wells generate hydrogen sulfide, which causes odour and corrosion.
+      safety_practices: [Confined space entry controls for wet wells, Gas monitoring, Lockout and tagout, Electrical safety in wet locations, Safe lifting of pumps, Hygiene practices for contact with sewage]
+      cybersecurity_requirements: [Replace default passwords on controllers and cellular modems, Keep stations off the public internet or behind protected access, Retain simple local controls such as float-based backup that work without the network, Alarm through a path that does not depend on a single system, Record and review remote changes]
+      regulations: [clean-water-act, npdes-program, state-primacy, ten-states-standards, nist-sp-800-82, cisa-cpgs, waterisac-fundamentals]
+      sustainability_opportunities: [Efficient pumps and controls, Right-sizing as flows change, Remote monitoring that reduces truck visits, Flood-proofing or elevating electrical equipment, Odour and corrosion control that extends asset life]
+    sources: [epa-water-resilience, wef, epa-npdes, cisa-water-cyber, applied-insight-editorial]
+    related: ["BELONGS_TO segment:wastewater", "BELONGS_TO facility:wastewater-collection-system", "DEPENDS_ON_CATEGORY sector:energy", "safety:confined-space-entry", "safety:hydrogen-sulfide-and-biogas-safety", "safety:sanitary-sewer-overflow-prevention", "technology:plc", "technology:rtu", "technology:telemetry-networks", "guidance:remote-site-security", "guidance:backup-power-resilience", "guidance:flood-preparedness", "control:internet-exposure-reduction", "threat:internet-exposed-control-systems", "incident:maroochy-shire-2000"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- wastewater treatment
+  - slug: wastewater-treatment-plant
+    name: Wastewater treatment plant
+    category: Wastewater treatment
+    summary: A plant that cleans sewage before it is returned to a river, lake or the sea. It uses physical settling, biological treatment by microorganisms and disinfection.
+    details:
+      purpose: Remove solids, organic matter, pathogens and, where required, nutrients from wastewater so that the discharge protects public health and the receiving water.
+      economic_role: Wastewater treatment protects downstream drinking water sources, fisheries, recreation and property values. Publicly owned treatment works serve most of the US population, and they operate under discharge permits that define what they must achieve.
+      product_categories: [Treated effluent, Biosolids, Biogas where digestion is used, Compliance monitoring data, Samples for public health surveillance]
+      resource_requirements: [Electricity especially for aeration and pumping, A healthy biological process, Treatment chemicals for disinfection and dechlorination and nutrient or odour control, Certified operators, Laboratory capability, Solids handling and disposal routes]
+      workforce_roles: [Certified wastewater operators, Plant superintendent, Maintenance mechanics and electricians, Instrumentation and control technicians, Laboratory analysts, Industrial pretreatment staff, Process engineers]
+      manufacturing_functions: [Preliminary treatment by screening and grit removal, Primary clarification, Secondary biological treatment, Secondary clarification, Nutrient removal where required, Tertiary filtration where required, Disinfection, Solids thickening and stabilisation and dewatering, Effluent discharge and monitoring]
+      typical_process_flow: [Wastewater arrives at the headworks where screens and grit chambers remove rags and sand, Primary clarifiers let heavier solids settle and grease float, Microorganisms in aerated tanks consume dissolved organic matter, Secondary clarifiers separate the microorganisms from the cleaned water, Additional steps remove nitrogen or phosphorus or fine particles where the permit requires, The effluent is disinfected and any chlorine is removed before discharge, Settled solids are thickened and stabilised and dewatered for use or disposal]
+      environmental_considerations: Effluent quality directly affects the receiving water, particularly for oxygen demand, nutrients, ammonia and pathogens. Plants also manage odours, biosolids, greenhouse gas emissions and contaminants such as PFAS that pass into wastewater from homes and industry.
+      safety_practices: [Confined space entry controls, Hydrogen sulfide and methane monitoring, Drowning and fall protection around tanks, Hygiene and infection prevention for workers, Chemical handling procedures, Lockout and tagout, Hot work controls near digesters and gas systems]
+      cybersecurity_requirements: [Maintain a control system asset inventory, Separate control and business networks, Secure remote access with multi-factor authentication, Protect aeration and chemical feed and disinfection controls with limits and independent alarms, Keep offline backups of controller logic, Protect laboratory and compliance data, Exercise manual operation and incident response]
+      regulations: [clean-water-act, npdes-program, secondary-treatment-regulation, pretreatment-program, biosolids-part-503, epa-rmp-rule, osha-psm-standard, epcra, state-primacy, ten-states-standards, nist-csf-2, nist-sp-800-82, cisa-cpgs, awwa-j100]
+      sustainability_opportunities: [Aeration efficiency, Biogas use for heat and power, Nutrient recovery, Effluent reuse, Reduction of nitrous oxide and methane emissions, Co-digestion of food waste where appropriate]
+    sources: [epa-npdes, epa-cwa, epa-cwns, wef, epa-biosolids, applied-insight-editorial]
+    related: ["BELONGS_TO segment:wastewater", "BELONGS_TO industry:221320", "REGULATED_BY regulation:npdes-program", "REGULATED_BY regulation:secondary-treatment-regulation", "safety:confined-space-entry", "safety:hydrogen-sulfide-and-biogas-safety", "safety:wastewater-worker-health", "family:nutrients", "family:wastewater-process-chemicals", "facility:water-resource-recovery-facility", "facility:biosolids-processing-facility", "technology:scada", "technology:wastewater-based-epidemiology", "guidance:treatment-plant-security", "course:wastewater-treatment-basics"]
+    last_verified: 2026-12-20
+
+  - slug: water-resource-recovery-facility
+    name: Water resource recovery facility
+    category: Wastewater treatment
+    summary: A wastewater treatment plant designed and run to recover useful products, such as clean water, energy, nutrients and soil amendments, as well as to meet its discharge permit. The term reflects a shift in how the sector sees wastewater.
+    details:
+      purpose: Treat wastewater to permit standards while capturing the water, energy and nutrients it contains.
+      economic_role: Recovery can offset operating costs through on-site energy and saleable products, and it can provide a local source of reclaimed water. The economics depend on plant size, energy prices, product markets and regulation.
+      product_categories: [Treated effluent and reclaimed water, Biogas and renewable electricity or heat or pipeline-quality gas, Recovered nutrients such as phosphorus products, Biosolids-based soil amendments]
+      resource_requirements: [Everything a wastewater treatment plant needs, Anaerobic digesters and gas handling equipment, Combined heat and power or gas upgrading equipment, Nutrient recovery reactors, Markets or users for recovered products, Staff skilled in energy and gas systems]
+      workforce_roles: [Certified wastewater operators, Process and energy engineers, Gas system and cogeneration technicians, Maintenance staff, Laboratory analysts, Product marketing and regulatory staff]
+      manufacturing_functions: [Liquid stream treatment as at any wastewater plant, Anaerobic digestion of solids, Biogas cleaning and use, Nutrient recovery from side streams, Advanced treatment for reuse, Biosolids finishing]
+      typical_process_flow: [Wastewater receives preliminary and primary and secondary treatment, Solids removed from the liquid stream are fed to anaerobic digesters, Microorganisms in the digesters produce biogas that is cleaned and used for heat or power or fuel, Nutrient-rich side streams pass through recovery processes, Digested solids are dewatered and finished as biosolids, Effluent is disinfected and discharged or sent on for reuse]
+      environmental_considerations: Recovery reduces purchased energy and can cut greenhouse gas emissions, but digesters and gas systems must be managed to avoid methane leaks. The quality of biosolids and recovered products, including the presence of PFAS and metals, affects whether they can be used.
+      safety_practices: [Biogas safety including control of ignition sources and gas detection, Hot work permitting, Confined space entry controls, Hydrogen sulfide monitoring, Pressure and flame protection devices on gas systems kept in service, Management of change for new recovery processes]
+      cybersecurity_requirements: [Bring energy and gas system controllers into the same security programme as process controls, Protect protective functions on digesters and engines from unauthorised change, Manage connections with electricity or gas utilities through defined and monitored interfaces, Control vendor access to packaged equipment, Monitor for abnormal commands]
+      regulations: [clean-water-act, npdes-program, secondary-treatment-regulation, biosolids-part-503, epa-rmp-rule, osha-psm-standard, state-primacy, nist-sp-800-82, isa-iec-62443, awwa-j100]
+      sustainability_opportunities: [Energy-neutral or energy-positive operation, Renewable natural gas, Phosphorus and nitrogen recovery, Water reuse, Heat recovery from effluent, Carbon footprint accounting]
+    sources: [wef, epa-biosolids, epa-water-reuse, water-research-foundation, applied-insight-editorial]
+    related: ["BELONGS_TO segment:biosolids-and-resource-recovery", "BELONGS_TO segment:wastewater", "technology:resource-recovery-technologies", "facility:wastewater-treatment-plant", "facility:biosolids-processing-facility", "facility:water-reuse-facility", "safety:hydrogen-sulfide-and-biogas-safety", "chemical:methane", "chemical:phosphorus", "SUPPLIES_CATEGORY sector:energy", "org:wef", "REGULATED_BY regulation:biosolids-part-503"]
+    last_verified: 2026-12-20
+
+  - slug: biosolids-processing-facility
+    name: Biosolids processing facility
+    category: Wastewater treatment
+    summary: The part of a wastewater plant, or a separate regional site, that treats the solids removed from wastewater so they can be safely applied to land, used as a product, landfilled or incinerated.
+    details:
+      purpose: Reduce the volume, odour and pathogen content of wastewater solids and prepare them for a lawful end use or disposal.
+      economic_role: Solids handling is a large share of a wastewater plant's operating cost. The available outlets, which include land application, landfill and incineration, vary by state and are changing as rules and public expectations about contaminants such as PFAS evolve.
+      product_categories: [Biosolids for land application, Dried or composted soil products, Biogas from digestion, Ash from incineration]
+      resource_requirements: [Thickening and dewatering equipment, Digesters or other stabilisation processes, Polymers and other conditioning chemicals, Heat and electricity, Trucks and storage, Approved land application sites or disposal capacity]
+      workforce_roles: [Wastewater operators specialising in solids, Maintenance mechanics, Biosolids programme coordinators, Truck drivers, Laboratory analysts, Agronomists or land application contractors]
+      manufacturing_functions: [Thickening, Stabilisation by digestion or lime or composting or heat, Dewatering, Drying, Storage and loading, Land application or disposal, Monitoring and record keeping]
+      typical_process_flow: [Solids from primary and secondary treatment are thickened, A stabilisation process reduces pathogens and odour, Dewatering equipment removes water to make a cake, Optional drying or composting produces a finished product, The material is tested against federal and state requirements, Biosolids are transported to land application or landfill or incineration]
+      environmental_considerations: Federal rules set limits for certain metals and requirements for pathogen and vector reduction before land application. Odour, truck traffic, nutrient management at application sites and emerging contaminants such as PFAS are the main public concerns, and several states have set their own additional requirements.
+      safety_practices: [Biogas and dust explosion prevention, Confined space controls, Hydrogen sulfide and ammonia monitoring, Guarding of conveyors and centrifuges and presses, Hygiene practices for pathogen exposure, Safe handling of lime and polymers, Traffic safety in loading areas]
+      cybersecurity_requirements: [Include solids handling controls in the plant's segmented control network, Protect dryer and incinerator protective functions from unauthorised change, Control vendor remote access to packaged equipment, Protect compliance records from tampering, Keep offline backups]
+      regulations: [clean-water-act, biosolids-part-503, npdes-program, state-primacy, epa-rmp-rule, nist-sp-800-82]
+      sustainability_opportunities: [Energy recovery through digestion, Nutrient recycling to soils, Thermal processes that reduce volume and may address persistent contaminants, Source control of industrial contaminants through pretreatment, Regional facilities shared between utilities]
+    sources: [epa-biosolids, wef, epa-pfas, ecfr, applied-insight-editorial]
+    related: ["BELONGS_TO segment:biosolids-and-resource-recovery", "REGULATED_BY regulation:biosolids-part-503", "BELONGS_TO industry:562219", "facility:wastewater-treatment-plant", "facility:water-resource-recovery-facility", "family:pfas", "family:nutrients", "family:metals-and-inorganics", "safety:hydrogen-sulfide-and-biogas-safety", "safety:wastewater-worker-health", "regulation:pretreatment-program", "SUPPLIES_CATEGORY sector:food-and-agriculture"]
+    last_verified: 2026-12-20
+
+  - slug: water-reuse-facility
+    name: Water reuse facility
+    category: Wastewater treatment
+    summary: A plant that gives treated wastewater further treatment so it can be used again, for irrigation, industry, groundwater recharge or, with the most advanced treatment, drinking water supply.
+    details:
+      purpose: Turn treated effluent into a dependable local water supply matched in quality to its intended use.
+      economic_role: Reuse reduces demand on rivers and aquifers and provides a supply that does not depend much on the weather. It is most developed in water-scarce states. There are no federal regulations written specifically for reuse; states set their own rules or guidelines within the framework of the Safe Drinking Water Act and Clean Water Act.
+      product_categories: [Non-potable reclaimed water for irrigation and industry and cooling, Water for groundwater recharge or reservoir augmentation (indirect potable reuse), Purified water for direct potable reuse where states allow it]
+      resource_requirements: [A consistent supply of well-treated effluent, Advanced treatment equipment such as membranes and ultraviolet systems, Significant electricity, Extensive online monitoring, Highly trained operators, A separate distribution system for non-potable water, Public engagement]
+      workforce_roles: [Advanced water treatment operators, Process engineers, Instrumentation and control technicians, Laboratory analysts, Cross-connection control specialists, Public outreach staff]
+      manufacturing_functions: [Tertiary filtration, Membrane filtration, Reverse osmosis, Advanced oxidation, Disinfection, Stabilisation, Continuous monitoring of each treatment barrier, Distribution through dedicated pipes or recharge to an environmental buffer]
+      typical_process_flow: [Treated effluent from a wastewater plant is filtered, Membranes remove particles and microbes, Reverse osmosis or other processes remove dissolved salts and organic chemicals where the use requires it, Ultraviolet light with an oxidant breaks down remaining trace compounds, The water is stabilised and disinfected, Monitors check each barrier continuously, Water goes to its approved use]
+      environmental_considerations: Reuse lowers discharges of nutrients to receiving waters and reduces withdrawals, but it can also reduce the return flow that downstream users and ecosystems rely on. Concentrate from reverse osmosis needs a disposal route.
+      safety_practices: [Multiple independent treatment barriers with defined monitoring, Automatic diversion of water that does not meet specification, Strict separation and labelling of non-potable pipes, Cross-connection testing, Chemical and ultraviolet system safety, Operator training and certification specific to advanced treatment]
+      cybersecurity_requirements: [Protect the integrity of online monitoring that verifies each barrier, Keep automatic diversion functions independent of routine control, Segment advanced treatment trains, Restrict and log setpoint changes, Control vendor access, Maintain offline backups and practise recovery]
+      regulations: [safe-drinking-water-act, clean-water-act, npdes-program, npdwr, state-primacy, nsf-ansi-60-61, who-drinking-water-guidelines, nist-sp-800-82, isa-iec-62443]
+      sustainability_opportunities: [Offsetting potable demand for irrigation and industry, Aquifer storage of purified water, Energy-efficient membranes and energy recovery, Co-location with wastewater plants to avoid new intakes and outfalls, Stormwater capture alongside reuse]
+    sources: [epa-water-reuse, water-research-foundation, usbr, who-drinking-water, applied-insight-editorial]
+    related: ["BELONGS_TO segment:water-reuse", "DEPENDS_ON_CATEGORY material:reclaimed-water", "technology:potable-reuse-technologies", "technology:advanced-oxidation-and-membranes", "technology:real-time-water-quality-sensing", "safety:multiple-barrier-approach", "safety:cross-connection-control", "facility:wastewater-treatment-plant", "facility:membrane-and-advanced-treatment-plant", "org:wateruse", "guidance:alternate-water-supply", "course:water-reuse-and-future-supply", "threat:data-integrity-and-telemetry-tampering"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- stormwater
+  - slug: stormwater-system
+    name: Stormwater system
+    category: Stormwater
+    summary: The drains, pipes, channels, ponds and green infrastructure that manage rain and snowmelt running off streets, roofs and other hard surfaces. In most US communities it is separate from the sanitary sewer.
+    details:
+      purpose: Prevent flooding of streets and property and reduce the pollution that runoff carries into streams, lakes and coastal waters.
+      economic_role: Stormwater management protects property, transport and public safety, and it is increasingly funded through dedicated stormwater utilities and fees. Unlike sewage, most stormwater is discharged with little or no treatment, so controlling pollution at its source matters.
+      product_categories: [Flood risk reduction, Runoff pollution reduction, Groundwater recharge and stream protection, Captured stormwater for local use in some regions]
+      resource_requirements: [Inlets and pipes and culverts and open channels, Detention and retention basins, Green infrastructure such as bioretention and permeable pavement, Pump stations in low-lying areas, Maintenance crews and equipment, Rainfall and flow data]
+      workforce_roles: [Stormwater maintenance crews, Civil and water resources engineers, Inspectors for construction sites and illicit discharges, Landscape and green infrastructure specialists, Floodplain managers, GIS analysts]
+      manufacturing_functions: [Collection at inlets, Conveyance, Detention and slow release, Infiltration and filtration through soil and plants, Pumping where needed, Street sweeping and catch basin cleaning, Illicit discharge detection, Outfall monitoring]
+      environmental_considerations: Runoff picks up sediment, nutrients, metals, oil, road salt, bacteria and litter, and fast flows erode stream channels. More intense rainfall in many regions is exceeding the capacity that older systems were designed for.
+      safety_practices: [Confined space controls for pipes and vaults, Traffic control, Flood and swift-water awareness for crews, Public safety design around basins and channels, Safe handling of collected sediments and debris]
+      cybersecurity_requirements: [Secure flood pump station controls and their telemetry, Protect rainfall and level sensors used for warnings, Keep local manual operation available for pumps and gates, Use authenticated access for any real-time control of basins and gates, Include stormwater assets in incident response planning]
+      regulations: [clean-water-act, npdes-program, state-primacy, cso-control-policy, iija-water-provisions, srf-programs]
+      sustainability_opportunities: [Green infrastructure and tree canopy, Stormwater capture and use, Stream and floodplain restoration, Real-time control of storage, Designing for future rainfall rather than past records]
+    sources: [epa-npdes, epa-green-infrastructure, epa-cwa, asce-report-card, applied-insight-editorial]
+    related: ["BELONGS_TO segment:stormwater", "category:stormwater-utilities", "material:stormwater-runoff", "REGULATED_BY regulation:npdes-program", "facility:combined-sewer-system", "guidance:flood-preparedness", "guidance:climate-adaptation", "guidance:hurricane-preparedness", "family:nutrients", "technology:smart-water-networks", "technology:gis"]
+    last_verified: 2026-12-20
+
+  - slug: combined-sewer-system
+    name: Combined sewer system
+    category: Stormwater
+    summary: An older type of sewer that carries sewage and stormwater in the same pipe. In heavy rain it can exceed its capacity and discharge a mixture of the two to waterways, which is called a combined sewer overflow.
+    details:
+      purpose: Carry both wastewater and stormwater to a treatment plant, and relieve excess flow at designed overflow points when capacity is exceeded.
+      economic_role: Combined sewers serve several hundred mostly older communities, concentrated in the Northeast, the Great Lakes region and the Pacific Northwest. Controlling their overflows has required some of the largest capital programmes in the wastewater sector, often under long-term plans agreed with regulators.
+      product_categories: [Conveyance of wastewater and stormwater, Wet-weather storage and treatment, Overflow monitoring and public notification]
+      resource_requirements: [Large combined sewers and regulator structures, Storage tunnels or tanks, Wet-weather treatment facilities, Pump stations, Flow and overflow monitoring, Long-term capital funding]
+      workforce_roles: [Collection system operators, Wet-weather operations staff, Engineers and hydraulic modellers, Maintenance crews, Regulatory compliance staff, Public communication staff]
+      manufacturing_functions: [Combined conveyance in dry weather, Flow regulation and diversion in wet weather, Storage in tunnels and tanks, Wet-weather treatment and disinfection, Overflow monitoring and reporting, Sewer separation or green infrastructure to reduce inflow]
+      environmental_considerations: Overflows carry untreated sewage, debris and stormwater pollutants into rivers, lakes and harbours, affecting recreation, shellfish and downstream water supplies. Controls aim to reduce how often and how much overflows.
+      safety_practices: [Confined space entry controls in large sewers and tunnels, Weather monitoring and evacuation rules for crews underground, Hydrogen sulfide and oxygen monitoring, Hygiene practices, Public warning at overflow points]
+      cybersecurity_requirements: [Protect real-time control of gates and pumps and storage with authentication and local overrides, Safeguard the integrity of overflow monitoring and reporting data, Segment wet-weather control systems, Monitor for abnormal commands, Rehearse manual wet-weather operation]
+      regulations: [clean-water-act, cso-control-policy, npdes-program, state-primacy, srf-programs, wifia, nist-sp-800-82]
+      sustainability_opportunities: [Green infrastructure that keeps rain out of the sewer, Real-time control to use existing storage fully, Sewer separation where practical, Integrated planning that sequences investments by benefit, Waterfront and stream restoration alongside controls]
+    sources: [epa-npdes, epa-cwa, epa-green-infrastructure, nacwa, applied-insight-editorial]
+    related: ["BELONGS_TO segment:wastewater", "BELONGS_TO segment:stormwater", "REGULATED_BY regulation:cso-control-policy", "REGULATED_BY regulation:npdes-program", "facility:wastewater-collection-system", "facility:stormwater-system", "facility:wastewater-treatment-plant", "safety:sanitary-sewer-overflow-prevention", "guidance:flood-preparedness", "guidance:climate-adaptation", "org:nacwa", "regulation:wifia"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- decentralised
+  - slug: decentralized-and-onsite-systems
+    name: Decentralized and onsite systems
+    category: Decentralised systems
+    summary: Private wells, septic systems and small cluster systems that supply water or treat wastewater at or near the property they serve, instead of through a central utility.
+    details:
+      purpose: Provide water supply and wastewater treatment where connecting to a central system is impractical or too costly.
+      economic_role: A substantial minority of US households rely on a septic system, a private well or both, mainly in rural and suburban-fringe areas. Responsibility usually rests with the property owner, which makes maintenance, testing and replacement harder to assure than in a utility.
+      product_categories: [Household water supply from private wells, Onsite wastewater treatment and dispersal, Small community cluster treatment]
+      resource_requirements: [Suitable soils and enough land area for dispersal, A properly constructed well or septic tank and drainfield, Periodic pumping and inspection, Water testing by a certified laboratory, Licensed installers and service providers]
+      workforce_roles: [Septic installers and pumpers, Well drillers and pump installers, Local health department sanitarians, Circuit riders and technical assistance providers, Small system operators]
+      manufacturing_functions: [Groundwater pumping at a private well, Point-of-entry or point-of-use treatment, Settling and digestion in a septic tank, Soil treatment in a drainfield, Advanced onsite treatment units where soils are limiting, Septage pumping and transport to approved treatment]
+      typical_process_flow: [Household wastewater flows to a buried septic tank, Solids settle and partly break down while scum floats, Clarified liquid flows to a drainfield, Soil and its microorganisms filter and treat the liquid as it percolates, Accumulated solids are pumped out periodically and taken to an approved facility]
+      environmental_considerations: Failing or poorly sited septic systems can release pathogens and nutrients to groundwater, streams and coastal waters. Private wells are not covered by federal drinking water regulations, so the owner is responsible for testing and treatment. Floods and droughts affect both.
+      safety_practices: [Keeping people and vehicles off tanks and drainfields, Never entering a septic tank, Regular well water testing, Sanitary well caps and proper setbacks from contamination sources, Disinfection and testing of wells after flooding]
+      cybersecurity_requirements: [Change default passwords on connected monitoring devices used by cluster systems, Prefer simple controls that fail to a safe state, Buy remote monitoring services from providers that explain their security practices, Keep service provider access limited and reviewed]
+      regulations: [safe-drinking-water-act, clean-water-act, state-primacy, nsf-ansi-60-61]
+      sustainability_opportunities: [Responsible management programmes with routine inspection, Nitrogen-reducing onsite systems in sensitive watersheds, Shared cluster systems, Water-efficient fixtures that reduce loading, Funding assistance for repair and replacement]
+    sources: [epa-septic, cdc-drinking-water, usgs-water-science, epa-source-water, applied-insight-editorial]
+    related: ["BELONGS_TO segment:decentralized-systems", "category:rural-and-small-systems", "category:tribal-systems", "material:groundwater", "org:rcap", "org:nrwa", "org:usda-rural-development", "org:indian-health-service", "family:nutrients", "family:microbial-contaminants", "chemical:nitrate", "guidance:small-system-resilience", "safety:source-water-protection"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- support facilities
+  - slug: utility-control-center
+    name: Utility control center
+    category: Support facilities
+    summary: The room, and the systems behind it, from which operators watch and control treatment, pumping and storage across the utility, usually through a SCADA system.
+    details:
+      purpose: Give operators a single reliable view of the system, raise alarms when conditions are abnormal and allow remote control of equipment.
+      economic_role: Central monitoring lets a small team run many dispersed sites, which is what makes modern utility staffing possible. That same concentration means the control centre and its networks need careful protection and a workable fallback.
+      product_categories: [Real-time monitoring and alarms, Remote control of pumps and valves and treatment processes, Operating records and trends, Coordination of emergency response]
+      resource_requirements: [SCADA servers and operator workstations, Communication networks to remote sites, Uninterruptible and backup power, Trained operators on every shift, Documented procedures, A backup location or method of control]
+      workforce_roles: [Control room operators, SCADA engineers and technicians, Network and cybersecurity staff, Operations supervisors, On-call maintenance coordinators]
+      manufacturing_functions: [Data acquisition from field devices, Alarm management, Supervisory control, Trending and reporting, Shift handover and logging, Dispatch of field crews, Coordination with electricity suppliers and emergency services]
+      environmental_considerations: The control centre has little direct environmental footprint, but its decisions determine energy use, chemical use, overflows and water quality across the system.
+      safety_practices: [Clear alarm priorities so that important alarms are not lost in noise, Structured shift handover, Fatigue management for shift workers, Verification by field staff before acting on unusual readings, Regular drills for loss of the control system]
+      cybersecurity_requirements: [Separate the SCADA network from business networks and the internet with a protected intermediate zone, Require multi-factor authentication for remote and privileged access, Give each operator an individual account with only the access the role needs, Monitor the control network and keep logs, Keep tested offline backups and a rebuild plan, Train operators to recognise and report signs of compromise, Practise running the system manually]
+      regulations: [awia-2018-section-2013, nist-csf-2, nist-sp-800-82, isa-iec-62443, cisa-cpgs, awwa-cybersecurity-guidance, waterisac-fundamentals, epa-cybersecurity-sanitary-survey-memo, circia, awwa-g430]
+      sustainability_opportunities: [Energy optimisation of pumping, Analytics that detect leaks and inefficiency, Shared or regional operations support for small systems, Decision support during droughts and storms]
+    sources: [nist-sp-800-82r3, cisa-water-cyber, epa-water-cyber, awwa-cyber, waterisac, applied-insight-editorial]
+    related: ["technology:scada", "technology:hmi", "technology:historian", "technology:engineering-workstation", "technology:telemetry-networks", "control:network-segmentation", "control:it-ot-dmz", "control:multi-factor-authentication", "control:ot-network-monitoring", "control:manual-operation-capability", "control:backup-and-restore", "threat:ransomware", "threat:remote-access-compromise", "GUIDED_BY regulation:nist-sp-800-82", "GUIDED_BY regulation:awwa-cybersecurity-guidance", "incident:oldsmar-2021", "incident:american-water-2024", "incident:arkansas-city-2024", "course:ot-and-scada-for-water"]
+    last_verified: 2026-12-20
+
+  - slug: water-quality-laboratory
+    name: Water quality laboratory
+    category: Support facilities
+    summary: A laboratory that tests drinking water, wastewater and source water. It may belong to a utility, a state or a commercial company, and its results are the evidence that treatment is working and that rules are met.
+    details:
+      purpose: Produce accurate, defensible measurements for process control, regulatory compliance and the investigation of problems.
+      economic_role: Every compliance decision and many operating decisions rest on laboratory data. Small systems usually depend on state or commercial laboratories, so laboratory capacity and turnaround time are part of a region's resilience.
+      product_categories: [Compliance monitoring results, Process control data, Investigative and emergency analyses, Quality assurance records]
+      resource_requirements: [Certified or accredited methods and analysts, Analytical instruments and their service contracts, Reagents and standards and consumables, Sample collection and transport with chain of custody, A laboratory information management system, Proficiency testing]
+      workforce_roles: [Chemists, Microbiologists, Laboratory technicians, Samplers, Quality assurance officers, Laboratory information system administrators]
+      manufacturing_functions: [Sample receipt and logging, Microbiological analysis, Inorganic and metals analysis, Organic chemical analysis, Operational tests such as turbidity and chlorine residual and pH, Quality control, Data review and reporting]
+      environmental_considerations: Laboratories generate small quantities of chemical and biological waste that must be handled and disposed of correctly.
+      safety_practices: [A chemical hygiene plan, Biosafety practices for microbiological work, Fume hoods and ventilation kept in working order, Personal protective equipment, Safe storage of acids and solvents and compressed gases, Waste segregation]
+      cybersecurity_requirements: [Protect the integrity of results in the laboratory information management system, Keep instrument computers patched or isolated when they cannot be updated, Use individual accounts and audit trails, Back up data and test restoration, Control removable media used to move instrument data]
+      regulations: [safe-drinking-water-act, npdwr, revised-total-coliform-rule, lead-and-copper-rule, ucmr, pfas-npdwr, clean-water-act, npdes-program, state-primacy, nist-csf-2]
+      sustainability_opportunities: [Methods that use fewer solvents and reagents, Online instruments that reduce routine sampling trips, Shared regional laboratory services, Energy-efficient ventilation]
+    sources: [epa-dwreginfo, epa-npdwr, cdc-drinking-water, epa-water-resilience, applied-insight-editorial]
+    related: ["category:laboratories", "BELONGS_TO industry:541380", "technology:lims", "technology:online-water-quality-analyzers", "safety:sampling-and-laboratory-quality", "material:laboratory-supplies", "REGULATED_BY regulation:npdwr", "regulation:ucmr", "control:water-quality-surveillance", "guidance:contamination-warning-and-response", "control:removable-media-control", "course:water-quality-and-public-health"]
+    last_verified: 2026-12-20

@@ -1,0 +1,1036 @@
+table: guidance_topics
+# Protective principles and organisational checklists for physical security, emergency preparedness and resilience
+# at water and wastewater utilities. Educational only. Checklists support discussion and planning; completing one
+# does not demonstrate legal compliance. Nothing here describes how to defeat a security measure, and nothing maps
+# or ranks the vulnerabilities of any real system. Standards (AWWA J100, G430, G440) are summarised, not reproduced.
+sources:
+  - {slug: epa-power-resilience, name: Power Resilience Guide for Water and Wastewater Utilities, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/waterresilience/power-resilience-guide-water-and-wastewater-utilities", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-ttx-tool, name: Tabletop Exercise Tool for Drinking Water and Wastewater Utilities, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/waterresilience/develop-and-conduct-water-resilience-tabletop-exercise-water-utilities", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-public-notification, name: Public Notification Rule, publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/dwreginfo/public-notification-rule", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: epa-fedfunds, name: Federal Funding for Water and Wastewater Utilities in National Disasters (Fed FUNDS), publisher: U.S. Environmental Protection Agency, url: "https://www.epa.gov/fedfunds", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ================================================================ physical security
+  - slug: perimeter-and-access-control
+    name: Perimeter and access control
+    module: physical-security
+    category: Access
+    summary: Defining clear boundaries around utility sites and making sure only authorised people and vehicles pass through them, with tighter control around the most important areas.
+    details:
+      principles:
+        - Protect in layers, so that the site boundary, the building and the critical room each add a barrier
+        - Match the level of protection to the consequence of losing the asset, as identified in the risk and resilience assessment
+        - Give access according to role and need, and remove it promptly when it is no longer needed
+        - Combine deterrence, detection, delay and response; a barrier without detection and response only buys time
+        - Keep security measures compatible with safety, emergency exit and operational access
+      checklist:
+        - Are site boundaries clearly marked and maintained?
+        - Are entry points limited in number and each one managed?
+        - Is there a documented process for issuing, reviewing and revoking keys, codes and credentials?
+        - Are keys and credentials recovered when staff or contractors leave?
+        - Are critical areas such as chemical storage and control rooms restricted beyond general site access?
+        - Are access records kept and reviewed?
+        - Is access control equipment tested and repaired on a schedule?
+      training_points:
+        - Why access rules apply to everyone, including long-serving staff
+        - Not holding doors or gates open for people you do not know
+        - Reporting lost keys and credentials straight away
+        - What to do, and what not to do, on finding an unlocked gate or an unknown person on site
+    sources: [awwa-g430, epa-water-resilience, cisa-water-sector]
+    related: ["GUIDED_BY regulation:awwa-g430", "guidance:visitor-and-contractor-management", "guidance:security-lighting-and-surveillance", "guidance:treatment-plant-security", "guidance:remote-site-security", "control:physical-access-to-control-systems", "threat:insider-threat", "regulation:awia-2018-section-2013", "course:physical-security-for-water"]
+    last_verified: 2026-12-20
+
+  - slug: source-and-intake-protection
+    name: Source and intake protection
+    module: physical-security
+    category: Asset protection
+    summary: Protecting watersheds, reservoirs, wells and intake structures, which are often remote, open to the public or outside the utility's ownership, through awareness, partnership and monitoring.
+    details:
+      principles:
+        - Most source areas cannot be fenced, so protection relies on awareness, relationships and early detection
+        - Treat source protection and source security as one programme with shared monitoring
+        - Work with landowners, recreation managers, law enforcement and upstream facilities
+        - Secure the engineered structures, such as wellheads and intake buildings, to a higher standard than the open source
+        - Plan for the loss of a source as well as for its protection
+      checklist:
+        - Are wellheads capped, locked and protected from surface drainage and vehicle damage?
+        - Are intake structures and their controls secured against unauthorised entry?
+        - Is raw water quality monitored in a way that would reveal an unusual change?
+        - Does the utility know which upstream facilities store chemicals, and whom to call there?
+        - Are there arrangements with law enforcement and recreation staff to report concerns?
+        - Is there a plan for operating without each source?
+      training_points:
+        - Recognising and reporting unusual activity or conditions around sources
+        - Who to notify upstream and downstream when something is wrong
+        - How source monitoring results are used
+    sources: [epa-source-water, awwa-g430, epa-water-resilience]
+    related: ["safety:source-water-protection", "facility:surface-water-intake", "facility:groundwater-well-field", "facility:raw-water-reservoir-and-dam", "guidance:contamination-warning-and-response", "guidance:alternate-water-supply", "guidance:remote-site-security", "regulation:epcra", "incident:elk-river-chemical-spill-2014", "RELATED_TO sector:dams"]
+    last_verified: 2026-12-20
+
+  - slug: treatment-plant-security
+    name: Treatment plant security
+    module: physical-security
+    category: Asset protection
+    summary: Protecting the treatment plant, where chemicals, process controls and finished water come together, with layered access, attention to critical areas and close coordination between security, safety and operations.
+    details:
+      principles:
+        - Identify the areas whose loss or misuse would have the greatest public health consequence and protect them most
+        - Keep chemical storage, feed rooms, control rooms, electrical rooms and finished water areas restricted to those who need access
+        - Coordinate physical security with cybersecurity, because physical access to control equipment can bypass network protections
+        - Make sure security measures never trap people or block emergency response
+        - Staffed plants rely on alert people; unstaffed periods rely on detection and response arrangements
+      checklist:
+        - Have critical areas been identified through the risk and resilience assessment?
+        - Is access to those areas limited, recorded and reviewed?
+        - Are control system cabinets, network equipment and engineering workstations in locked spaces?
+        - Are hatches and openings to finished water kept secured and inspected?
+        - Is there a procedure for responding to security alarms at any hour?
+        - Do security, operations, safety and IT staff review incidents together?
+      training_points:
+        - Which areas are restricted and why
+        - How to challenge or report an unknown person safely
+        - Reporting signs of tampering without disturbing them
+        - The link between a physical intrusion and a possible process or cyber problem
+    sources: [awwa-g430, epa-awia, epa-water-resilience, nist-sp-800-82r3]
+    related: ["GUIDED_BY regulation:awwa-g430", "facility:conventional-water-treatment-plant", "facility:wastewater-treatment-plant", "facility:utility-control-center", "guidance:perimeter-and-access-control", "guidance:chemical-delivery-security", "guidance:contamination-warning-and-response", "control:physical-access-to-control-systems", "safety:chlorine-gas-safety", "regulation:awia-2018-section-2013"]
+    last_verified: 2026-12-20
+
+  - slug: distribution-and-storage-security
+    name: Distribution and storage security
+    module: physical-security
+    category: Asset protection
+    summary: Protecting tanks, hydrants, valves and pipes, which are spread through the whole community, by securing the points that matter most, maintaining pressure and backflow protection, and noticing when something is out of the ordinary.
+    details:
+      principles:
+        - The network is too large to guard, so focus on storage, on control points and on detection
+        - Sanitary protection and security overlap; a tank hatch that keeps out birds and rain should also be locked and monitored
+        - Backflow prevention and positive pressure are security measures as well as water quality measures
+        - Customer complaints and water quality monitoring are part of detection
+        - Manage hydrant use so that authorised use is recognisable
+      checklist:
+        - Are tank hatches, vents, overflows and ladders secured and inspected routinely?
+        - Do intrusion alarms at storage sites reach someone who will respond?
+        - Is there a procedure for assessing water quality after an unexplained intrusion at a tank?
+        - Is hydrant and bulk water use authorised and tracked?
+        - Is the cross-connection control programme active for high-hazard customers?
+        - Are detailed system maps and models shared only with those who need them?
+      training_points:
+        - What tampering at a tank or hydrant might look like, and who to tell
+        - Not disturbing possible evidence
+        - How customer service staff should record and escalate unusual complaints
+    sources: [awwa-g430, epa-water-resilience, epa-dwreginfo]
+    related: ["facility:treated-water-storage", "facility:transmission-and-distribution-network", "safety:distribution-system-integrity", "safety:cross-connection-control", "safety:pressure-management", "guidance:remote-site-security", "guidance:contamination-warning-and-response", "control:water-quality-surveillance", "GUIDED_BY regulation:awwa-g430"]
+    last_verified: 2026-12-20
+
+  - slug: remote-site-security
+    name: Remote site security
+    module: physical-security
+    category: Asset protection
+    summary: Protecting unstaffed wells, pump stations, lift stations and tank sites, where nobody is present most of the time and security depends on sound basics, alarms and a reliable response.
+    details:
+      principles:
+        - Good housekeeping, locks, lighting and signage deter most casual intrusion
+        - Detection is only useful if an alarm reaches a person and that person knows what to do
+        - Protect the control and communication cabinets as carefully as the mechanical equipment
+        - Regular visits on a varied schedule show that a site is cared for and allow early discovery of problems
+        - Design for safe failure, so that equipment goes to a known state if controls or communications are lost
+      checklist:
+        - Are doors, hatches, gates and cabinets locked, and are the locks maintained?
+        - Do door or hatch alarms report to the control centre or an on-call operator?
+        - Is there a written response procedure for remote site alarms, including when to involve law enforcement?
+        - Are site visits logged, including the condition found?
+        - Are controllers and communication devices at the site included in the asset inventory?
+        - Can the site be operated locally if communication is lost?
+      training_points:
+        - Personal safety when attending a remote site alone
+        - Checking a site for signs of entry before starting work
+        - Reporting and recording, even when nothing appears to be missing
+    sources: [awwa-g430, epa-water-resilience, cisa-water-cyber]
+    related: ["facility:pumping-and-booster-station", "facility:lift-station", "facility:groundwater-well-field", "facility:treated-water-storage", "technology:rtu", "technology:telemetry-networks", "guidance:security-lighting-and-surveillance", "guidance:perimeter-and-access-control", "control:physical-access-to-control-systems", "control:manual-operation-capability", "category:rural-and-small-systems"]
+    last_verified: 2026-12-20
+
+  - slug: chemical-delivery-security
+    name: Chemical delivery security
+    module: physical-security
+    category: Operations security
+    summary: Making sure treatment chemicals arriving on site are the right product, from the expected supplier, unloaded into the right tank under supervision.
+    details:
+      principles:
+        - Know what is coming, from whom and when, before the vehicle arrives
+        - Verify the product and paperwork before anything is unloaded
+        - A trained utility employee stays with every bulk delivery
+        - Make the wrong connection physically difficult through labelling, locks and distinct fittings
+        - Buy chemicals certified for drinking water use from vetted suppliers
+      checklist:
+        - Are deliveries scheduled, and are unexpected deliveries refused until confirmed?
+        - Is the driver's identity and the shipping paperwork checked against the order?
+        - Is the product verified before unloading, using a method agreed with the supplier?
+        - Are fill points locked, clearly labelled and unlocked only by utility staff?
+        - Is an employee present for the whole transfer?
+        - Are delivery records kept?
+        - Is there a procedure for a wrong, suspect or off-specification delivery?
+      training_points:
+        - The receiving procedure, step by step, for each chemical
+        - Why incompatible chemicals must never share a fill line or containment
+        - Stopping a delivery when anything does not match
+        - Emergency actions for a spill or a wrong-tank transfer
+    sources: [awwa-g430, nsf-ansi-60-61, csb, epa-water-resilience]
+    related: ["safety:chemical-handling-and-storage", "safety:chlorine-gas-safety", "material:treatment-chemicals", "category:chemical-suppliers", "guidance:supply-chain-resilience", "guidance:visitor-and-contractor-management", "guidance:treatment-plant-security", "GUIDED_BY regulation:nsf-ansi-60-61", "DEPENDS_ON_CATEGORY sector:chemical", "threat:supply-chain-compromise"]
+    last_verified: 2026-12-20
+
+  - slug: contamination-warning-and-response
+    name: Contamination warning and response
+    module: physical-security
+    category: Detection and response
+    summary: Combining several sources of information, such as online monitoring, sampling, customer complaints, security alarms and public health data, to notice possible contamination early and respond in a planned, proportionate way.
+    details:
+      principles:
+        - No single sensor can detect every contaminant, so combine several kinds of information
+        - Decide in advance how a possible contamination report will be judged credible and who decides
+        - Protect public health first; a precautionary notice can be lifted, an exposure cannot be undone
+        - Work with the drinking water primacy agency, public health and laboratories from the start
+        - Use the same system for everyday water quality problems so that it is practised and funded
+      checklist:
+        - Is there a written procedure for investigating a possible contamination event, with defined stages and decision makers?
+        - Are customer complaints recorded in a way that shows clusters and trends?
+        - Do security alarms at water quality-sensitive sites trigger a water quality check?
+        - Are sampling kits, field tests and laboratory contacts ready, including for out-of-hours use?
+        - Does the utility know which laboratories can analyse unusual contaminants?
+        - Are draft public notices and communication channels prepared?
+        - Has the procedure been exercised with the health department and the primacy agency?
+      training_points:
+        - How operators and customer service staff escalate an unusual observation
+        - Safe sampling practices during an investigation
+        - The difference between a possible, a credible and a confirmed event
+        - Who is authorised to speak to the public
+    sources: [epa-water-resilience, awwa-g430, awwa-g440, cdc-drinking-water]
+    related: ["control:water-quality-surveillance", "control:anomaly-and-process-alarm-correlation", "control:public-notification-coordination", "technology:online-water-quality-analyzers", "technology:real-time-water-quality-sensing", "facility:water-quality-laboratory", "guidance:boil-water-and-public-notification", "guidance:emergency-response-plans", "guidance:distribution-and-storage-security", "incident:elk-river-chemical-spill-2014", "incident:oldsmar-2021", "org:waterisac"]
+    last_verified: 2026-12-20
+
+  - slug: security-culture
+    name: Security culture
+    module: physical-security
+    category: People
+    summary: The shared habits and attitudes that make security part of everyday work, so that people notice, report and act without waiting to be told.
+    details:
+      principles:
+        - Leadership sets the tone by following the rules and funding the basics
+        - Security is part of protecting public health, not a separate burden
+        - Reporting a concern or an honest mistake is welcomed and never punished
+        - Physical security, cybersecurity and safety are taught as one protective mindset
+        - Small systems can have a strong culture; it depends on habits more than on budget
+      checklist:
+        - Has leadership stated its commitment to security in writing?
+        - Is a named person responsible for the security programme?
+        - Is there a simple, known way to report a concern?
+        - Are reports followed up, and is the person who reported told the outcome?
+        - Is security included in new starter induction and refresher training?
+        - Are security lessons from incidents and exercises shared with all staff?
+      training_points:
+        - What suspicious activity looks like in a water utility setting
+        - How and to whom to report
+        - Why sensitive information about the system is shared only on a need-to-know basis
+        - Everyone's role, including office, field and customer service staff
+    sources: [awwa-g430, cisa-water-sector, waterisac]
+    related: ["GUIDED_BY regulation:awwa-g430", "control:security-awareness-training", "control:cybersecurity-governance", "control:roles-and-responsibilities", "threat:insider-threat", "threat:phishing-and-social-engineering", "guidance:training-and-exercises", "guidance:workforce-resilience", "org:waterisac", "course:physical-security-for-water"]
+    last_verified: 2026-12-20
+
+  - slug: visitor-and-contractor-management
+    name: Visitor and contractor management
+    module: physical-security
+    category: Access
+    summary: Knowing who is on site who is not an employee, why they are there, what they may access and who is responsible for them.
+    details:
+      principles:
+        - Every visitor and contractor has a host, a purpose and a defined area of access
+        - Contractors meet the same safety and security rules as employees
+        - Access to control systems, whether on site or remote, is approved, limited and supervised
+        - Security expectations are written into contracts
+        - Access ends when the work ends
+      checklist:
+        - Are visitors signed in, identified and escorted where appropriate?
+        - Do contractors receive a site safety and security induction before starting work?
+        - Are contractor keys, credentials and remote access accounts time-limited and recovered or disabled at the end of the job?
+        - Is contractor work on control systems covered by the change management process?
+        - Are contractor laptops and removable media controlled before connection to utility systems?
+        - Do contracts include security and confidentiality requirements?
+      training_points:
+        - Host responsibilities
+        - Escorting and handing over visitors
+        - Politely checking the identity of unfamiliar people
+        - Reporting contractor behaviour that falls outside the agreed scope
+    sources: [awwa-g430, nist-sp-800-82r3, osha-confined-spaces]
+    related: ["guidance:perimeter-and-access-control", "guidance:chemical-delivery-security", "control:secure-vendor-access", "control:supplier-risk-management", "control:removable-media-control", "control:account-lifecycle-management", "threat:third-party-and-vendor-risk", "threat:removable-media-and-transient-devices", "safety:confined-space-entry", "category:engineering-and-construction"]
+    last_verified: 2026-12-20
+
+  - slug: security-lighting-and-surveillance
+    name: Security lighting and surveillance
+    module: physical-security
+    category: Detection and response
+    summary: Using lighting, alarms and cameras to deter intrusion and to detect and assess it, as part of a system that includes a human response.
+    details:
+      principles:
+        - Start from what needs to be detected and who will respond, then choose equipment
+        - Lighting supports both safety and security and should suit the site and its neighbours
+        - Cameras help assess an alarm and investigate afterwards; they rarely prevent an event on their own
+        - Equipment that is not maintained or monitored gives false confidence
+        - Security devices on the network are computers and need the same cyber hygiene as any other
+      checklist:
+        - Are entry points and critical areas adequately lit?
+        - Do alarms report to a location that is staffed or on call at all hours?
+        - Is there a procedure for assessing and responding to each alarm type?
+        - Are cameras, recorders and sensors tested and maintained on a schedule?
+        - Are recordings kept for a defined period and access to them controlled?
+        - Have default passwords been changed on cameras and recorders, and are they kept off the control network?
+        - Are nuisance alarms investigated and fixed so that alarms stay credible?
+      training_points:
+        - How to respond to a security alarm safely
+        - Reporting failed lights, cameras and sensors as maintenance priorities
+        - Privacy and proper use of recordings
+    sources: [awwa-g430, epa-water-resilience, cisa-cpg]
+    related: ["guidance:perimeter-and-access-control", "guidance:remote-site-security", "guidance:treatment-plant-security", "control:default-password-elimination", "control:network-segmentation", "control:log-management", "threat:default-and-weak-credentials", "GUIDED_BY regulation:awwa-g430", "GUIDED_BY regulation:cisa-cpgs"]
+    last_verified: 2026-12-20
+
+  # ================================================================ emergency preparedness
+  - slug: emergency-response-plans
+    name: Emergency response plans
+    module: emergency-preparedness
+    category: Planning
+    summary: A written, practised plan that sets out how a utility will respond to and recover from incidents that threaten its ability to provide safe water or wastewater service.
+    details:
+      principles:
+        - Build the plan on the findings of the risk and resilience assessment
+        - Plan around consequences, such as loss of power, loss of a source, contamination or loss of control systems, so the plan works whatever the cause
+        - Name roles, not only people, and give each role the authority it needs
+        - Coordinate with local emergency management, public health and the primacy agency before an incident
+        - A plan that has not been exercised and updated should not be relied on
+        - Keep copies that can be reached when networks and buildings are unavailable
+      checklist:
+        - Does the plan cover strategies and resources to improve resilience, including physical security and cybersecurity?
+        - Does it include procedures for malevolent acts and natural hazards that threaten safe drinking water?
+        - Does it identify actions and equipment that lessen the impact, such as alternative sources and backup power?
+        - Does it describe how threats and incidents will be detected?
+        - Are contact lists current for staff, regulators, responders, suppliers, mutual aid partners and critical customers?
+        - Has the utility coordinated with the local emergency planning committee where one exists?
+        - Is the plan reviewed and, where required, certified on schedule?
+      training_points:
+        - Where the plan is and how to use it under pressure
+        - Each person's role in the first hour
+        - Notification duties to regulators and the public
+        - How the plan connects to the cyber incident response plan
+    sources: [epa-awia, awwa-g440, epa-water-resilience, fema-preparedness]
+    related: ["GUIDED_BY regulation:awia-2018-section-2013", "GUIDED_BY regulation:awwa-g440", "regulation:bioterrorism-act-2002", "guidance:all-hazards-risk-assessment", "guidance:incident-command-system", "guidance:training-and-exercises", "guidance:emergency-communications", "control:emergency-response-plan-integration", "control:incident-response-plan", "org:epa-office-of-water", "course:awia-risk-and-resilience", "course:emergency-preparedness-and-mutual-aid"]
+    last_verified: 2026-12-20
+
+  - slug: incident-command-system
+    name: Incident Command System
+    module: emergency-preparedness
+    category: Organisation
+    summary: The standard management structure, part of the National Incident Management System, that lets a utility organise its own response and work smoothly with fire, police, public health and emergency management.
+    details:
+      principles:
+        - One person is clearly in charge of the incident at any time, and command is transferred deliberately
+        - The structure grows and shrinks with the incident; only the positions that are needed are filled
+        - Each person reports to one supervisor, and each supervisor has a manageable number of people
+        - Common terminology replaces agency jargon
+        - Objectives are set for each operational period and written into an incident action plan
+        - In a multi-agency incident, the utility takes its place in a unified command or sends a liaison
+      checklist:
+        - Has the utility adopted NIMS and ICS as its way of managing incidents?
+        - Are staff pre-assigned and trained for the command and general staff roles, with alternates?
+        - Is there a designated place, and a backup place, to run the response from?
+        - Does the utility have a seat, or a named contact, at the local emergency operations centre?
+        - Are incident forms and status boards available without relying on the network?
+        - Have ICS roles been practised in an exercise in the last year?
+      training_points:
+        - Basic ICS and NIMS awareness courses for all response staff
+        - Position-specific training for those likely to lead
+        - How to brief, hand over and document
+        - How utility priorities are communicated to a unified command
+    sources: [fema-nims, awwa-g440, epa-water-resilience]
+    related: ["org:fema", "guidance:emergency-response-plans", "guidance:training-and-exercises", "guidance:emergency-communications", "guidance:mutual-aid-networks", "RELATED_TO sector:emergency-services", "GUIDED_BY regulation:awwa-g440", "control:incident-response-plan", "course:emergency-preparedness-and-mutual-aid", "course:incident-response-for-utilities"]
+    last_verified: 2026-12-20
+
+  - slug: drought-contingency
+    name: Drought contingency planning
+    module: emergency-preparedness
+    category: Natural hazards
+    summary: Preparing for periods when supply falls short of normal demand, using agreed indicators, staged responses and early communication with customers.
+    details:
+      principles:
+        - Drought develops slowly, so defined triggers are needed to prompt action before the situation is critical
+        - Stage the response, from voluntary conservation through mandatory restrictions to emergency supply
+        - Decide in advance who has the authority to declare each stage
+        - Watch water quality as well as quantity, since low levels can concentrate contaminants and favour algal blooms
+        - Plan the finances, because selling less water reduces revenue while costs rise
+        - Diversify supply and reduce losses in normal years
+      checklist:
+        - Is there an adopted drought or water shortage contingency plan with measurable triggers?
+        - Are the conservation measures and their enforcement for each stage defined?
+        - Have alternative and emergency sources, including interconnections, been identified and tested?
+        - Are intake levels, well depths and pump settings understood for low-water conditions?
+        - Is there a communication plan for customers, large users and neighbouring utilities?
+        - Does the rate structure or a reserve fund address reduced sales?
+        - Is leakage being measured and reduced?
+      training_points:
+        - How drought indicators are monitored and what each stage means
+        - Consistent messages for customer-facing staff
+        - Operational changes at low source levels
+    sources: [epa-water-resilience, noaa-drought, usgs-water-resources, awwa-g440]
+    related: ["guidance:alternate-water-supply", "guidance:climate-adaptation", "guidance:financial-resilience", "guidance:redundancy-and-interconnections", "guidance:wildfire-preparedness", "material:snowpack-and-reservoir-storage", "material:surface-water", "material:groundwater", "facility:raw-water-reservoir-and-dam", "segment:water-resources", "family:algal-toxins", "course:climate-and-drought-resilience", "course:water-use-and-conservation"]
+    last_verified: 2026-12-20
+
+  - slug: flood-preparedness
+    name: Flood preparedness
+    module: emergency-preparedness
+    category: Natural hazards
+    summary: Reducing the damage floods do to treatment plants, pump stations and wells, which are often built on low ground near water, and planning how to keep or restore service.
+    details:
+      principles:
+        - Understand which assets could flood, and at what water level each critical item stops working
+        - Protect or raise the equipment that takes longest to replace, especially electrical and control equipment
+        - Prepare to shut down safely and restart in a planned order
+        - Floodwater threatens water quality at wells, tanks and in depressurised mains
+        - Design repairs and upgrades for future flood levels, not only past ones
+      checklist:
+        - Has flood exposure been assessed for each facility using current flood information?
+        - Are critical electrical, control and chemical systems elevated or protected?
+        - Are there procedures and materials for temporary protection, such as sealing openings?
+        - Is there a plan for safe shutdown, evacuation of staff and re-entry?
+        - Are fuel, chemicals and spare parts positioned so that they stay usable?
+        - Are wells and tanks inspected, disinfected and tested after flooding before return to service?
+        - Are records and backups stored out of harm's way?
+      training_points:
+        - Flood watch and warning actions for each site
+        - Electrical safety and contamination hazards in flooded facilities
+        - Staff safety during travel in flood conditions
+        - Documentation of damage for assistance claims
+    sources: [epa-water-resilience, fema-preparedness, awwa-g440, epa-fedfunds]
+    related: ["guidance:hurricane-preparedness", "guidance:climate-adaptation", "guidance:backup-power-resilience", "guidance:recovery-and-lessons-learned", "guidance:boil-water-and-public-notification", "facility:lift-station", "facility:stormwater-system", "facility:combined-sewer-system", "facility:wastewater-treatment-plant", "safety:sanitary-sewer-overflow-prevention", "incident:hurricane-katrina-water-systems-2005", "incident:hurricane-helene-asheville-2024", "incident:jackson-water-crisis-2022"]
+    last_verified: 2026-12-20
+
+  - slug: power-outage-preparedness
+    name: Power outage preparedness
+    module: emergency-preparedness
+    category: Lifeline dependencies
+    summary: Preparing to keep water and wastewater service going when grid electricity is lost, whether for hours or for days.
+    details:
+      principles:
+        - Almost every water and wastewater process depends on electricity, so power loss is a planning scenario for every utility
+        - Know which loads are essential and how long storage and gravity can carry the system
+        - Backup power is a system of generator, switchgear, fuel and people, and all of it has to work
+        - Build a relationship with the electric utility before an outage
+        - Plan for a long, wide-area outage in which fuel and help are scarce
+      checklist:
+        - Are essential facilities and their power requirements documented?
+        - Are generators tested under load, and are transfer switches exercised?
+        - Is there a fuel plan covering storage, suppliers and delivery during a regional emergency?
+        - Are connection points for portable generators installed where fixed generators are not justified?
+        - Does the electric utility know which water and wastewater facilities are critical for restoration priority?
+        - Are there procedures to conserve stored water and to ask customers to reduce use?
+        - Can communication and control systems run through an outage?
+      training_points:
+        - Safe generator start-up, transfer and refuelling
+        - Operating priorities when power is limited
+        - Recognising when pressure loss requires public notification
+    sources: [epa-power-resilience, epa-water-resilience, awwa-g440]
+    related: ["guidance:backup-power-resilience", "guidance:cold-weather-preparedness", "guidance:hurricane-preparedness", "DEPENDS_ON_CATEGORY sector:energy", "material:electricity", "material:fuel-for-backup-power", "technology:backup-power-and-energy-management", "facility:pumping-and-booster-station", "facility:lift-station", "safety:pressure-management", "incident:texas-winter-storm-2021", "course:cross-sector-dependencies"]
+    last_verified: 2026-12-20
+
+  - slug: cold-weather-preparedness
+    name: Cold weather preparedness
+    module: emergency-preparedness
+    category: Natural hazards
+    summary: Preparing plants, pipes and people for extreme cold, which can freeze equipment, break mains, cut power and drive up demand all at once.
+    details:
+      principles:
+        - Regions that rarely see hard freezes are often the most exposed, because equipment is not built for them
+        - Cold weather failures cascade; power loss, frozen instruments, main breaks and dripping taps combine to drain storage
+        - Winterise before the season, not when the forecast arrives
+        - Protect the small things, such as instrument lines and chemical feed lines, because they stop the big things
+        - Plan for staff who cannot travel
+      checklist:
+        - Are exposed pipes, instruments, valves and chemical lines insulated or heat-traced?
+        - Are generators, fuel and fuel additives ready for low temperatures?
+        - Are storage tanks kept full and circulating ahead of a freeze?
+        - Are repair crews, parts and contractors lined up for a surge in main breaks?
+        - Are there arrangements for staff to stay on site safely?
+        - Are customer messages about protecting pipes and conserving water prepared?
+        - Is there a procedure for restoring pressure and lifting advisories in an orderly way?
+      training_points:
+        - Winterisation tasks for each facility
+        - Cold stress and safe working in ice and snow
+        - Lessons from past freeze events in the utility's own region
+    sources: [epa-water-resilience, awwa-g440, gao-water]
+    related: ["guidance:power-outage-preparedness", "guidance:boil-water-and-public-notification", "guidance:backup-power-resilience", "guidance:mutual-aid-networks", "guidance:climate-adaptation", "safety:pressure-management", "facility:transmission-and-distribution-network", "facility:treated-water-storage", "incident:texas-winter-storm-2021", "incident:jackson-water-crisis-2022", "DEPENDS_ON_CATEGORY sector:energy"]
+    last_verified: 2026-12-20
+
+  - slug: wildfire-preparedness
+    name: Wildfire preparedness
+    module: emergency-preparedness
+    category: Natural hazards
+    summary: Preparing for fires that can damage facilities and pipes, cut power, drain the system through firefighting and broken connections, and degrade source water for years afterwards.
+    details:
+      principles:
+        - Wildfire affects a utility three ways, through direct damage, through loss of pressure and power during the fire, and through the watershed afterwards
+        - Municipal water systems are designed for structure fires, not for fighting a wildfire across a whole community
+        - Loss of pressure and heat-damaged plastic pipes and components can contaminate a distribution system, so post-fire testing is needed before water is declared safe
+        - Burned watersheds shed ash, sediment and debris into reservoirs and intakes
+        - Coordinate with fire agencies before the season
+      checklist:
+        - Is vegetation managed around facilities, and are buildings hardened against embers where practical?
+        - Is backup power available for the pumps that supply fire-prone areas?
+        - Do the utility and the fire agencies understand each other's capabilities and limits?
+        - Is there a plan to isolate damaged areas so that the rest of the system keeps pressure?
+        - Is there a post-fire sampling and flushing plan agreed with the primacy agency?
+        - Are there plans for treating or bypassing source water affected by post-fire runoff?
+        - Are staff evacuation and re-entry procedures defined?
+      training_points:
+        - Evacuation triggers and routes for staff
+        - Smoke exposure and respiratory protection
+        - Post-fire assessment of damaged service connections
+        - Coordination roles with incident command
+    sources: [epa-water-resilience, usgs-water-resources, water-research-foundation, awwa-g440]
+    related: ["guidance:incident-command-system", "guidance:drought-contingency", "guidance:climate-adaptation", "guidance:power-outage-preparedness", "guidance:recovery-and-lessons-learned", "guidance:boil-water-and-public-notification", "safety:source-water-protection", "safety:distribution-system-integrity", "family:volatile-organic-compounds", "chemical:benzene", "incident:camp-fire-paradise-2018", "RELATED_TO sector:emergency-services"]
+    last_verified: 2026-12-20
+
+  - slug: hurricane-preparedness
+    name: Hurricane preparedness
+    module: emergency-preparedness
+    category: Natural hazards
+    summary: Preparing for the combination of wind, storm surge, inland flooding and long power outages that hurricanes bring, using the warning time available to best effect.
+    details:
+      principles:
+        - Hurricanes give days of warning; a time-phased checklist turns that warning into action
+        - Expect long power outages, blocked roads and limited communications
+        - Inland flooding and landslides can do as much damage as coastal surge
+        - Staff are also storm victims; plan for their families and for relief crews
+        - Request mutual aid early and be specific about what is needed
+      checklist:
+        - Is there a pre-season review of plans, contacts, contracts and supplies?
+        - Is there a countdown checklist for the days and hours before landfall?
+        - Are tanks filled, generators fuelled and chemicals topped up ahead of the storm?
+        - Are vehicles, spare parts and records moved to safe locations?
+        - Is there a ride-out team, a relief team and safe shelter for each?
+        - Are damage assessment forms and procedures ready?
+        - Are mutual aid and emergency management contacts confirmed?
+      training_points:
+        - Each person's pre-storm and post-storm assignment
+        - Safety around downed lines, floodwater and debris
+        - Damage assessment and documentation
+        - How to request and receive mutual aid crews
+    sources: [epa-water-resilience, epa-warn, fema-preparedness, awwa-g440]
+    related: ["guidance:flood-preparedness", "guidance:power-outage-preparedness", "guidance:mutual-aid-networks", "guidance:alternate-water-supply", "guidance:recovery-and-lessons-learned", "guidance:emergency-communications", "facility:stormwater-system", "incident:hurricane-katrina-water-systems-2005", "incident:hurricane-helene-asheville-2024", "org:fema"]
+    last_verified: 2026-12-20
+
+  - slug: earthquake-preparedness
+    name: Earthquake preparedness
+    module: emergency-preparedness
+    category: Natural hazards
+    summary: Reducing earthquake damage to pipes, tanks and plants, and planning to restore water for firefighting and drinking after an event that arrives with no warning.
+    details:
+      principles:
+        - Earthquakes damage buried pipes over a wide area at once, so restoration takes time and needs priorities
+        - Water for firefighting immediately after an earthquake is a life-safety issue
+        - Simple measures, such as anchoring equipment and chemical tanks and using flexible connections, prevent much of the damage inside facilities
+        - Build a resilient backbone of the most important pipes and facilities over time
+        - Set realistic restoration goals with the community in advance
+      checklist:
+        - Has seismic exposure of critical facilities, tanks and pipelines been assessed?
+        - Are equipment, chemical tanks, control panels and laboratory items anchored or braced?
+        - Are critical pipeline renewals using earthquake-resistant designs where the hazard justifies it?
+        - Can damaged areas and tanks be isolated quickly to preserve stored water?
+        - Is there a plan for emergency water distribution to the public?
+        - Are repair materials stocked for a large number of simultaneous breaks?
+        - Have restoration priorities, such as hospitals and firefighting supply, been agreed with emergency managers?
+      training_points:
+        - Protective actions during shaking and safe evacuation
+        - Rapid post-earthquake inspection of facilities
+        - Chemical release and structural hazards after an earthquake
+    sources: [epa-water-resilience, awwa-j100, awwa-g440, usgs-water-resources]
+    related: ["guidance:all-hazards-risk-assessment", "guidance:redundancy-and-interconnections", "guidance:alternate-water-supply", "guidance:asset-management", "guidance:mutual-aid-networks", "facility:transmission-and-distribution-network", "facility:treated-water-storage", "material:pipe-and-fittings", "RELATED_TO sector:emergency-services", "RELATED_TO sector:healthcare-and-public-health", "GUIDED_BY regulation:awwa-j100"]
+    last_verified: 2026-12-20
+
+  - slug: alternate-water-supply
+    name: Alternate water supply
+    module: emergency-preparedness
+    category: Continuity of service
+    summary: Planning how people and critical customers will get drinking water when the normal system cannot provide it, through interconnections, bottled or bulk water, and mobile treatment.
+    details:
+      principles:
+        - Decide ahead of time who is responsible for emergency drinking water; it is often shared between the utility and emergency management
+        - Keeping or restoring the piped system is almost always more effective than replacing it, so alternate supply is a bridge
+        - Critical customers such as hospitals and dialysis centres need their own plans as well
+        - Plan for people who cannot travel to a distribution point
+        - Water for sanitation and firefighting is a separate problem from water for drinking
+      checklist:
+        - Are interconnections with neighbouring systems identified, agreed and tested?
+        - Are bottled and bulk water suppliers identified, with arrangements for an emergency?
+        - Are distribution points, staffing and traffic plans worked out with emergency management?
+        - Are approved bulk water haulers and filling points identified?
+        - Have critical customers been told what the utility can and cannot provide?
+        - Is there guidance ready for the public on safe storage and use of emergency water?
+        - Are sources of mobile treatment or temporary pumping known?
+      training_points:
+        - Roles of the utility, local emergency management and state agencies
+        - Sanitary handling of bulk and bottled water
+        - Communicating clearly about where and when water is available
+    sources: [epa-water-resilience, awwa-g440, fema-preparedness, cdc-drinking-water]
+    related: ["guidance:redundancy-and-interconnections", "guidance:boil-water-and-public-notification", "guidance:emergency-communications", "guidance:mutual-aid-networks", "guidance:drought-contingency", "RELATED_TO sector:healthcare-and-public-health", "RELATED_TO sector:emergency-services", "facility:water-reuse-facility", "incident:elk-river-chemical-spill-2014", "incident:toledo-microcystin-2014", "incident:hurricane-helene-asheville-2024", "incident:jackson-water-crisis-2022"]
+    last_verified: 2026-12-20
+
+  - slug: boil-water-and-public-notification
+    name: Boil water advisories and public notification
+    module: emergency-preparedness
+    category: Public communication
+    summary: Telling customers quickly and clearly when their water may not be safe, what to do about it, and when the problem is over.
+    details:
+      principles:
+        - Federal rules sort drinking water notices into tiers by urgency; the most serious, Tier 1, must reach customers as soon as practical and within 24 hours
+        - The right advice depends on the contaminant; boiling addresses microbes but does not remove chemicals and can concentrate some of them, so do-not-drink and do-not-use notices exist as well
+        - Decide with the primacy agency and public health; do not wait for certainty when the risk is credible
+        - Use many channels and plain language, and reach people who do not use English or digital media
+        - Tell people when the advisory ends and what to do before using water again
+      checklist:
+        - Are the triggers for each type of advisory written down and agreed with the primacy agency?
+        - Are notice templates prepared, including translations for the community's main languages?
+        - Is there an up-to-date way to reach customers by area, such as an alert system, as well as through the media?
+        - Are hospitals, schools, care homes, food businesses and dialysis providers on a priority contact list?
+        - Is there a defined procedure, including sampling, for lifting an advisory?
+        - Can customer service handle a surge of calls?
+        - Are advisories reviewed afterwards for speed and reach?
+      training_points:
+        - The difference between boil water, do-not-drink and do-not-use notices
+        - Who approves and who issues a notice
+        - Consistent answers to common customer questions
+        - Recording when and how each notice was delivered
+    sources: [epa-public-notification, cdc-drinking-water, epa-dwreginfo, awwa-g440]
+    related: ["control:public-notification-coordination", "guidance:emergency-communications", "guidance:contamination-warning-and-response", "guidance:alternate-water-supply", "safety:pressure-management", "safety:distribution-system-integrity", "regulation:npdwr", "regulation:consumer-confidence-report-rule", "regulation:revised-total-coliform-rule", "org:cdc", "category:customers-and-communities", "incident:toledo-microcystin-2014", "incident:texas-winter-storm-2021", "incident:milwaukee-cryptosporidium-1993"]
+    last_verified: 2026-12-20
+
+  - slug: emergency-communications
+    name: Emergency communications
+    module: emergency-preparedness
+    category: Public communication
+    summary: Making sure the utility can talk to its own staff, its response partners and the public during an emergency, even when normal phones, networks and offices are unavailable.
+    details:
+      principles:
+        - Plan for internal, partner and public communication as three linked tasks
+        - Assume the usual tools may fail, and keep at least one alternative that does not depend on them
+        - Speak early, say what is known and not known, and say when the next update will come
+        - One trained spokesperson and one set of agreed facts prevent contradictory messages
+        - Build trust before the emergency through routine, honest communication
+      checklist:
+        - Is there a crisis communication plan with a named spokesperson and alternates?
+        - Are staff, regulator, responder and media contact lists current and available offline?
+        - Is there a backup means of communication, such as radios or satellite phones, that is tested?
+        - Are message templates prepared for the most likely scenarios?
+        - Does the utility take part in the local joint information arrangements during multi-agency incidents?
+        - Are social media and website updates assigned to someone with authority to post?
+        - Are communications needs of people with disabilities and limited English considered?
+      training_points:
+        - Media and risk communication basics for likely spokespeople
+        - What staff should and should not say publicly
+        - Using backup communication equipment
+    sources: [epa-water-resilience, cdc-drinking-water, fema-nims, awwa-g440]
+    related: ["guidance:boil-water-and-public-notification", "guidance:incident-command-system", "guidance:emergency-response-plans", "control:public-notification-coordination", "DEPENDS_ON_CATEGORY sector:communications", "category:customers-and-communities", "guidance:training-and-exercises", "incident:flint-water-crisis", "incident:elk-river-chemical-spill-2014"]
+    last_verified: 2026-12-20
+
+  - slug: training-and-exercises
+    name: Training and exercises
+    module: emergency-preparedness
+    category: Readiness
+    summary: Building and testing the ability to respond through regular training, discussion-based tabletop exercises and hands-on drills, then fixing what the exercises reveal.
+    details:
+      principles:
+        - Plans are assumptions until they are exercised
+        - Start simple with discussion-based exercises and build toward functional drills
+        - Exercise with the partners you will depend on, including emergency management, public health, the electric utility and neighbouring systems
+        - Include cyber scenarios and the manual operation of critical processes
+        - Every exercise ends with an after-action review and assigned improvements
+      checklist:
+        - Is there a multi-year training and exercise schedule?
+        - Has a tabletop exercise been held in the past year, using a scenario relevant to the utility?
+        - Have outside partners taken part?
+        - Have operators practised running key processes without the control system?
+        - Are after-action findings recorded, assigned and tracked to completion?
+        - Are new staff trained on emergency roles as part of induction?
+        - Do exercises test out-of-hours and backup-person arrangements?
+      training_points:
+        - How to take part constructively in an exercise
+        - The no-fault purpose of after-action reviews
+        - Free resources such as EPA's Tabletop Exercise Tool and FEMA's exercise guidance
+    sources: [epa-ttx-tool, fema-preparedness, awwa-g440, epa-water-resilience]
+    related: ["control:tabletop-exercises", "control:manual-operation-capability", "control:post-incident-review", "guidance:emergency-response-plans", "guidance:incident-command-system", "guidance:recovery-and-lessons-learned", "guidance:security-culture", "safety:operator-certification", "GUIDED_BY regulation:awwa-g440", "course:emergency-preparedness-and-mutual-aid", "course:incident-response-for-utilities"]
+    last_verified: 2026-12-20
+
+  - slug: pandemic-and-workforce-continuity
+    name: Pandemic and workforce continuity
+    module: emergency-preparedness
+    category: Continuity of service
+    summary: Keeping essential operations staffed and supplied during a widespread illness or any other event that keeps many employees away from work at the same time.
+    details:
+      principles:
+        - Water and wastewater staff are essential workers, and service depends on a small number of certified people
+        - Identify the functions that cannot stop and the minimum staff each needs
+        - Protect critical staff from one another, for example by separating shifts
+        - Cross-train and document so that knowledge is not held by one person
+        - Supply chains for chemicals, parts and laboratory services are disrupted at the same time
+      checklist:
+        - Are essential functions and minimum staffing levels defined?
+        - Is there a succession and backup list for each critical role, including certified operators?
+        - Are there arrangements with neighbouring utilities, retirees or contractors for emergency staffing?
+        - Can office functions such as billing and customer service continue remotely and securely?
+        - Are stocks of critical chemicals, parts and protective equipment sufficient for a period of disruption?
+        - Are health protection measures and leave policies ready to activate?
+        - Are standard operating procedures written clearly enough for a qualified substitute to follow?
+      training_points:
+        - Cross-training on critical tasks
+        - Infection prevention at work, including for wastewater staff
+        - Secure remote working practices
+    sources: [epa-water-resilience, cdc-drinking-water, awwa-g440, cisa-water-sector]
+    related: ["guidance:workforce-resilience", "guidance:business-continuity", "guidance:supply-chain-resilience", "guidance:mutual-aid-networks", "safety:wastewater-worker-health", "safety:operator-certification", "material:skilled-workforce", "control:secure-remote-access", "technology:wastewater-based-epidemiology", "RELATED_TO sector:healthcare-and-public-health"]
+    last_verified: 2026-12-20
+
+  # ================================================================ resilience
+  - slug: all-hazards-risk-assessment
+    name: All-hazards risk and resilience assessment
+    module: resilience
+    category: Risk management
+    summary: A structured look at what could harm the utility's ability to serve, from natural hazards to malevolent acts and from physical assets to control systems and finances, used to decide where to invest.
+    details:
+      principles:
+        - Consider every kind of hazard and every part of the system together, because resources are limited and risks compete
+        - Estimate risk from the likelihood of a threat, the vulnerability of the asset and the consequence of its loss, the approach summarised in AWWA J100
+        - Under AWIA Section 2013, community water systems serving more than 3,300 people must assess risk and resilience, certify completion to EPA, and review the assessment at least every five years
+        - Free tools such as EPA's Vulnerability Self-Assessment Tool (VSAT) help utilities work through the method
+        - An assessment is sensitive; share its conclusions, not its details
+        - The purpose is a prioritised list of improvements, not a document
+      checklist:
+        - Does the assessment cover malevolent acts and natural hazards?
+        - Does it cover pipes and conveyances, physical barriers, source water, treatment, storage and distribution, and electronic, computer and automated systems?
+        - Does it cover monitoring practices, financial infrastructure, chemical use and storage, and operation and maintenance?
+        - Were operations, engineering, IT and control system staff, finance and management involved?
+        - Are countermeasures prioritised and included in budgets and capital plans?
+        - Is the assessment protected from unnecessary disclosure?
+        - Is the next review scheduled?
+      training_points:
+        - What risk, vulnerability, consequence and resilience mean in this context
+        - How findings turn into projects and procedures
+        - Handling sensitive assessment information
+    sources: [epa-awia, awwa-j100, epa-water-resilience, ecfr]
+    related: ["GUIDED_BY regulation:awia-2018-section-2013", "GUIDED_BY regulation:awwa-j100", "control:risk-and-resilience-assessment", "control:crown-jewel-analysis", "control:risk-register", "guidance:emergency-response-plans", "guidance:asset-management", "guidance:climate-adaptation", "safety:water-safety-plans", "regulation:bioterrorism-act-2002", "org:epa-office-of-water", "org:awwa", "course:awia-risk-and-resilience"]
+    last_verified: 2026-12-20
+
+  - slug: asset-management
+    name: Asset management
+    module: resilience
+    category: Infrastructure
+    summary: Knowing what the utility owns, what condition it is in, which assets matter most and what it will cost to sustain them, so that money goes where it reduces the most risk.
+    details:
+      principles:
+        - Start with an inventory; you cannot manage what you have not listed
+        - Rank assets by how likely they are to fail and what happens if they do
+        - Define the level of service customers and regulators expect
+        - Choose between maintaining, repairing and replacing on the basis of whole-life cost
+        - Link the asset plan to a long-term funding plan
+        - Include control systems, software and data as assets with their own life cycles
+      checklist:
+        - Is there a current asset inventory with location, age, condition and criticality?
+        - Are critical assets identified and inspected more closely?
+        - Are level-of-service goals written and reported against?
+        - Is maintenance planned and tracked, for example in a maintenance management system?
+        - Is there a capital improvement plan covering at least several years, with a funding strategy?
+        - Are buried assets and control systems included?
+        - Is the knowledge of long-serving staff being recorded?
+      training_points:
+        - How field observations feed the asset record
+        - What criticality means and how it sets priorities
+        - Explaining renewal needs to boards and customers
+    sources: [epa-dwinsa, epa-cwns, iso-55000, asce-report-card, awwa]
+    related: ["technology:cmms", "technology:gis", "control:asset-inventory", "control:cyber-informed-capital-planning", "guidance:financial-resilience", "guidance:all-hazards-risk-assessment", "guidance:small-system-resilience", "facility:transmission-and-distribution-network", "facility:wastewater-collection-system", "regulation:srf-programs", "regulation:iija-water-provisions", "org:asce", "course:asset-management-basics"]
+    last_verified: 2026-12-20
+
+  - slug: redundancy-and-interconnections
+    name: Redundancy and interconnections
+    module: resilience
+    category: Infrastructure
+    summary: Building in more than one way to obtain, treat, pump and deliver water, including links to neighbouring systems, so that the loss of one component does not stop service.
+    details:
+      principles:
+        - Look for single points of failure, meaning any one item whose loss stops service to many customers
+        - Redundancy can mean a second unit, a second source, stored water, a bypass or a neighbour's supply
+        - Redundant items must be truly independent; two pumps on one power feed share a weakness
+        - Standby equipment that is never run may not work when needed
+        - Interconnections need agreements, compatible water quality and practice, not only a pipe and a valve
+      checklist:
+        - Have single points of failure been identified for supply, treatment, pumping, storage and control?
+        - Is standby equipment rotated into service and tested?
+        - Does the system have more than one source or a meaningful emergency supply?
+        - Are interconnections with neighbours documented in agreements and exercised?
+        - Have water quality effects of using an interconnection been evaluated with the primacy agency?
+        - Are critical spares held for items with long delivery times?
+        - Do critical valves work, and do staff know where they are?
+      training_points:
+        - How to bring standby units and interconnections into service
+        - Why standby equipment is rotated
+        - The system's main dependencies and fallbacks
+    sources: [awwa-j100, epa-water-resilience, awwa-g440, epa-dwinsa]
+    related: ["guidance:alternate-water-supply", "guidance:backup-power-resilience", "guidance:asset-management", "guidance:mutual-aid-networks", "guidance:small-system-resilience", "category:wholesale-and-regional-suppliers", "material:replacement-parts-and-spares", "safety:management-of-change", "safety:corrosion-control", "control:manual-operation-capability", "GUIDED_BY regulation:awwa-j100"]
+    last_verified: 2026-12-20
+
+  - slug: backup-power-resilience
+    name: Backup power resilience
+    module: resilience
+    category: Lifeline dependencies
+    summary: Long-term measures that reduce a utility's dependence on uninterrupted grid power, from properly sized and maintained generators to on-site generation, storage and coordination with the electric utility.
+    details:
+      principles:
+        - Size backup power from a clear list of essential loads, not from what happens to be installed
+        - Reliability comes from maintenance, testing under load and a secure fuel supply
+        - Diversify where it makes sense, using fixed and portable generators, dual feeds, on-site renewable generation, biogas and storage
+        - Efficiency and stored water reduce how much power is needed in an emergency
+        - Treat the electric utility as a planning partner
+      checklist:
+        - Is there a power resilience assessment for each critical facility?
+        - Are generators and transfer equipment maintained and load-tested on a schedule?
+        - Does on-site fuel storage match the outage duration the utility plans for, and are resupply contracts in place?
+        - Are critical facilities registered with the electric utility for restoration priority?
+        - Have dual feeds, microgrids or on-site generation been evaluated for the most critical sites?
+        - Are generator controls and automatic transfer switches included in cybersecurity and asset inventories?
+        - Is funding for power resilience in the capital plan?
+      training_points:
+        - Generator operation and safety
+        - Load shedding and operating priorities
+        - Who the electric utility contacts are and how to reach them in an emergency
+    sources: [epa-power-resilience, epa-water-resilience, awwa-j100]
+    related: ["guidance:power-outage-preparedness", "guidance:redundancy-and-interconnections", "guidance:climate-adaptation", "DEPENDS_ON_CATEGORY sector:energy", "material:electricity", "material:fuel-for-backup-power", "technology:backup-power-and-energy-management", "technology:resource-recovery-technologies", "facility:lift-station", "facility:pumping-and-booster-station", "incident:texas-winter-storm-2021", "incident:hurricane-katrina-water-systems-2005", "course:cross-sector-dependencies"]
+    last_verified: 2026-12-20
+
+  - slug: climate-adaptation
+    name: Climate adaptation
+    module: resilience
+    category: Long-term planning
+    summary: Planning water and wastewater infrastructure for a future in which droughts, floods, heat, wildfire and sea level differ from the historical record that the systems were designed around.
+    details:
+      principles:
+        - Past records are no longer a sufficient guide to future conditions for assets that last many decades
+        - Plan for a range of plausible futures and favour options that work across them
+        - Look for low-regret actions, such as efficiency, leak reduction and source protection, that pay off in any future
+        - Build adaptation into normal capital planning and asset renewal instead of treating it as a separate programme
+        - Consider water quality effects, such as warmer water, algal blooms and saltwater intrusion, alongside quantity
+        - Free tools such as EPA's Climate Resilience Evaluation and Awareness Tool (CREAT) support this kind of assessment
+      checklist:
+        - Has the utility identified which climate-related hazards matter most for its region and assets?
+        - Are design standards for new and renewed assets reviewed against future conditions?
+        - Does long-term supply planning consider reduced or more variable yield?
+        - Are flood, heat and wildfire exposure of critical facilities assessed?
+        - Are adaptation measures included in the capital plan with costs and timing?
+        - Is the utility working with regional partners on shared risks?
+        - Are assumptions revisited as science and local data improve?
+      training_points:
+        - The difference between weather events and long-term trends
+        - How scenario planning differs from a single forecast
+        - Operational signs of changing source water conditions
+    sources: [epa-water-resilience, noaa-drought, usgs-water-resources, water-research-foundation]
+    related: ["guidance:drought-contingency", "guidance:flood-preparedness", "guidance:wildfire-preparedness", "guidance:all-hazards-risk-assessment", "guidance:asset-management", "guidance:financial-resilience", "material:snowpack-and-reservoir-storage", "segment:water-resources", "technology:satellite-and-remote-sensing", "family:algal-toxins", "facility:stormwater-system", "course:climate-and-drought-resilience"]
+    last_verified: 2026-12-20
+
+  - slug: workforce-resilience
+    name: Workforce resilience
+    module: resilience
+    category: People
+    summary: Making sure the utility has enough skilled, certified and healthy people now and in the future, and that essential knowledge does not leave when individuals do.
+    details:
+      principles:
+        - People are the most adaptable part of a utility's resilience and the hardest to replace quickly
+        - Plan succession for certified operators and for specialised roles such as control system and laboratory staff
+        - Capture knowledge in procedures, drawings and records, not only in memory
+        - Recruit from the whole community and build pathways through apprenticeships and local colleges
+        - Look after staff during and after emergencies, since fatigue and stress cause errors
+      checklist:
+        - Is there a workforce plan showing expected retirements and hard-to-fill roles?
+        - Does each critical role have at least one trained backup?
+        - Are standard operating procedures current and used in training?
+        - Is there an apprenticeship, internship or operator-in-training programme?
+        - Are pay and career paths reviewed against the local labour market?
+        - Are there fatigue limits and relief arrangements for long incidents?
+        - Is training funded and tracked for every employee?
+      training_points:
+        - Cross-training and job rotation
+        - Mentoring and knowledge transfer from experienced staff
+        - Recognising fatigue and stress in oneself and in colleagues
+    sources: [bls-ooh, epa-water-resilience, awwa, wef, nrwa]
+    related: ["material:skilled-workforce", "safety:operator-certification", "safety:wastewater-worker-health", "guidance:pandemic-and-workforce-continuity", "guidance:security-culture", "guidance:small-system-resilience", "guidance:training-and-exercises", "org:awwa", "org:wef", "org:nrwa", "category:rural-and-small-systems", "course:water-sector-101"]
+    last_verified: 2026-12-20
+
+  - slug: financial-resilience
+    name: Financial resilience
+    module: resilience
+    category: Finance
+    summary: Having the revenue, reserves, credit and access to funding that let a utility maintain its system, absorb shocks and recover from disasters without compromising service or affordability.
+    details:
+      principles:
+        - Rates should cover the full cost of service, including renewing assets, or the gap becomes deferred risk
+        - Reserves buy time when revenue falls or costs jump in an emergency
+        - Affordability programmes protect low-income customers while the utility charges what the system needs
+        - Know the funding and financing sources, including State Revolving Funds, WIFIA and disaster assistance, before they are needed
+        - Document costs carefully during an incident, because reimbursement depends on records
+        - Protect billing and financial systems, since a cyber incident can halt revenue
+      checklist:
+        - Do rates fund operation, maintenance, debt service and capital renewal?
+        - Is there a reserve policy with targets for operating and emergency reserves?
+        - Is there a long-term financial plan linked to the capital improvement plan?
+        - Is there a customer assistance programme?
+        - Does the utility understand its insurance cover, including for cyber incidents?
+        - Are procedures in place to track emergency costs and procurement for reimbursement?
+        - Is the utility familiar with state and federal funding programmes and their requirements?
+      training_points:
+        - How rates relate to the cost and condition of the system
+        - Emergency purchasing rules and documentation
+        - Explaining rate needs to the public
+    sources: [epa-srf, epa-wifia, epa-fedfunds, cbo-infrastructure, epa-dwinsa]
+    related: ["regulation:srf-programs", "regulation:wifia", "regulation:iija-water-provisions", "category:financing-institutions", "guidance:asset-management", "guidance:recovery-and-lessons-learned", "guidance:drought-contingency", "guidance:small-system-resilience", "technology:billing-and-cis", "threat:ransomware", "RELATED_TO sector:financial-services", "incident:jackson-water-crisis-2022", "course:water-infrastructure-finance"]
+    last_verified: 2026-12-20
+
+  - slug: supply-chain-resilience
+    name: Supply chain resilience
+    module: resilience
+    category: Lifeline dependencies
+    summary: Reducing the chance that a shortage of treatment chemicals, parts, equipment or services interrupts water or wastewater treatment.
+    details:
+      principles:
+        - Know which inputs are essential and which have few suppliers or long delivery times
+        - Hold enough stock of critical items to ride through a realistic disruption, within safe storage limits
+        - Qualify more than one supplier where possible, and know where suppliers get their own materials
+        - Review any substitute chemical or product for effects on treatment, safety and certification before using it
+        - Share information early with neighbouring utilities, sector associations and regulators when a shortage develops
+        - Apply the same thinking to software, control system components and vendor services
+      checklist:
+        - Is there a list of critical chemicals, parts and services with suppliers and lead times?
+        - Are minimum stock levels set and monitored?
+        - Are alternative suppliers identified and, where practical, under contract?
+        - Is there a procedure, involving the primacy agency where needed, for approving substitutes?
+        - Do contracts address delivery priority and notification of problems?
+        - Are mutual aid partners able to lend chemicals or equipment in an emergency?
+        - Are critical spares for control systems held or quickly obtainable?
+      training_points:
+        - Recognising early signs of a supply problem
+        - Why substitutes go through management of change
+        - Checking certification of products for drinking water use
+    sources: [epa-water-resilience, nsf-ansi-60-61, cisa-water-sector, awwa]
+    related: ["material:treatment-chemicals", "material:carbon-dioxide-supply", "material:replacement-parts-and-spares", "material:instrumentation-and-control-components", "material:membranes-and-filter-media", "category:chemical-suppliers", "category:equipment-and-technology-suppliers", "DEPENDS_ON_CATEGORY sector:chemical", "DEPENDS_ON_CATEGORY sector:transportation-systems", "control:supplier-risk-management", "threat:supply-chain-compromise", "safety:management-of-change", "guidance:chemical-delivery-security", "guidance:mutual-aid-networks"]
+    last_verified: 2026-12-20
+
+  - slug: mutual-aid-networks
+    name: Mutual aid networks
+    module: resilience
+    category: Partnerships
+    summary: Agreements under which utilities help one another with crews, equipment and materials in an emergency. In the water sector the best known are the state Water and Wastewater Agency Response Networks (WARN).
+    details:
+      principles:
+        - WARNs are utility-to-utility networks within a state, built on a standard agreement signed in advance that settles liability, reimbursement and other terms
+        - Help can move quickly because the agreement already exists and does not depend on a disaster declaration
+        - Joining is voluntary, and signing does not oblige a utility to send help
+        - Assistance across state lines generally moves through the Emergency Management Assistance Compact, working with state emergency management
+        - Be ready both to ask for help, with specific requests, and to receive it, with housing, safety briefings and supervision
+      checklist:
+        - Is the utility a member of its state WARN, and has the governing body approved the agreement?
+        - Does the utility know how to activate a request at any hour?
+        - Is there a current list of the equipment and skills the utility could lend or might need?
+        - Are procedures ready for receiving outside crews, including maps, fittings compatibility and safety rules?
+        - Are cost tracking and reimbursement procedures understood?
+        - Are there also local agreements with neighbouring utilities and public works departments?
+        - Has mutual aid been included in an exercise?
+      training_points:
+        - How to write a clear resource request
+        - Working under the host utility's command when deployed
+        - Record keeping for reimbursement
+    sources: [epa-warn, awwa, fema-nims, awwa-g440]
+    related: ["control:mutual-aid-agreements", "guidance:incident-command-system", "guidance:hurricane-preparedness", "guidance:small-system-resilience", "guidance:redundancy-and-interconnections", "guidance:recovery-and-lessons-learned", "org:awwa", "org:fema", "org:nrwa", "category:sector-associations", "incident:hurricane-katrina-water-systems-2005", "incident:hurricane-helene-asheville-2024", "course:emergency-preparedness-and-mutual-aid"]
+    last_verified: 2026-12-20
+
+  - slug: small-system-resilience
+    name: Small system resilience
+    module: resilience
+    category: Partnerships
+    summary: Practical resilience for utilities with few staff and small budgets, where the same person may be operator, manager and emergency coordinator.
+    details:
+      principles:
+        - Focus on a short list of basics done well, including a contact list, backup power, a spare chlorinator or pump, changed default passwords and a neighbour to call
+        - Use free help from state drinking water programmes, rural water associations, RCAP technical assistance providers and EPA tools
+        - Partnerships, from informal sharing to regional management or consolidation, can provide capabilities a small system cannot afford alone
+        - Write things down, because a small system often depends on one person's memory
+        - Simple technology that the operator understands is more resilient than complex technology that nobody on site can fix
+      checklist:
+        - Is there a short, current emergency response plan with contacts?
+        - Is there a trained backup for the operator?
+        - Is backup power, or a connection for a portable generator, available at the critical site?
+        - Are critical spares on the shelf?
+        - Has the system joined its state WARN and its state rural water association or similar network?
+        - Have the basic cybersecurity steps, such as changing default passwords and limiting remote access, been taken?
+        - Has the governing board been briefed on the system's main risks and funding needs?
+      training_points:
+        - Board member responsibilities for a public water system
+        - Where to get free technical assistance
+        - Basic emergency actions any staff member or board member can take
+    sources: [epa-water-resilience, nrwa, epa-warn, cisa-water-cyber, epa-awia]
+    related: ["category:rural-and-small-systems", "category:tribal-systems", "control:small-system-security-program", "control:default-password-elimination", "org:nrwa", "org:rcap", "org:usda-rural-development", "org:indian-health-service", "org:asdwa", "guidance:mutual-aid-networks", "guidance:workforce-resilience", "guidance:asset-management", "facility:decentralized-and-onsite-systems", "safety:operator-certification", "course:cyber-hygiene-for-small-systems"]
+    last_verified: 2026-12-20
+
+  - slug: business-continuity
+    name: Business continuity
+    module: resilience
+    category: Continuity of service
+    summary: Planning to keep the utility's essential business functions, such as billing, payroll, purchasing, customer service and records, running or quickly restored during a disruption.
+    details:
+      principles:
+        - Emergency response keeps water flowing; business continuity keeps the organisation functioning behind it
+        - Identify essential functions, how long each can be down, and what each depends on
+        - Plan for loss of a building, loss of IT systems, loss of staff and loss of a key supplier
+        - Keep the ability to operate the water system separate from the health of business IT
+        - Test recovery, especially restoring data from backups
+      checklist:
+        - Has a business impact analysis identified essential functions and recovery time goals?
+        - Is there an alternative work location and a way to work remotely and securely?
+        - Are vital records and data backed up off site or offline, and has restoration been tested?
+        - Can payroll, purchasing and emergency procurement work manually for a period?
+        - Is delegation of authority documented for when leaders are unavailable?
+        - Is the continuity plan aligned with the emergency response plan and the cyber incident response plan?
+        - Is the plan reviewed and exercised regularly?
+      training_points:
+        - Each department's essential functions and manual workarounds
+        - How to reach systems and records from the alternative location
+        - Who can authorise emergency spending
+    sources: [iso-22301, fema-preparedness, awwa-g440, nist-csf-2]
+    related: ["control:recovery-planning", "control:backup-and-restore", "control:system-rebuild-and-golden-images", "technology:enterprise-it", "technology:billing-and-cis", "guidance:emergency-response-plans", "guidance:pandemic-and-workforce-continuity", "guidance:financial-resilience", "threat:ransomware", "threat:business-email-compromise", "GUIDED_BY regulation:nist-csf-2", "incident:american-water-2024", "incident:post-rock-kansas-2019"]
+    last_verified: 2026-12-20
+
+  - slug: recovery-and-lessons-learned
+    name: Recovery and lessons learned
+    module: resilience
+    category: Risk management
+    summary: Restoring service in a planned order after an incident, rebuilding stronger where possible, and turning what was learned into lasting changes.
+    details:
+      principles:
+        - Recovery starts during the response; early decisions on priorities and documentation shape what follows
+        - Restore in a sequence that protects public health, typically source and treatment, then pressure, then water quality verification, then lifting advisories
+        - Use repair and rebuilding as a chance to reduce future risk
+        - Review every significant incident and exercise without blame, and record what worked as well as what did not
+        - A lesson is only learned when a procedure, design, budget or training programme has changed
+        - Share lessons with peers through sector associations and information-sharing bodies
+      checklist:
+        - Are restoration priorities and return-to-service criteria defined in advance?
+        - Are damage, costs, labour and decisions documented from the start?
+        - Does the utility know the disaster assistance programmes and their documentation needs?
+        - Is hazard mitigation considered when damaged assets are repaired?
+        - Is an after-action review held with staff and partners after each incident and exercise?
+        - Are improvement actions assigned, funded and tracked to completion?
+        - Are the risk assessment and emergency response plan updated with what was learned?
+        - Is staff wellbeing addressed after a difficult event?
+      training_points:
+        - How to contribute to an after-action review
+        - Documentation habits that support reimbursement
+        - Where to find and how to use lessons from other utilities
+    sources: [epa-water-resilience, epa-fedfunds, fema-preparedness, awwa-g440, waterisac]
+    related: ["control:post-incident-review", "control:recovery-planning", "guidance:training-and-exercises", "guidance:financial-resilience", "guidance:all-hazards-risk-assessment", "guidance:emergency-response-plans", "guidance:mutual-aid-networks", "org:waterisac", "org:fema", "control:threat-intelligence-sharing", "incident:hurricane-katrina-water-systems-2005", "incident:camp-fire-paradise-2018", "incident:hurricane-helene-asheville-2024", "incident:walkerton-2000"]
+    last_verified: 2026-12-20
